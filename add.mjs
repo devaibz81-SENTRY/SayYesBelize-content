@@ -1,17 +1,42 @@
-// Runs last in the wood shop's build. Adds weddings and order tracking on top, and refuses to build if the shop itself would change.
+// Runs last in the wood shop's build. Puts weddings and aluminum cards on the order board, answers order tracking, and says BZ$.
+// It first checks that every shop file is exactly the known one, and stops the build if anything doesn't fit.
 import fs from 'node:fs';import {createHash} from 'node:crypto';import path from 'node:path';import {fileURLToPath} from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), sum = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-const SAME = {'public/index.html': 'f44a39e5795cf72d0a2f6ae7aee741b6e19d3c7c4157fe678336c9b27ea4e38e', 'public/engine.js': '749144978c4aa225cd83e346db700b41dcae6ccdb6a443773dc98c1101b1edff', 'public/fonts.js': 'e264248b7058593c503e349651134efc19b147e7fce2ac4c97a736c536d5b8b0'};
+const KNOWN = {'public/index.html': 'f44a39e5795cf72d0a2f6ae7aee741b6e19d3c7c4157fe678336c9b27ea4e38e', 'public/engine.js': '749144978c4aa225cd83e346db700b41dcae6ccdb6a443773dc98c1101b1edff', 'public/fonts.js': 'e264248b7058593c503e349651134efc19b147e7fce2ac4c97a736c536d5b8b0', 'public/print.html': 'dc83a24483b296b0486178fd8f3b06e68fe7c11bf33118feab90c3372128e355', 'api/shop.js': '8eb7a0b39fc47989033b000f2d74d7c8ab252d0983f5d28ebcc1f5ffb539f0a1'};
+for (const f in KNOWN) if (sum(f) !== KNOWN[f]) throw new Error(f + ' is not the shop file this was made for. Nothing was deployed.');
 const swap = (f, L) => { let s = fs.readFileSync(f, 'utf8'); for (const [a, b] of L) { if (s.split(a).length !== 2) throw new Error(f + ' changed shape near: ' + a.slice(0, 60)); s = s.replace(a, () => b); } fs.writeFileSync(f, s); };
+
+// the shop itself: only the currency
+swap('public/index.html', [["const money=n=>'$'+(", "const money=n=>'BZ$'+("]]);
+swap('public/engine.js', [["cash=n=>'$'+(", "cash=n=>'BZ$'+("]]);
+
 swap('api/shop.js', [
-  ["val:['Valentine’s gift','Valentine’s gifts']},PUSHERS", "val:['Valentine’s gift','Valentine’s gifts'],wed:['wedding invitation','wedding invitations']},PUSHERS"],
-  ['title:`New ${n.total===null', "title:n.items.some(i=>i?.p==='wed')?'New wedding order':`New ${n.total===null"],
+  ["val:['Valentine’s gift','Valentine’s gifts']},PUSHERS", "val:['Valentine’s gift','Valentine’s gifts'],wed:['wedding invitation','wedding invitations'],alu:['aluminum card','aluminum cards']},PUSHERS"],
+  ["n.total===null?'':'$'+(", "n.total===null?'':'BZ$'+("],
+  ['title:`New ${n.total===null', "title:n.items.some(i=>i?.p==='wed')?'New wedding order':n.items.some(i=>i?.p==='alu'&&i.w?.open==='page')?'Quote wanted':`New ${n.total===null"],
+  ['val_ttt:25,val_box:30},costOf', 'val_ttt:25,val_box:30,alu:10},costOf'],
+  ["if(typeof p!=='number')return null;t+=p*Math.min(20,Math.max(1,i.q|0))", "if(typeof p!=='number'||i.p==='alu'&&i.w?.open==='page')return null;t+=p*Math.min(i.p==='alu'?500:20,Math.max(1,i.q|0))"],
+  ["'val_ttt','val_box'])if(typeof b[k]", "'val_ttt','val_box','alu'])if(typeof b[k]"],
   [' async setup(q,u,ip){', ` // Customers follow an order by its code. Only the stage, the dates and what it is go out: no name, number, address or price.
  async track(q,u,ip){slow('t'+ip,40);const id=s(u.get('id'),8).toUpperCase(),r=okId(id)?await read('db.json'):null,o=r&&Object.hasOwn(r.d.orders,id)?r.d.orders[id]:null;if(!o)return J({error:'No order'},404);return J({id,status:s(o.status,12),what:counted(o),log:[{s:'new',at:s(o.createdAt,30)},...(Array.isArray(o.log)?o.log:[]).slice(-20).map(x=>({s:s(x?.s,12),at:s(x?.at,30)}))]})},
  async setup(q,u,ip){`],
   ["const GETS=['prices','all','pushkey','stats','place'];", "const GETS=['prices','all','pushkey','stats','place','track'];"]
 ]);
-swap('public/print.html', [['<script src="/engine.js"></script><script>\n// Maker only', '<script src="/engine.js"></script><script src="/brief.js"></script><script src="/weddings-board.js"></script><script>\n// Maker only']]);
-for (const f of ['brief.js', 'weddings-board.js']) fs.copyFileSync(path.join(here, f), 'public/' + f);
-for (const f in SAME) if (sum(f) !== SAME[f]) throw new Error(f + ' is not the live shop file. Nothing was deployed.');
-console.log('Weddings and tracking added. Shop files unchanged.');
+
+// the order board
+swap('public/print.html', [
+  ['<script src="/engine.js"></script><script>\n// Maker only', '<script src="/engine.js"></script><script src="/brief.js"></script><script src="/other-orders.js"></script><script>\n// Maker only'],
+  ["fire:'Fireplace',key:'Keyring or bag tag',", "fire:'Fireplace',key:'Keyring or bag tag',alu:'Aluminum card',"],
+  ["val:['gift','gifts']},kinds=", "val:['gift','gifts'],wed:['wedding invitation','wedding invitations'],alu:['aluminum card','aluminum cards']},kinds="],
+  ["$('sm').value=SAY[sK][1](o)", "$('sm').value=SYO.say(o,sK)||SAY[sK][1](o)"],
+  ["if(o.total===null&&o.status==='new')o.total=totalOf(", "if(o.total===null&&o.status==='new'&&!SYO.quote(o))o.total=totalOf("],
+  ['const what=o=>o.items', 'const what=o=>SYO.is(o)?SYO.what(o):o.items'],
+  ["${files&&['new','cutting']", "${files&&!SYO.is(o)&&['new','cutting']"],
+  ['function render(){const A=[...O.values()],', 'function render(){SYO.begin([...O.values()],render);const A=[...O.values()].filter(SYO.show),'],
+  ['<td data-time="${o.id}"></td>', "<td${SYO.is(o)?'>Not cut':` data-time=\"${o.id}\">`}</td>"],
+  ['<td><button data-a="files">Get files</button></td>', "<td>${SYO.is(o)?'':'<button data-a=\"files\">Get files</button>'}</td>"],
+  ['const L=A.filter(o=>o.status===cutOf)', 'const L=A.filter(o=>o.status===cutOf&&!SYO.is(o))'],
+  ['function jobPage(o){const n=', "function jobPage(o){if(SYO.is(o)){shown='';return SYO.page(o,{box:$('job'),ask,tell,NAME,SAY,fromTag,stPill,payPill,prog,acts,shipCell,stamp,dueText,isLate})}const n="]
+]);
+for (const f of ['brief.js', 'other-orders.js']) fs.copyFileSync(path.join(here, f), 'public/' + f);
+console.log('Weddings, cards, tracking and BZ$ added.');
