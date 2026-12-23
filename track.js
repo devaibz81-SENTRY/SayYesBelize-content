@@ -3,7 +3,7 @@
 const SHOP = '/api/shop?op=track&id=';
 const STAGE = [['new', 'We got it'], ['cutting', 'Being made'], ['ready', 'Ready'], ['sent', 'On the way'], ['done', 'Delivered']];
 const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const PIECE = [[/wedding/, 'envelope'], [/dog tag/, 'wood-tag'], [/keyring/, 'wood-key'], [/ornament/, 'wood-orn'], [/fireplace/, 'wood-fire'], [/Valentine/, 'wood-tunnel']], WED = {cutting: 'Being built', ready: 'Ready for you to see', sent: 'Invitations going out', done: 'All done'};
+const PIECE = [[/wedding/, 'envelope'], [/aluminum/, 'card'], [/dog tag/, 'wood-tag'], [/keyring/, 'wood-key'], [/ornament/, 'wood-orn'], [/fireplace/, 'wood-fire'], [/Valentine/, 'wood-tunnel']], WED = {cutting: 'Being built', ready: 'Ready for you to see', sent: 'Invitations going out', done: 'All done'};
 const day = x => { const d = new Date(x); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}); };
 function show(o) {
   const at = STAGE.findIndex(s => s[0] === o.status), when = Object.fromEntries((o.log || []).map(x => [x.s, x.at]));

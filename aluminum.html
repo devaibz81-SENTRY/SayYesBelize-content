@@ -38,6 +38,10 @@
 .pay .btn{flex:1 1 230px}
 .dot{width:18px;height:18px;border-radius:50%;background:linear-gradient(140deg,#3a3d40,#0c0d0e);box-shadow:0 0 0 1px #888}
 .note{color:var(--muted);font-size:16px}
+.who2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:22px}.who2>.w{grid-column:1/-1}
+.extra{background:var(--blush);border-radius:18px;padding:14px 18px;font-weight:500;line-height:1.4}
+.done{padding:clamp(28px,4vw,64px) max(3vw,16px);max-width:620px}.done h2{font-size:clamp(36px,4vw,56px)}.done .code1{font:400 clamp(64px,7vw,104px)/1 var(--show);letter-spacing:.05em;margin:16px 0 4px}.done p{font-size:18px;color:var(--muted);margin-top:10px}
+@media(max-width:480px){.who2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.make{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.opens{display:grid;grid-template-columns:auto auto;gap:22px;align-items:center;text-align:left}.opens p{order:2;margin:0;font:400 26px/1.12 var(--show);color:#fff;max-width:6em}.opens .phone{--k:.36}.see>div{position:static;height:auto;padding-block:20px 22px;gap:14px}.set{max-width:none}}
 </style>
 </head>
@@ -64,10 +68,15 @@
     <fieldset><legend>Color</legend><div class="opts"><label><input type="radio" name="color" value="Black" checked><span><i class="dot"></i>Black</span></label><label><input type="radio" name="color" value="Another color, please send me the choices"><span>Another color</span></label></div></fieldset>
     <p class="note" id="cn" hidden>We’ll send you a photo of the colors in stock on WhatsApp so you can pick.</p>
     <div class="f"><span id="ql">How many?</span><div class="qty" role="group" aria-labelledby="ql" style="margin-top:7px"><button type="button" id="less" aria-label="One less">−</button><output id="q" aria-live="polite">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
-    <div class="pay"><b id="sum"></b><a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/5016332821">Order on WhatsApp</a></div>
+    <div class="who2"><label class="f" for="nm">Your name<input id="nm" maxlength="40" autocomplete="name"></label><label class="f" for="ph">WhatsApp number<input id="ph" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="600-0000"></label>
+      <fieldset class="w"><legend>Where should it go?</legend><div class="opts"><label><input type="radio" name="ship" value="twin"><span>San Ignacio or Santa Elena, free</span></label><label><input type="radio" name="ship" value="out"><span>Anywhere else in Belize</span></label></div></fieldset>
+      <label class="f w" for="wh"><span id="whl">Street or place</span><input id="wh" maxlength="120" autocomplete="street-address"></label></div>
+    <p class="extra" id="extra" hidden></p>
+    <div class="pay"><b id="sum"></b><button class="btn" id="send" type="button">Place my order</button></div>
     <p class="err" id="err" role="alert"></p>
-    <p class="note">Each card is 86 × 54 mm, the size of a bank card. Want a photo on it? Send it in the chat. We confirm everything with you before engraving.</p>
+    <p class="note">Each card is 86 × 54 mm, the size of a bank card. Want a photo on it? Send it in the chat. We confirm everything with you before engraving. Nothing is charged here.</p>
   </form>
+  <section class="done" id="done" hidden aria-live="polite"><h2 id="dh"></h2><p>This is your order code. Keep it to follow along.</p><p class="code1" id="code" style="color:var(--ink)"></p><div class="row"><a class="btn pink" id="wa" target="_blank" rel="noopener">Say hi on WhatsApp</a><a class="btn line" id="tr">Follow my order</a></div><p id="nxt"></p><p><button class="btn line" type="button" id="again">Design another card</button></p></section>
 </main>
 <footer class="wrap"><div class="in"><a data-wa="Hi Say Yes Belize!" href="https://wa.me/5016332821">WhatsApp +501 633-2821</a><a href="https://www.instagram.com/say.yes.bz/" target="_blank" rel="noopener">Instagram @say.yes.bz</a><span>Say Yes Belize. Made in Belize.</span></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
@@ -77,7 +86,8 @@
 <script>
 {
 // ---- change these when prices or presets change
-const PRICE = 10, MONEY = 'BZ$', SITE = 'https://say-yes-bz.vercel.app';
+let PRICE = 10; // the real price comes from Settings on the order board
+const MONEY = 'BZ$', SITE = 'https://say-yes-bz.vercel.app';
 const KINDS = {
   wedding:  {n: 'Wedding',   a: 'Ana & Marco',   b: '12 June 2027, Placencia',  f: 'script',  o: 'invite'},
   couple:   {n: 'Anniversary', a: 'Ana & Marco', b: 'Married 12 June 2027',     f: 'script',  o: 'page'},
@@ -88,12 +98,12 @@ const KINDS = {
 const FACES = {script: ['Script', '"Allura",cursive', 400, 1.25], classic: ['Classic', '"Cormorant Garamond",Georgia,serif', 600, 1.05], clean: ['Clean', '"Jost",sans-serif', 600, .9]};
 const OPENS = {
   invite: ['Our wedding invitation', '', '', 'If we’re making your invitation, the heart opens it. This sample heart opens our website.'],
-  page: ['A page we make', '', '', 'A private page with your photos and words. We build it with you after you order, and quote it first. This sample heart opens our website.'],
+  page: ['A page or site we make', '', '', 'Photos, a story, a menu, a memorial. We build it with you. This sample heart opens our website.'],
   chat: ['A WhatsApp chat', 'WhatsApp number', '600-0000', 'Anyone who scans it lands in a chat with this number.'],
   link: ['My own link', 'Paste your link', 'instagram.com/yourname', 'Your website, Instagram, menu or photo album.'],
 };
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const S = {kind: 'wedding', a: '', b: '', f: 'script', o: 'page', to: {chat: '', link: ''}, q: 1};
+const S = {kind: 'wedding', a: '', b: '', f: 'script', o: 'page', to: {chat: '', link: ''}, q: 1, name: '', phone: '', ship: '', where: ''};
 const radios = (id, set, cur) => $(id).innerHTML = Object.entries(set).map(([k, v]) => `<label><input type="radio" name="${id}" value="${k}"${k === cur ? ' checked' : ''}><span>${v.n || v[0]}</span></label>`).join('');
 
 function target() {
@@ -123,25 +133,48 @@ function draw() {
   const host = (target() || 'yourlink.com').replace(/^https?:\/\//, '').replace(/\/$/, ''), num = S.to.chat.trim() || '600-0000', hi = {business: 'Hi! Are you open today?', pet: `Hi! I think I found ${a}.`}[S.kind] || 'Hi! I just scanned your card.';
   const shows = S.o === 'invite' ? '<img src="img/film-boho.webp" alt="">' : S.o === 'page' ? `<div class="o1"><div class="ph1"></div><b>${esc(a)}</b><span>${esc(b)}</span><div><i></i><i></i><i></i></div></div>` : S.o === 'chat' ? `<div class="o2"><header><i>${esc(a[0] || 'S')}</i>${esc(num)}</header><p>${esc(hi)}</p></div>` : `<div class="o3"><p>${esc(host)}</p><b>${esc(a)}</b><i></i><i></i></div>`;
   if ($('shows').dataset.is !== shows) { $('shows').dataset.is = shows; $('shows').innerHTML = shows; } $('shows').classList.toggle('lt', S.o === 'chat' || S.o === 'page');
-  $('sum').textContent = MONEY + PRICE * S.q; $('q').textContent = S.q;
+  const quote = S.o === 'page'; $('sum').textContent = quote ? 'Quote' : MONEY + PRICE * S.q; $('send').textContent = quote ? 'Get a quote' : 'Place my order';
+  $('extra').hidden = !quote && S.o !== 'invite'; $('extra').innerHTML = quote ? `Cards are ${MONEY}${PRICE} each. The page is extra. We’ll send you the price on WhatsApp before you decide.` : 'Don’t have an invitation with us yet? <a href="/start">Start one here</a>.';
+  $('q').textContent = S.q;
   const O = OPENS[S.o], big = S.o === 'link' && url.length > 60 && target();
   $('tol').hidden = !O[1]; $('tot').textContent = O[1]; $('to').placeholder = O[2]; $('ton').textContent = big ? 'That’s a long link. We’ll shorten it so the heart stays easy to scan.' : O[3];
   $('cn').hidden = S_color() === 'Black';
-  $('send').href = 'https://wa.me/5016332821?text=' + encodeURIComponent(words());
 }
 const S_color = () => document.querySelector('[name=color]:checked').value;
-const words = () => [`Hi Say Yes Belize! I’d like ${S.q} aluminum card${S.q > 1 ? 's' : ''} (${MONEY}${PRICE * S.q}).`, `Big line: ${S.a.trim()}`, S.b.trim() && `Small line: ${S.b.trim()}`, `Lettering: ${FACES[S.f][0]}`, `The heart opens: ${S.o === 'page' ? 'a page you make for me' : S.o === 'invite' ? 'our wedding invitation' : target() || OPENS[S.o][0]}`, `Color: ${S_color()}`].filter(Boolean).join('\n');
+const words = () => [`Hi Say Yes Belize! I’d like ${S.q} aluminum card${S.q > 1 ? 's' : ''} (${S.o === 'page' ? 'with a page, please send me a quote' : MONEY + PRICE * S.q}).`, `Big line: ${S.a.trim()}`, S.b.trim() && `Small line: ${S.b.trim()}`, `Lettering: ${FACES[S.f][0]}`, `The heart opens: ${S.o === 'page' ? 'a page you make for me' : S.o === 'invite' ? 'our wedding invitation' : target() || OPENS[S.o][0]}`, `Color: ${S_color()}`].filter(Boolean).join('\n');
 function kind(k) { S.kind = k; const K = KINDS[k]; S.f = K.f; S.o = K.o; radios('faces', FACES, S.f); radios('opens', OPENS, S.o); $('a').placeholder = K.a; $('b').placeholder = K.b; $('to').value = S.to[S.o] || ''; draw(); }
 
-S.kind = KINDS[location.hash.slice(1)] ? location.hash.slice(1) : 'wedding'; radios('kinds', KINDS, S.kind); kind(S.kind);
+// #d=<base64 JSON> opens a card someone ordered, from the order board
+let mine = null; try { const h = /^#d=([\w-]+)$/.exec(location.hash); if (h) mine = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch (e) {}
+S.kind = KINDS[location.hash.slice(1)] ? location.hash.slice(1) : mine && Object.hasOwn(KINDS, mine.kind) ? mine.kind : 'wedding'; radios('kinds', KINDS, S.kind); kind(S.kind);
+if (mine) { const t = (x, n) => typeof x === 'string' ? x.slice(0, n) : ''; S.a = $('a').value = t(mine.a, 26); S.b = $('b').value = t(mine.b, 40); if (Object.hasOwn(FACES, mine.face)) S.f = mine.face; if (Object.hasOwn(OPENS, mine.open)) S.o = mine.open; if (S.o in S.to) S.to[S.o] = $('to').value = t(mine.to, 160); S.q = Math.min(200, Math.max(1, mine.q | 0)); radios('faces', FACES, S.f); radios('opens', OPENS, S.o); draw(); }
+fetch('/api/shop?op=prices').then(r => r.ok ? r.json() : 0).then(p => { if (p && typeof p.alu === 'number' && p.alu > 0) { PRICE = p.alu; draw(); } }).catch(() => {});
 $('set').addEventListener('input', e => { const t = e.target; if (t.id === 'a' || t.id === 'b') S[t.id] = t.value; if (t.id === 'to') S.to[S.o] = t.value; $('err').textContent = ''; draw(); });
 $('set').addEventListener('change', e => { const t = e.target; if (t.name === 'kinds') kind(t.value); if (t.name === 'faces') { S.f = t.value; draw(); } if (t.name === 'opens') { S.o = t.value; $('to').value = S.to[S.o] || ''; draw(); } });
 $('set').addEventListener('submit', e => e.preventDefault());
 $('less').onclick = () => { S.q = Math.max(1, S.q - 1); draw(); }; $('more').onclick = () => { S.q = Math.min(200, S.q + 1); draw(); };
-$('send').addEventListener('click', e => {
-  const bad = !S.a.trim() ? ['a', 'Type the big line first, so we know what to engrave.'] : OPENS[S.o][1] && !target() ? ['to', S.o === 'chat' ? 'Add the WhatsApp number the heart should open.' : 'Paste the link the heart should open.'] : null;
-  if (bad) { e.preventDefault(); $('err').textContent = bad[1]; $(bad[0]).focus(); }
+for (const [i, k] of [['nm', 'name'], ['ph', 'phone'], ['wh', 'where']]) $(i).addEventListener('input', e => { S[k] = e.target.value; $('err').textContent = ''; });
+for (const x of document.querySelectorAll('[name=ship]')) x.addEventListener('change', () => { S.ship = x.value; $('whl').textContent = x.value === 'out' ? 'Town, and the carrier you like. You pay them when it arrives.' : 'Street or place'; });
+const makeId = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
+let sent = '';
+// the order goes to the same order board as everything else
+$('send').addEventListener('click', async () => {
+  const bad = !S.a.trim() ? ['a', 'Type the big line first, so we know what to engrave.'] : OPENS[S.o][1] && !target() ? ['to', S.o === 'chat' ? 'Add the WhatsApp number the heart should open.' : 'Paste the link the heart should open.'] : !S.name.trim() ? ['nm', 'Add your name.'] : S.phone.replace(/\D/g, '').length < 7 ? ['ph', 'Add your WhatsApp number so we can reply.'] : !S.ship ? ['wh', 'Pick where it should go.'] : S.ship === 'out' && !S.where.trim() ? ['wh', 'Which town should it go to?'] : null;
+  if (bad) { $('err').textContent = bad[1]; $(bad[0]).focus(); return; }
+  const btn = $('send'), was = btn.textContent, quote = S.o === 'page'; btn.disabled = true; btn.textContent = 'Sending'; $('err').textContent = '';
+  const w = {kind: S.kind, a: S.a.trim(), b: S.b.trim(), face: S.f, open: S.o, to: S.to[S.o] || '', color: S_color() === 'Black' ? 'Black' : 'Another color, send the choices'};
+  try {
+    for (let i = 0; ; i++) {
+      sent ||= makeId();
+      const r = await fetch('/api/shop?op=order', {method: 'POST', body: JSON.stringify({order: {id: sent, customer: {name: S.name.trim(), phone: S.phone.trim()}, needBy: '', note: '', ship: {to: S.ship, where: S.where.trim(), by: ''}, items: [{p: 'alu', q: S.q, w}]}}), signal: AbortSignal.timeout(20000)}), o = await r.json().catch(() => ({}));
+      if (r.ok) break; if (r.status === 409 && i < 3) { sent = ''; continue; } throw new Error(o.error || 'That didn’t send. Try again.');
+    }
+    $('dh').textContent = quote ? 'Your quote is on the way.' : 'We’ve got it.'; $('code').textContent = sent; $('tr').href = '/track#track-' + sent; $('wa').href = 'https://wa.me/5016332821?text=' + encodeURIComponent(words() + `\nOrder code: ${sent}`);
+    $('nxt').textContent = quote ? 'Next, we message you about the page and send you a price. Nothing is made until you say yes.' : 'Next, we message you to confirm the card and the payment. Then we engrave it.'; $('set').hidden = true; $('done').hidden = false; $('done').scrollIntoView({block: 'start'}); sent = '';
+  } catch (e) { $('err').textContent = e.name === 'TimeoutError' || e.name === 'TypeError' ? 'That didn’t send. Check your signal and tap again.' : e.message; }
+  btn.disabled = false; btn.textContent = was;
 });
+$('again').onclick = () => { $('done').hidden = true; $('set').hidden = false; S.a = S.b = $('a').value = $('b').value = ''; S.q = 1; draw(); scrollTo(0, 0); };
 const st = $('stage'); st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(), c = $('card').style; c.setProperty('--y', ((e.clientX - r.left) / r.width - .5) * 22 + 'deg'); c.setProperty('--x', (.5 - (e.clientY - r.top) / r.height) * 16 + 'deg'); });
 st.addEventListener('pointerleave', () => { $('card').style = ''; });
 document.fonts && document.fonts.ready.then(() => Promise.all(['400 40px "Allura"', '600 40px "Cormorant Garamond"', '600 40px "Jost"'].map(f => document.fonts.load(f)))).then(draw);
