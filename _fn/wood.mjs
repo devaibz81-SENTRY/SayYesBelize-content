@@ -11,6 +11,7 @@ body{font-family:"Jost",system-ui,sans-serif}h1,h2,h3{font-family:"Yeseva One",G
 header.syn{display:flex;align-items:center;justify-content:flex-start;gap:24px;height:68px;padding:0 max(5vw,16px);background:#fff;color:#24122b;border-bottom:1px solid #eadfe2;font:500 17px/1.2 "Jost",system-ui,sans-serif;view-transition-name:top}
 .syn a{color:inherit;text-decoration:none}.syn .syb{display:flex;align-items:center;gap:10px;font:400 21px/1.1 "Yeseva One",Georgia,serif;white-space:nowrap}.syn img{width:44px;height:auto;display:block}
 .syn nav{display:flex;gap:6px;margin-left:auto}.syn nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px}.syn nav a:hover{background:#f8eef0}.syn nav a[aria-current]{background:#f3e3e8}
+html.love .syn .syb{position:relative}html.love .syn .syb::after{content:"";position:absolute;left:calc(100% + 7px);top:50%;margin-top:-8px;width:16px;height:15px;background:#e2335f;clip-path:path("M8 15C3 11 0 8 0 4.700A4.200 4.200 0 0 1 8 2.500 4.200 4.200 0 0 1 16 4.700C16 8 13 11 8 15z")}
 .syn #spot{font:500 14px/1.2 "Jost",sans-serif;color:#54595c}.syn #spot:empty{display:none}
 .syn #cart{min-height:44px;white-space:nowrap}
 @media(max-width:760px){header.syn{flex-wrap:wrap;height:auto;gap:0 12px;padding:8px max(5vw,16px) 0}.syn #cart{margin-left:auto}.syn nav{order:3;flex:1 0 100%;margin:6px 0 0;gap:0}.syn nav a{flex:1;justify-content:center;border-radius:0;padding:0 4px;border-bottom:3px solid transparent}.syn nav a:hover{background:none}.syn nav a[aria-current]{background:none;border-color:#24122b}}
@@ -31,6 +32,8 @@ export const inside = (html, page) => {
 
 export async function GET(req) {
   const page = new URL(req.url).searchParams.get('page') || '';
+  // ornaments end 11:59 pm on 23 December 2026, Belize time (same date as season.js)
+  if (page === 'ornaments' && Date.now() >= Date.parse('2026-12-24T00:00:00-06:00')) return new Response(null, {status: 302, headers: {location: '/wood/valentines', 'cache-control': 'no-store'}});
   try {
     const r = await fetch(SHOP, {signal: AbortSignal.timeout(8000)});
     if (!r.ok) throw new Error('shop is down');

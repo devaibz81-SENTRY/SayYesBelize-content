@@ -1,5 +1,5 @@
 /* Say Yes Belize: shared look for the home, weddings and aluminum pages. */
-:root{color-scheme:light;--ink:#24122b;--muted:#64566a;--plum:#2a1333;--night:#170a1e;--violet:#7b4b94;--pink:#ff6a9b;--coral:#ffb199;--blush:#ffdcd8;--blush-l:#fff1ee;--shell:#fff8f6;--rose:#b1305c;--green:#1d4338;--teal:#0d6770;--lagoon:#0e7580;--line:#eadfe2;
+:root{--heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C5 15.500 1 11.500 1 7a6 6 0 0 1 11-3.300A6 6 0 0 1 23 7c0 4.500-4 8.500-11 14z'/%3E%3C/svg%3E");color-scheme:light;--ink:#24122b;--muted:#64566a;--plum:#2a1333;--night:#170a1e;--violet:#7b4b94;--pink:#ff6a9b;--coral:#ffb199;--blush:#ffdcd8;--blush-l:#fff1ee;--shell:#fff8f6;--rose:#b1305c;--green:#1d4338;--teal:#0d6770;--lagoon:#0e7580;--line:#eadfe2;
 --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;--show:"Yeseva One","Bodoni 72",Didot,Georgia,serif;--app:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--script:"Allura","Snell Roundhand",cursive}
 /* pages of this site fade into each other, so moving around feels like one page */
 @view-transition{navigation:auto}
@@ -118,3 +118,9 @@ fieldset{border:0;padding:0;margin:0}
 .hello img{border-radius:16px;margin-bottom:12px}.hello h2{font-size:29px}.hello p{color:var(--muted);margin-top:8px}
 @keyframes rise{from{transform:translateY(120%)}}
 .in-app .not-in-app{display:none!important}
+
+/* Valentine's: rose instead of teal, and a small heart by the name. Dates are in season.js. */
+.love{--teal:#a01539;--lagoon:#c21d4e}
+.love .brand{position:relative}.love .brand::after{content:"";position:absolute;left:calc(100% + 7px);top:50%;margin-top:-8px;width:17px;height:16px;background:#e2335f;-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat;animation:thump 2.4s ease-in-out infinite}
+@keyframes thump{0%,48%,100%{transform:none}12%{transform:scale(1.25)}24%{transform:none}36%{transform:scale(1.15)}}
+.love .track{background:linear-gradient(150deg,#ffc4cf,#ff8fa9 55%,#f2607f)}
