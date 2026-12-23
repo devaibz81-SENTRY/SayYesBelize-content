@@ -108,14 +108,6 @@
 .step dl div::before{content:"";position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:#1f7a4d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 15.500l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .step dl .x::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M10 10l10 10M20 10L10 20' fill='none' stroke='%23a2322a' stroke-width='2.800' stroke-linecap='round'/%3E%3C/svg%3E");box-shadow:inset 0 0 0 2px #a2322a55}
 .step dt{font-weight:600}.step .c dt{color:#17683f}.step .x dt{color:#a2322a}
-/* 4. the two looks */
-.looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.looks article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3vw,52px);align-items:center;justify-content:center;padding:clamp(48px,6vw,90px) max(4vw,16px)}
-.looks .phone{--k:.66}
-.looks h2{font-size:clamp(34px,3.9vw,60px)}.looks p{margin-top:12px;font-size:19px;max-width:17em}
-.looks .btn{margin-top:22px}
-.lb{background:linear-gradient(140deg,#f3e3cd,#dcbf9c);color:#3f2618}
-.ln{background:radial-gradient(circle at 30% 40%,#2c2119,#0c0908);color:#f1dca7}.ln .btn{border-color:#f1dca7;color:#f1dca7}
 /* 5. the admin, on a laptop of the right shape */
 .room5{background:var(--shell);overflow:clip}
 .mac{margin:38px auto 0;max-width:1180px}
@@ -162,7 +154,6 @@
 .tie a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;color:#fff;text-decoration:none;padding:clamp(28px,4vw,56px) max(4vw,16px)}
 .tie h2{font-size:clamp(27px,2.8vw,42px)}.tie p{margin-top:10px;color:#e9e3ea}.tie b{display:inline-block;margin-top:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:600}
 .tie .m{background:#17131a}.tie .o{background:var(--lagoon)}.tie img{filter:drop-shadow(0 18px 16px #0008);transform:rotate(-7deg);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}.tie a:hover img{transform:rotate(-2deg) scale(1.04)}
-@media(max-width:1100px){.looks article{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.looks p{max-width:none}}
 @media(max-width:900px){
  .top{position:relative}html{scroll-padding-top:12px}.ring{height:480vh}
  .dusk{margin-top:-122px;padding-top:122px;background-image:url(img/sunset-tall.webp)}
@@ -181,7 +172,7 @@
  .step:not(.on) .cap{opacity:0}
  .step h3{font-size:28px}.step .cap>p{font-size:17px;margin-top:5px;line-height:1.4}.step dl{margin-top:12px;gap:8px}.step dl div{font-size:16.5px;line-height:1.35;padding-left:38px}.step dl div::before{width:26px;height:26px;top:-1px}
  .step dt,.step dd{display:inline}.step dt::after{content:" "}
- .order .in{grid-template-columns:minmax(0,1fr)}.tie,.looks{grid-template-columns:minmax(0,1fr)}
+ .order .in{grid-template-columns:minmax(0,1fr)}.tie{grid-template-columns:minmax(0,1fr)}
  .mac{display:none}.mine{display:flex}
 }
 @media(max-width:860px){.letters{grid-template-columns:minmax(0,1fr);gap:40px;max-width:480px;margin-inline:auto}}
@@ -245,11 +236,6 @@
   </div></div>
 </section>
 
-<section class="looks" aria-label="Two looks to start from">
-  <article class="lb"><div class="phone"><div class="bod"><div class="glass"><video class="look" muted loop playsinline preload="none" poster="img/film-boho.webp" src="img/film-boho.mp4" width="402" height="874" aria-label="The boho invitation opening"></video></div></div></div><div><h2>Boho</h2><p>Kraft paper, twine and copper wax. Dried palm and hand-drawn circles.</p><a class="btn line" href="invite.html?look=boho">Open it yourself</a></div></article>
-  <article class="ln"><div class="phone"><div class="bod"><div class="glass lt"><video class="look" muted loop playsinline preload="none" poster="img/film-noir.webp" src="img/film-noir.mp4" width="402" height="874" aria-label="The black and gold invitation opening"></video></div></div></div><div><h2>Noir and gold</h2><p>Black envelope, gold wax, old-cinema glamour. Or we draw one that’s only yours.</p><a class="btn line" href="invite.html?look=noir">Open it yourself</a></div></article>
-</section>
-
 <section class="band room5" id="admin" aria-labelledby="mh"><div class="in"><h2 id="mh">The master admin</h2><p class="lead">The whole wedding in one place, on your phone or a laptop. This one’s yours to play with. The guests are made up and nothing gets sent.</p>
   <div class="mac"><div class="lid"><div class="appbox"></div></div><div class="deck"></div></div>
   <div class="mine"><div class="phone"><div class="bod"><div class="glass"><div class="appbox"></div></div></div></div></div>
@@ -308,7 +294,6 @@ const top = document.querySelector('.top'), see = () => top.classList.toggle('se
 // your phone goes off when the guest in the film has answered for everyone
 const film = document.getElementById('film'), pair = document.getElementById('pair'); SYFilm(film);
 const hit = () => pair.classList.toggle('hit', film.currentTime > 13.2 || film.paused && film.currentTime === 0 && matchMedia('(prefers-reduced-motion:reduce)').matches); film.addEventListener('timeupdate', hit); hit();
-for (const v of document.querySelectorAll('.look')) SYFilm(v);
 // the sample admin: a laptop on big screens, a phone on a phone
 const small = innerWidth <= 900, mine = document.querySelector('.mine .phone'); mine.style.setProperty('--k', Math.min(.86, (innerWidth - 32) / 434).toFixed(3));
 const m = SYApp(document.querySelector(small ? '.mine .appbox' : '.lid .appbox')); m.onview = (v, t) => document.getElementById("pack").textContent = t; m.reply(); m.draw();
