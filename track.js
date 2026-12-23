@@ -3,13 +3,13 @@
 const SHOP = '/api/shop?op=track&id=';
 const STAGE = [['new', 'We got it'], ['cutting', 'Being made'], ['ready', 'Ready'], ['sent', 'On the way'], ['done', 'Delivered']];
 const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const PIECE = [[/dog tag/, 'tag'], [/keyring/, 'key'], [/ornament/, 'orn'], [/fireplace/, 'fire'], [/Valentine/, 'tunnel']];
+const PIECE = [[/wedding/, 'envelope'], [/dog tag/, 'wood-tag'], [/keyring/, 'wood-key'], [/ornament/, 'wood-orn'], [/fireplace/, 'wood-fire'], [/Valentine/, 'wood-tunnel']], WED = {cutting: 'Being built', ready: 'Ready for you to see', sent: 'Invitations going out', done: 'All done'};
 const day = x => { const d = new Date(x); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}); };
 function show(o) {
   const at = STAGE.findIndex(s => s[0] === o.status), when = Object.fromEntries((o.log || []).map(x => [x.s, x.at]));
   $('tid').textContent = o.id; $('twhat').textContent = o.status === 'cancelled' ? 'Cancelled' : o.what || '';
-  const pic = 'img/wood-' + ((PIECE.find(p => p[0].test(o.what)) || [0, 'tag'])[1]) + '.webp', sc = $('tscene'); sc.dataset.s = at < 0 ? 'new' : o.status; for (const i of sc.querySelectorAll('img')) if (i.getAttribute('src') !== pic) i.src = pic;
-  $('tpath').innerHTML = STAGE.map(([k, n], i) => `<li class="${i <= at ? 'ok' : ''}${i === at ? ' now' : ''}"${i === at ? ' aria-current="step"' : ''}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>${n}</span><small>${when[k] && i <= at ? day(when[k]) : ''}</small></li>`).join('');
+  const pic = 'img/' + ((PIECE.find(p => p[0].test(o.what)) || [0, 'wood-tag'])[1]) + '.webp', sc = $('tscene'); sc.dataset.s = at < 0 ? 'new' : o.status; for (const i of sc.querySelectorAll('img')) if (i.getAttribute('src') !== pic) i.src = pic;
+  $('tpath').innerHTML = STAGE.map(([k, n], i) => `<li class="${i <= at ? 'ok' : ''}${i === at ? ' now' : ''}"${i === at ? ' aria-current="step"' : ''}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>${/wedding/.test(o.what) && WED[k] || n}</span><small>${when[k] && i <= at ? day(when[k]) : ''}</small></li>`).join('');
 }
 // the sample walks through the stages by itself while it's on screen
 let step = 0, timer = 0, live = false;

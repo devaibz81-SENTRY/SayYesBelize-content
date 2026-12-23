@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;600&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <!--
-  SAY YES BELIZE · STANDARD INVITATION  (two templates: ?look=boho | ?look=noir)
+  SAY YES BELIZE · STANDARD INVITATION  (three templates: ?look=boho | noir | coast)
   The envelope (turn over -> break the wax seal -> pull the card), then the full site:
   hero + countdown, a note to the guest, our story, moments, the day, a 3-step RSVP,
   gifts, the wedding-day pass and a keepsake. Couple details live in WEDDING (bottom).
@@ -46,6 +46,20 @@
   --scrib:#d9b45f;--dust:242,213,138;
   --script:"Pinyon Script","Allura",cursive;--serif:"Bodoni Moda",Georgia,serif;--caps:"Cinzel",Georgia,serif;--hand:"Caveat",cursive;
   --cap-track:.34em;
+}
+:root[data-look=coast]{
+  --stage1:#e9f5f3;--stage2:#8fc0bf;--stage-ink:#1d5457;
+  --paper:#a9d2cd;--paper2:#7db4b1;--paper-ink:#14474a;--paper-ink2:#2a6266;
+  --foil:linear-gradient(110deg,#1d5457 0%,#2f7f82 45%,#14474a 100%);
+  --name-foil:linear-gradient(110deg,#14474a,#1f6468 45%,#14474a);
+  --liner:#fdeeea;--liner-ink:#e98a78;
+  --card:#ffffff;--card2:#eef7f5;--card-ink:#1f4b4e;--accent:#d9634f;--accent2:#4f9a97;--accent3:#d8b26a;
+  --page:#f7fcfb;--page2:#e6f3f1;--ink:#1f4b4e;--muted:#4d7376;--line:rgba(79,154,151,.32);
+  --hero1:#ffffff;--hero2:#dcefed;--hero-ink:#1f4b4e;--hero-muted:#3f6b6e;
+  --btn:linear-gradient(135deg,#f0907f,#e06f5c 50%,#c9553f);--btn-ink:#fff;
+  --scrib:#e06f5c;--dust:233,138,120;
+  --script:"Pinyon Script","Allura",cursive;--serif:"Cormorant Garamond",Georgia,serif;--caps:"Jost",system-ui,sans-serif;--hand:"Caveat",cursive;
+  --cap-track:.3em;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:20px}
@@ -245,6 +259,19 @@ h2{text-align:center;font:400 52px/1.05 var(--script);color:var(--ink);margin-to
 .hero .plate{margin-top:34px}
 .cue{position:absolute;bottom:30px;left:50%;width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(-8px);opacity:0}40%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+
+/* coast: the sea runs right across the top, and the wax sits on the wave */
+:root[data-look=coast] .twine{height:11px;top:calc(58% - 5px);background:linear-gradient(#fff,#e7f1ef 45%,#c4dcd9);box-shadow:0 2px 4px rgba(20,71,74,.35)}
+:root[data-look=coast] .twine.v{width:11px;height:auto;left:calc(50% - 5px);background:linear-gradient(90deg,#fff,#e7f1ef 45%,#c4dcd9)}
+:root[data-look=coast] .sprig{left:7%;top:9%;width:36%;transform:rotate(-8deg)}
+:root[data-look=coast] .hero{justify-content:flex-start;padding-top:0;background:linear-gradient(var(--hero1),var(--hero2))}
+:root[data-look=coast] .harch{width:calc(100% + 44px);aspect-ratio:auto;height:43svh;flex:none;margin:0 -22px}
+:root[data-look=coast] .harch .ph{inset:0;border-radius:0;box-shadow:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V352C360 392 318 396 272 372S190 334 138 362 44 398 0 366Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V352C360 392 318 396 272 372S190 334 138 362 44 398 0 366Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+:root[data-look=coast] .harch .ph img{object-position:50% 60%}
+:root[data-look=coast] .harch svg,:root[data-look=coast] .corner{display:none}
+:root[data-look=coast] .hero .mono{display:block;margin:-62px 0 14px;z-index:1;width:104px;height:104px}
+:root[data-look=coast] .names{color:#1d5f63;font-size:clamp(64px,19vw,100px)}
+:root[data-look=coast] .date{margin-top:18px}:root[data-look=coast] .count{margin-top:20px}:root[data-look=coast] .hero .plate{margin-top:22px}
 
 /* note */
 .dear{text-align:center;font:400 46px/1.1 var(--script);color:var(--ink)}
@@ -571,7 +598,7 @@ const WEDDING = {
   // One invitation = one guest, couple or family (the private link decides who).
   guest: { title: 'The Gomez Family', dear: 'Gomez family', table: '4', tableName: 'by the ocean',
     people: [{ n: 'Mr. Gomez' }, { n: 'Mrs. Gomez' }, { n: 'Sofia', kid: true }, { n: 'Leo', kid: true }] },
-  look: 'boho',            // boho · noir
+  look: 'boho',            // boho · noir · coast
   demo: true,              // demo: replies are not sent anywhere
 };
 
@@ -590,9 +617,20 @@ async function sendReply(reply) {
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
 const EMBED = Q.get('embed') === '1';
-const look = ['boho', 'noir'].includes(Q.get('look')) ? Q.get('look') : WEDDING.look;
+// A couple's own answers: #d=<base64 JSON> when opened from the order board, or this tab's draft while they fill in /start.
+const mine = (() => { try { const h = /(?:^#|&)d=([\w-]+)/.exec(location.hash), t = h ? new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))) : Q.get('draft') ? sessionStorage.syDraft : '', o = t && JSON.parse(t); return o && typeof o === 'object' ? o : null; } catch { return null; } })();
+if (mine) {
+  const txt = (x, n) => typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, n) : '';
+  for (const k of ['a', 'b', 'monogram', 'town', 'venue', 'dress', 'dressNote', 'rsvpBy']) { const v = txt(mine[k], 90); if (v) WEDDING[k] = v; }
+  for (const k of ['start', 'end']) if (!isNaN(new Date(mine[k]))) WEDDING[k] = String(mine[k]);
+  if (Array.isArray(mine.meals) && mine.meals.length) WEDDING.meals = mine.meals.slice(0, 8).map(m => txt(m, 40)).filter(Boolean);
+  if (Array.isArray(mine.schedule) && mine.schedule.length) WEDDING.schedule = mine.schedule.slice(0, 8).map(x => ({ time: txt(x.time, 8), ampm: txt(x.ampm, 4), what: txt(x.what, 50), where: txt(x.where, 80) }));
+  if (Array.isArray(mine.story)) mine.story.slice(0, 2).forEach((x, i) => { if (x && txt(x.text, 400)) Object.assign(WEDDING.story[i], { yr: txt(x.yr, 4) || WEDDING.story[i].yr, text: txt(x.text, 400), ...(txt(x.title, 60) ? { title: txt(x.title, 60) } : {}) }); });
+  WEDDING.map = 'https://maps.google.com/?q=' + encodeURIComponent(WEDDING.venue + ' ' + WEDDING.town);
+}
+const look = ['boho', 'noir', 'coast'].includes(Q.get('look')) ? Q.get('look') : mine && ['boho', 'noir', 'coast'].includes(mine.look) ? mine.look : WEDDING.look;
 document.documentElement.dataset.look = look;
-document.querySelector('meta[name=theme-color]').content = look === 'noir' ? '#0d0b0a' : '#efe4d4';
+document.querySelector('meta[name=theme-color]').content = { noir: '#0d0b0a', coast: '#dcefed' }[look] || '#efe4d4';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const post = (event, data) => { if (EMBED && parent !== window) parent.postMessage({ sy: 'invite', event, ...data }, '*'); };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -604,12 +642,15 @@ const THEME = {
     motes: ['192,112,78', '142,155,122', '212,162,76', '230,200,170'], petals: true },
   noir: { wax: [[200, 154, 74], [255, 238, 196], [66, 40, 12]], emblem: 'beads', font: '"Pinyon Script", cursive', fontSize: .25, shine: 70, gloss: .9,
     motes: ['242,213,138'], petals: false },
+  coast: { wax: [[226, 110, 92], [255, 226, 216], [96, 28, 20]], emblem: 'wreath', font: '"Pinyon Script", cursive', fontSize: .25, shine: 46, gloss: .7,
+    motes: ['255,255,255', '240,144,127', '250,214,205'], petals: true },
 }[look];
 
 const liner = $('liner');
 liner.innerHTML = look === 'noir'
   ? '<path d="M0 22a18 18 0 0 1 36 0M-18 11a18 18 0 0 1 36 0M18 11a18 18 0 0 1 36 0" fill="none" stroke="#c9a14a" stroke-width=".9" opacity=".55"/><path d="M0 22a10 10 0 0 1 20 0M16 22a10 10 0 0 1 20 0" fill="none" stroke="#c9a14a" stroke-width=".5" opacity=".35" transform="translate(-2 0)"/>'
   : '<g fill="none" stroke-linecap="round"><path d="M6 20 C 8 12, 14 8, 18 6" stroke="#8e9b7a" stroke-width="1"/><path d="M10 15 q-5 -1 -6 -5 q5 0 6 5M14 10 q-4 -3 -3 -7 q4 2 3 7M14 11 q4 -1 7 2 q-4 2 -7 -2" stroke="#8e9b7a" stroke-width=".8"/><path d="M24 22 a6 6 0 0 1 12 0" stroke="#c0704e" stroke-width=".8" opacity=".7"/><circle cx="30" cy="8" r="1.4" fill="#d4a24c" stroke="none" opacity=".7"/></g>';
+if (look === 'coast') liner.innerHTML = '<path d="M0 14 q5 -7 10 0 t10 0 t10 0 t10 0M0 22 q5 -7 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#e98a78" stroke-width="1" opacity=".5"/>';
 liner.setAttribute('width', look === 'noir' ? 36 : 40); liner.setAttribute('height', look === 'noir' ? 22 : 26);
 
 $('sprig').innerHTML = `<g fill="none" stroke-linecap="round">
@@ -618,6 +659,12 @@ $('sprig').innerHTML = `<g fill="none" stroke-linecap="round">
   <path d="M140 116 C 120 104, 104 98, 84 98" stroke="#7d8a6a" stroke-width="1.6"/>
   ${[0, 1, 2, 3, 4].map(i => { const x = 136 - i * 12, y = 113 - i * 3.4; return `<ellipse cx="${x}" cy="${y - 6}" rx="5.5" ry="4.2" fill="#9aa78a" stroke="#7d8a6a" stroke-width=".6"/><ellipse cx="${x - 3}" cy="${y + 6}" rx="5" ry="3.8" fill="#8e9b7a" stroke="#6f7c5e" stroke-width=".6"/>`; }).join('')}
   <path d="M120 118 C 100 112, 86 116, 72 124" stroke="#c0704e" stroke-width="1.2"/><circle cx="72" cy="124" r="3.2" fill="#c0704e"/><circle cx="86" cy="116.5" r="2.4" fill="#d4a24c"/></g>`;
+
+if (look === 'coast') {
+  const star = Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? 13 : 36; return (52 + Math.cos(a) * d).toFixed(1) + ',' + (56 + Math.sin(a) * d).toFixed(1); }).join(' ');
+  $('sprig').innerHTML = `<polygon points="${star}" fill="#ef9a86" stroke="#ef9a86" stroke-width="13" stroke-linejoin="round"/><polygon points="${star}" fill="none" stroke="#fbd3c8" stroke-width="2" stroke-linejoin="round" stroke-dasharray="1 5" stroke-linecap="round"/>
+  <g transform="translate(112 78) rotate(16)"><path d="M0 26 L-9 19 C-34 10 -36 -14 -20 -24 C-12 -32 12 -32 20 -24 C36 -14 34 10 9 19Z" fill="#fff6f1" stroke="#e3b8a8" stroke-width="1.6"/>${[-22, -13, -4.5, 4.5, 13, 22].map(x => `<path d="M0 22 L${x} ${-23 + Math.abs(x) * .35}" stroke="#eac6b8" stroke-width="1.5" fill="none"/>`).join('')}</g>`;
+}
 
 const corner = `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path d="M0 40 C 60 50, 110 80, 150 140" stroke="#8e9b7a" stroke-width="1.6"/>

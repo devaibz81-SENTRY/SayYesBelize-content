@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start your invitation</title>
+<meta name="description" content="Tell us about your wedding, pick a look and watch your own invitation come together. Takes about five minutes.">
+<meta property="og:title" content="Start your wedding invitation">
+<meta property="og:description" content="Answer a few questions and watch your own invitation come together.">
+<meta property="og:image" content="https://say-yes-bz.vercel.app/img/og.jpg">
+<meta name="theme-color" content="#fff8f6">
+<link rel="icon" href="img/mark.jpg">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sy.css">
+<style>
+body{background:var(--shell)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,42vw);min-height:100vh;min-height:100svh}
+.ask1{display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(16px,5vw,84px);min-height:inherit}
+.bar1{display:flex;align-items:center;gap:18px;padding:16px 0 10px}
+.bar1 .brand img{width:40px}.bar1 .brand{font-size:19px}
+.prog{flex:1;height:8px;border-radius:4px;background:#f3e0e4;overflow:hidden}.prog i{display:block;height:100%;border-radius:4px;background:var(--pink);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.bar1 small{font-size:15px;color:var(--muted);white-space:nowrap}
+.ask1 form{display:grid;align-content:center}
+.q{max-width:620px;width:100%;padding:20px 0 28px}
+.q.on{animation:come .45s cubic-bezier(.2,.9,.3,1)}@keyframes come{from{opacity:0;transform:translateX(34px)}}
+.q h1,.q h2{font-size:clamp(36px,4.4vw,62px)}.q>p{color:var(--muted);font-size:19px;margin-top:10px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-top:28px}.g>.w{grid-column:1/-1}
+.f input,.f textarea,.f select{min-height:56px;border-radius:16px;font-size:19px}.f textarea{min-height:104px;resize:vertical}
+.opts span{min-height:50px}
+.tick{display:flex;align-items:center;gap:12px;min-height:50px;cursor:pointer;font-weight:500}.tick input{width:26px;height:26px;accent-color:var(--rose);margin:0;flex:none}
+.nav1{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:linear-gradient(#fff8f600,var(--shell) 26%);z-index:4}
+.nav1 .btn{min-height:58px;font-size:19px;padding:0 34px}.nav1 .bk{background:none;border:0;min-height:58px;padding:0 14px 0 0;font-weight:500}
+.nav1 .err{margin:0;flex:1;text-align:right}
+/* the couple's own invitation, live */
+.see{position:sticky;top:0;height:100vh;height:100svh;background:#7b4b94 url(img/sunset.webp) 72% 60%/cover;display:grid;place-items:center;align-content:center;gap:16px;color:#fff;overflow:hidden}
+.see::before{content:"";position:absolute;inset:0;background:linear-gradient(#2a133380,#2a133320 40%,#2a1333a6)}
+.see>*{position:relative}.see .phone{--k:.76}.see p{font-weight:500;font-size:18px;text-align:center;padding:0 20px}
+.see iframe{display:block;width:402px;height:874px;border:0;background:#efe4d4}
+@media(max-height:820px){.see .phone{--k:.68}}@media(min-height:940px){.see .phone{--k:.86}}
+/* looks */
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.looks label{position:relative;cursor:pointer;display:block;text-align:center;font-weight:500;line-height:1.2}
+.looks input{position:absolute;opacity:0}
+.looks .pic{display:block;border-radius:20px;overflow:hidden;aspect-ratio:402/760;margin-bottom:9px;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .3s cubic-bezier(.2,1.5,.4,1);box-shadow:0 18px 26px -18px #2a1333aa}
+.looks img{width:100%;height:100%;object-fit:cover;object-position:top}
+.looks input:checked~.pic{outline-color:var(--rose);transform:translateY(-4px)}.looks input:focus-visible~.pic{outline-color:#e2447b}
+.looks .new{background:linear-gradient(150deg,#ff9db9,#ff6a9b 55%,#ff8f7a);display:grid;place-items:center;font:400 66px/1 var(--show);color:var(--ink)}
+.want{display:grid;gap:10px;margin-top:24px}
+.want label{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 18px;min-height:60px;cursor:pointer;font-weight:500;font-size:18.5px;line-height:1.25}
+.want label:has(:checked){border-color:var(--rose);background:var(--blush-l)}.want span{flex:1}.want small{color:var(--muted);font-weight:400;font-size:15px;white-space:nowrap}
+.want input{width:26px;height:26px;accent-color:var(--rose);margin:0;flex:none}
+.tot{margin-top:20px;border-radius:20px;background:var(--plum);color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;justify-content:space-between}.tot b{font:400 27px/1.1 var(--show)}
+.rows{display:grid;gap:10px}.rows>div{display:grid;grid-template-columns:146px minmax(0,1fr) minmax(0,1.1fr) 40px;gap:8px}.rows input{min-height:54px;border:1.5px solid #c3b3c6;border-radius:14px;padding:8px 12px;font-size:17px;background:#fff;width:100%}.rows button{border:0;background:none;font-size:26px;color:var(--muted)}
+.more{margin-top:10px;min-height:48px;border-radius:999px;border:1.5px solid #c3b3c6;background:#fff;padding:0 20px;font-weight:500}
+.sum{margin-top:20px;display:grid;gap:22px}.sum h3{font:400 24px/1.1 var(--show);display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}.sum h3 button{border:0;background:none;font:500 17px/1 var(--sans);text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.sum dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:8px 0}.sum dt{color:var(--muted)}.sum dd{font-weight:500;white-space:pre-line;overflow-wrap:anywhere}
+.q .code1{font:400 clamp(64px,9vw,120px)/1 var(--show);letter-spacing:.05em;margin:20px 0 6px}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}.ask1{min-height:100svh}.ask1 form{align-content:start}.app.peek{align-content:start}.app.peek .ask1{min-height:0;grid-template-rows:auto auto auto}
+ .see{display:none;position:relative;height:auto;padding:26px 0 40px;margin-top:6px}.app.peek .see{display:grid}.see .phone{--k:.74}
+ .q{padding:14px 0 18px}.q h1,.q h2{font-size:38px}.q>p{font-size:18px}
+ .looks{grid-template-columns:repeat(2,minmax(0,1fr))}.looks .pic{aspect-ratio:402/620}
+ .rows>div{grid-template-columns:138px minmax(0,1fr) 36px}.rows>div input:nth-of-type(3){grid-column:1/3}
+ .sum dl div{grid-template-columns:112px minmax(0,1fr)}.bar1 .brand span{display:none}
+ .nav1 .btn{flex:1}
+}
+@media(max-width:480px){.g{grid-template-columns:minmax(0,1fr)}.g.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <main class="ask1">
+    <div class="bar1"><a class="brand" href="/weddings" aria-label="Say Yes Belize weddings"><img src="img/mark.png" alt="" width="249" height="231"><span>Say Yes Belize</span></a><div class="prog" aria-hidden="true"><i id="pg"></i></div><small id="ct" aria-live="polite"></small></div>
+    <form id="form" novalidate>
+      <section class="q" data-q="who" hidden><h1>Who’s getting married?</h1><p>First names are perfect. Watch the wax, those are your initials.</p><div class="g two"><label class="f">One of you<input data-k="a" maxlength="24" autocomplete="off" placeholder="Ana"></label><label class="f">The other one<input data-k="b" maxlength="24" autocomplete="off" placeholder="Marco"></label></div></section>
+      <section class="q" data-q="when" hidden><h2>When’s the big day?</h2><div class="g two"><label class="f">Date<input data-k="date" type="date"></label><label class="f">What time does it start?<input data-k="time" type="time"></label><label class="tick w"><input type="checkbox" data-k="nodate">We don’t have a date yet</label></div></section>
+      <section class="q" data-q="where" hidden><h2>Where is it?</h2><div class="g"><div class="w f"><label for="town">Town or island</label><input id="town" data-k="town" maxlength="60" autocomplete="off" placeholder="Placencia"><div class="opts" id="towns"></div></div><label class="f w">Venue <small>if you know it</small><input data-k="venue" maxlength="90" autocomplete="off" placeholder="On the beach by the pier"></label><label class="f w">Is the party somewhere else? <small>leave it empty if it’s the same place</small><input data-k="party" maxlength="90" autocomplete="off"></label></div></section>
+      <section class="q" data-q="guests" hidden><h2>Who’s coming?</h2><p>A guess is fine. You add the real list later.</p><div class="g"><label class="f">About how many guests?<input data-k="guests" type="number" inputmode="numeric" min="1" max="2000" placeholder="120"></label><label class="f">Reply by <small>if you know</small><input data-k="reply" type="date"></label><fieldset class="w"><legend>Are kids invited?</legend><div class="opts" data-r="kids"></div></fieldset><fieldset class="w"><legend>Can guests bring someone?</legend><div class="opts" data-r="plus"></div></fieldset></div></section>
+      <section class="q" data-q="look" hidden><h2>Pick your look</h2><p>It’s already got your names on it. Break the seal and have a look around.</p><div class="looks" id="looks"></div><label class="f" id="ideaw" style="margin-top:20px" hidden>What do you have in mind?<textarea data-k="idea" maxlength="600" placeholder="Colors, flowers, a movie, a place, a link to something you love"></textarea></label></section>
+      <section class="q" data-q="want" hidden><h2>What should it do for you?</h2><p>Every invitation already opens like a letter, gives each guest their own link and takes replies with meals. Add what you like.</p><div class="want" id="want"></div><div class="tot"><b id="pk"></b><span id="pr"></span></div></section>
+      <section class="q" data-q="story" hidden><h2>Tell us your story</h2><p>A few lines each. We’ll tidy the words with you.</p><div class="g"><label class="f w">How did you meet?<textarea data-k="met" maxlength="400" placeholder="A borrowed umbrella and a missed water taxi"></textarea></label><label class="f w">How did the question get asked?<textarea data-k="ask" maxlength="400"></textarea></label><label class="f">Year you met<input data-k="metYear" inputmode="numeric" maxlength="4" placeholder="2019"></label><label class="f">Year of the yes<input data-k="askYear" inputmode="numeric" maxlength="4" placeholder="2025"></label><fieldset class="w"><legend>Do you have photos for it?</legend><div class="opts" data-r="photos"></div></fieldset></div></section>
+      <section class="q" data-q="day" hidden><h2>How does the day run?</h2><p>Leave out anything you don’t know yet.</p><div class="g"><div class="w"><div class="rows" id="rows"></div><button class="more" type="button" id="addr">Add another moment</button></div><label class="f w">Dress code<input data-k="dress" maxlength="80" autocomplete="off" placeholder="Beach formal, light colors"></label><label class="f w">Meals guests can pick from<input data-k="meals" maxlength="200" autocomplete="off" placeholder="Grilled snapper, coconut chicken, vegetable curry"></label><fieldset class="w"><legend>Do you want a page for gifts?</legend><div class="opts" data-r="gifts"></div><small style="color:var(--muted);font-size:16px">Don’t type bank details here. We’ll get those from you on WhatsApp.</small></fieldset></div></section>
+      <section class="q" data-q="touch" hidden><h2>How do we reach you?</h2><div class="g"><label class="f">Your name<input data-k="who" maxlength="40" autocomplete="name"></label><label class="f">WhatsApp number<input data-k="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="600-0000"></label><label class="f w">When do you want the invitations to go out? <small>if you know</small><input data-k="out" type="date"></label><label class="f w">Anything else we should know?<textarea data-k="more" maxlength="600"></textarea></label></div></section>
+      <section class="q" data-q="check" hidden><h2>Check it over</h2><p>Nothing to pay here. We confirm the price with you on WhatsApp before we build anything.</p><div class="sum" id="sum"></div></section>
+      <section class="q" data-q="done" hidden><h2 id="dh">We’ve got it.</h2><p>This is your order code. Keep it to follow along.</p><p class="code1" id="code" style="color:var(--ink)"></p><div class="row"><a class="btn pink" id="wa" target="_blank" rel="noopener">Say hi on WhatsApp</a><a class="btn line" id="tr">Follow my order</a></div><p style="margin-top:26px">Next, we message you to confirm the package, the price and the date. Then we build it with you, and you see it before anyone else does.</p></section>
+    </form>
+    <div class="nav1" id="nav"><button class="bk" type="button" id="bk">Back</button><p class="err" id="err" role="alert"></p><button class="btn" type="button" id="nx">Next</button></div>
+  </main>
+  <aside class="see" aria-label="Your invitation, live"><div class="phone"><div class="bod"><div class="glass" id="glass"><iframe id="inv" title="Your invitation" tabindex="-1"></iframe></div></div></div><p id="cap"></p></aside>
+</div>
+<script src="brief.js"></script>
+<script src="news.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), B = SYBrief, KEY = 'syStart', esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fresh = () => ({look: 'boho', want: [], extra: [], time: '16:00', sched: [{time: '16:00', what: 'Ceremony', where: ''}, {time: '17:00', what: 'Cocktails', where: ''}, {time: '18:30', what: 'Dinner and dancing', where: ''}]});
+let A = fresh(), at = 0, sent = '';
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.A) { A = {...fresh(), ...s.A}; at = s.at | 0; } } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({A, at})); } catch (e) {} };
+const steps = () => ['who', 'when', 'where', 'guests', 'look', 'want', ...(A.want.includes('story') ? ['story'] : []), 'day', 'touch', 'check'];
+const el = q => document.querySelector(`[data-q=${q}]`);
+
+// ---- choices
+const OPT = {kids: [['yes', 'Yes'], ['some', 'Some'], ['no', 'Adults only']], plus: [['yes', 'Yes'], ['some', 'Some of them'], ['no', 'No']], photos: [['yes', 'Yes, I’ll send them on WhatsApp'], ['later', 'Not yet']], gifts: [['yes', 'Yes'], ['no', 'No']]};
+for (const f of document.querySelectorAll('[data-r]')) { const k = f.dataset.r; f.innerHTML = OPT[k].map(([v, t]) => `<label><input type="radio" name="${k}" value="${v}"${A[k] === v ? ' checked' : ''}><span>${t}</span></label>`).join(''); f.addEventListener('change', e => { A[k] = e.target.value; save(); }); }
+$('towns').innerHTML = ['Placencia', 'San Pedro', 'Caye Caulker', 'Hopkins', 'San Ignacio', 'Belize City'].map(t => `<label><input type="radio" name="tn" value="${t}"${A.town === t ? ' checked' : ''}><span>${t}</span></label>`).join('');
+$('towns').addEventListener('change', e => { A.town = $('town').value = e.target.value; save(); show(); });
+$('looks').innerHTML = [['boho', 'Boho'], ['noir', 'Noir and gold'], ['coast', 'Coast'], ['new', 'Make me a new one']].map(([k, n]) => `<label><input type="radio" name="look" value="${k}"${A.look === k ? ' checked' : ''}><span class="pic${k === 'new' ? ' new' : ''}">${k === 'new' ? '+' : `<img src="img/look-${k}.webp" alt="" width="402" height="874">`}</span>${n}</label>`).join('');
+const idea = () => { $('ideaw').hidden = A.look !== 'new'; };
+$('looks').addEventListener('change', e => { A.look = e.target.value; save(); idea(); show(1); }); idea();
+$('want').innerHTML = [...Object.entries(B.WANT).map(([k, [n, p]]) => ['want', k, n, p]), ...Object.entries(B.EXTRA).map(([k, n]) => ['extra', k, n, 'Extra'])].map(([g, k, n, p]) => `<label><input type="checkbox" data-g="${g}" value="${k}"${A[g].includes(k) ? ' checked' : ''}><span>${n}</span><small>${p}</small></label>`).join('');
+const price = () => { const p = B.pack(A); $('pk').textContent = p; $('pr').textContent = p === 'Essential' ? 'From $300' : 'We’ll send you a quote on WhatsApp'; };
+$('want').addEventListener('change', e => { const L = A[e.target.dataset.g], v = e.target.value; if (e.target.checked) L.push(v); else L.splice(L.indexOf(v), 1); save(); price(); count(); });
+
+// ---- typed answers
+for (const i of document.querySelectorAll('[data-k]')) { const k = i.dataset.k; if (i.type === 'checkbox') i.checked = !!A[k]; else if (A[k]) i.value = A[k]; i.addEventListener('input', () => { A[k] = i.type === 'checkbox' ? i.checked : i.value; $('err').textContent = ''; if (k === 'nodate' && i.checked) { A.date = ''; document.querySelector('[data-k=date]').value = ''; } if (k === 'date' && i.value) { A.nodate = false; document.querySelector('[data-k=nodate]').checked = false; } if (k === 'town') for (const r of $('towns').querySelectorAll('input')) r.checked = r.value === i.value; save(); if (['a', 'b', 'date', 'time', 'town', 'venue'].includes(k)) show(); }); }
+const rows = () => { $('rows').innerHTML = A.sched.map((x, i) => `<div data-i="${i}"><input type="time" data-s="time" aria-label="Time" value="${esc(x.time || '')}"><input data-s="what" aria-label="What happens" maxlength="50" placeholder="What" value="${esc(x.what || '')}"><input data-s="where" aria-label="Where" maxlength="80" placeholder="Where" value="${esc(x.where || '')}"><button type="button" aria-label="Remove this moment">×</button></div>`).join(''); $('addr').hidden = A.sched.length >= 8; };
+$('rows').addEventListener('input', e => { A.sched[e.target.parentNode.dataset.i][e.target.dataset.s] = e.target.value; save(); });
+$('rows').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { A.sched.splice(e.target.parentNode.dataset.i, 1); save(); rows(); } });
+$('addr').onclick = () => { A.sched.push({time: '', what: '', where: ''}); save(); rows(); $('rows').lastElementChild.querySelector('[data-s=what]').focus(); }; rows();
+
+// ---- their own invitation, rebuilt a moment after they stop typing
+let wait1, last = '';
+const inv = $('inv');
+function show(now) { clearTimeout(wait1); wait1 = setTimeout(() => {
+  const w = B.wedding({...A, a: A.a || 'Ana', b: A.b || 'Marco'}), t = JSON.stringify(w); if (t === last) return; last = t; try { sessionStorage.syDraft = t; } catch (e) {}
+  $('glass').classList.toggle('lt', w.look === 'noir'); $('cap').textContent = A.a && A.b ? `${B.names(A)}, this one’s yours. Tap the seal.` : 'Your invitation shows up here as you type.';
+  inv.src = 'invite.html?draft=1&embed=1&look=' + w.look + '&t=' + Date.now();
+}, now ? 30 : 750); }
+// turn the envelope over by itself, so the wax with their initials is what they see
+inv.addEventListener('load', () => { setTimeout(() => { try { const d = inv.contentDocument; d.getElementById('front').click(); const s = d.createElement('style'); s.textContent = 'html{scrollbar-width:none}.kicker{padding-top:26px}#skip{visibility:hidden}'; d.head.append(s); } catch (e) {} }, 900); });
+
+// ---- moving between questions
+const bad = {
+  who: () => !A.a?.trim() || !A.b?.trim() ? ['a', 'We need both names first.'] : 0,
+  when: () => !A.date && !A.nodate ? ['date', 'Pick a date, or tick that you don’t have one yet.'] : 0,
+  where: () => !A.town?.trim() ? ['town', 'Which town or island?'] : 0,
+  guests: () => !(+A.guests > 0) ? ['guests', 'A rough number is fine.'] : 0,
+  look: () => A.look === 'new' && !A.idea?.trim() ? ['idea', 'Tell us a little about what you have in mind.'] : 0,
+  touch: () => !A.who?.trim() ? ['who', 'Who should we ask for?'] : (A.phone || '').replace(/\D/g, '').length < 7 ? ['phone', 'Add your WhatsApp number so we can reply.'] : 0
+};
+const count = () => { const S = steps(); $('ct').textContent = `${at + 1} of ${S.length}`; $('pg').style.width = (at + 1) / S.length * 100 + '%'; };
+function go(n, quiet) {
+  const S = steps(); at = Math.max(0, Math.min(S.length - 1, n)); const q = S[at];
+  for (const s of document.querySelectorAll('.q')) { s.hidden = s.dataset.q !== q; s.classList.toggle('on', !quiet && s.dataset.q === q); }
+  $('app').classList.toggle('peek', ['who', 'look'].includes(q)); $('bk').style.visibility = at ? '' : 'hidden'; $('nx').textContent = q === 'check' ? 'Send my order' : 'Next'; $('err').textContent = ''; count(); price(); if (q === 'check') sum(); save(); scrollTo(0, 0);
+  if (!quiet && innerWidth > 900) el(q).querySelector('input:not([type=radio]):not([type=checkbox]):not([type=date]):not([type=time]),textarea')?.focus({preventScroll: true});
+}
+function sum() { const map = {'The couple': 'who', 'Guests': 'guests', 'The invitation': 'look', 'Their story': 'story', 'The day': 'day', 'Getting in touch': 'touch'}; $('sum').innerHTML = B.lines(A).map(([t, L]) => `<div><h3>${{'The couple': 'You two', 'Their story': 'Your story'}[t] || t}<button type="button" data-go="${map[t]}">Change</button></h3><dl>${L.map(([k, v]) => `<div><dt>${{'Their idea': 'Your idea', 'How they met': 'How you met'}[k] || k}</dt><dd>${esc(k === 'Look' && A.look === 'new' ? 'A new one, just for you' : v)}</dd></div>`).join('')}</dl></div>`).join(''); }
+$('sum').onclick = e => { const b = e.target.closest('[data-go]'); if (b) go(Math.max(0, steps().indexOf(b.dataset.go))); };
+$('bk').onclick = () => go(at - 1);
+const next = () => { const q = steps()[at], x = bad[q] && bad[q](); if (x) { $('err').textContent = x[1]; document.querySelector(`[data-k=${x[0]}]`)?.focus(); return; } if (q === 'check') return send(); go(at + 1); };
+$('nx').onclick = next; $('form').onsubmit = e => { e.preventDefault(); next(); };
+$('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !e.target.closest('.rows')) { e.preventDefault(); next(); } });
+
+// ---- the order: it lands on the same order board as everything else
+const makeId = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
+async function send() {
+  const L = steps(), miss = L.find(q => bad[q] && bad[q]()); if (miss) { go(L.indexOf(miss)); $('err').textContent = bad[miss]()[1]; return; }
+  $('nx').disabled = true; $('nx').textContent = 'Sending'; $('err').textContent = '';
+  const {nodate, ...w} = A; w.pack = B.pack(A); w.sched = A.sched.filter(x => x.what?.trim());
+  try {
+    for (let i = 0; ; i++) {
+      sent ||= makeId();
+      const r = await fetch('/api/shop?op=order', {method: 'POST', body: JSON.stringify({order: {id: sent, customer: {name: B.names(A).slice(0, 40), phone: A.phone}, needBy: A.out || '', note: '', ship: {to: '', where: A.town || ''}, items: [{p: 'wed', q: 1, w}]}}), signal: AbortSignal.timeout(20000)}), o = await r.json().catch(() => ({}));
+      if (r.ok) break; if (r.status === 409 && i < 3) { sent = ''; continue; } throw new Error(o.error || 'That didn’t send. Try again.');
+    }
+    $('code').textContent = sent; $('dh').textContent = `We’ve got it, ${A.a.trim()} and ${A.b.trim()}.`; $('tr').href = '/track#track-' + sent;
+    $('wa').href = 'https://wa.me/5016332821?text=' + encodeURIComponent(`Hi Say Yes Belize! We just sent our wedding order ${sent}.\n${B.names(A)}, ${A.date ? B.day(A.date) : 'date not set yet'}, ${A.town}.\nLook: ${A.look === 'new' ? 'a new one' : B.LOOKS[A.look]}. Package: ${B.pack(A)}.`);
+    for (const s of document.querySelectorAll('.q')) s.hidden = s.dataset.q !== 'done'; el('done').classList.add('on'); $('nav').hidden = true; $('pg').style.width = '100%'; $('ct').textContent = 'Done'; $('app').classList.add('peek'); scrollTo(0, 0); try { localStorage.removeItem(KEY); } catch (e) {}
+  } catch (e) { $('err').textContent = e.name === 'TimeoutError' || e.name === 'TypeError' ? 'That didn’t send. Check your signal and tap again. Your answers are saved.' : e.message; $('nx').textContent = 'Send my order'; }
+  $('nx').disabled = false;
+}
+go(at, true); show(1);
+}
+</script>
+</body>
+</html>
