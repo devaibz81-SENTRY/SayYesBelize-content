@@ -13,6 +13,8 @@ swap('public/index.html', [
   ['</head>', `<script src="/season.js"></script><style>html.love #stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffd3dc'%3E%3Cpath transform='translate(14 18) rotate(-14)' d='M12 21C5 15.500 1 11.500 1 7a6 6 0 0 1 11-3.300A6 6 0 0 1 23 7c0 4.500-4 8.500-11 14z'/%3E%3Cpath transform='translate(78 70) rotate(12) scale(.75)' d='M12 21C5 15.500 1 11.500 1 7a6 6 0 0 1 11-3.300A6 6 0 0 1 23 7c0 4.500-4 8.500-11 14z'/%3E%3C/g%3E%3C/svg%3E")}</style></head>`],
   ["let S={p:'orn',", "let S={p:SEASON.first,"],
   [".filter(([k])=>k!=='val'||vals().length).map(([k,v])=>[k,v.name,", ".filter(([k])=>(k!=='val'||vals().length)&&!SEASON.gone(k)).sort(SEASON.order).map(([k,v])=>[k,v.name+SEASON.note(k),"],
+  // sample names, never a customer's
+  ["orn:[['Name','Elena',", "orn:[['Name','Kim',"], ["key:[['Name','Elena',", "key:[['Name','Kim',"], ["'Maria & Jose'", "'Kim & Leo'"], ['Mom, Dad, Elena, Coco', 'Mom, Dad, Kim, Coco'],
   ['S={...S,...d};S.list=', 'S={...S,...d};if(SEASON.gone(S.p))S.p=SEASON.first;S.list=']
 ]);
 swap('public/engine.js', [["cash=n=>'$'+(", "cash=n=>'BZ$'+("]]);
@@ -32,6 +34,7 @@ swap('api/shop.js', [
 
 // the order board
 swap('public/print.html', [
+  ["t:['Elena','First Christmas','2026']", "t:['Kim','First Christmas','2026']"],
   ['<script src="/engine.js"></script><script>\n// Maker only', '<script src="/engine.js"></script><script src="/brief.js"></script><script src="/other-orders.js"></script><script>\n// Maker only'],
   ["fire:'Fireplace',key:'Keyring or bag tag',", "fire:'Fireplace',key:'Keyring or bag tag',alu:'Aluminum card',"],
   ["val:['gift','gifts']},kinds=", "val:['gift','gifts'],wed:['wedding invitation','wedding invitations'],alu:['aluminum card','aluminum cards']},kinds="],
