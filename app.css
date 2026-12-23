@@ -82,6 +82,9 @@
  .tiles dd{font-size:30px}
 }
 @container (max-width:470px){.floor{transform:rotateX(40deg) scale(.97)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles div{padding:9px 12px}.tb{scale:.8}.list li{flex-wrap:nowrap}.floor{left:2%;right:2%}.tabs button{font-size:13px;letter-spacing:-.02em}.bar h3{font-size:25px}}
+/* the app on a real phone's screen */
+.glass .appbox{height:874px}.glass .demo{height:874px;border:0;border-radius:0;box-shadow:none;margin:0}
+.glass .bar{padding:68px 18px 12px}.glass .bar h3{font-size:28px}.glass .demo .side{padding:7px 8px 30px}
 /* small phones */
 .mg{padding:26px 14px 0;color:#4a2c22;background:linear-gradient(#fbf5ea,#f3e6d3)!important}
 .mg .scr{font:400 34px/1 var(--script);text-align:center;margin-bottom:14px;white-space:nowrap}
@@ -112,7 +115,7 @@
 /* the finger that plays the demos */
 .finger{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(22,24,26,.28);border:3px solid #fff;box-shadow:0 6px 16px #0007;z-index:20;pointer-events:none;opacity:0;transition:transform .62s cubic-bezier(.45,.05,.2,1),opacity .25s}
 .finger.on{opacity:1}
-.finger::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #ff5c8d;opacity:0}
+.finger::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #ff6a9b;opacity:0}
 .finger.tap{background:rgba(255,92,141,.6)}
 .finger.tap::after{animation:tap .5s ease-out}
 @keyframes tap{0%{opacity:1}100%{opacity:0;transform:scale(2.3)}}

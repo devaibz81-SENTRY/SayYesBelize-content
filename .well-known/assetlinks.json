@@ -1,0 +1,1 @@
+[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "bz.sayyesbelize.app", "sha256_cert_fingerprints": ["CF:3E:59:66:9B:0D:0C:66:60:50:FD:33:9B:C5:23:3A:DC:D9:83:34:D8:2D:90:D2:87:85:AF:32:93:CF:96:26"]}}]
