@@ -112,7 +112,7 @@ $('looks').innerHTML = [['boho', 'Boho'], ['noir', 'Noir and gold'], ['coast', '
 const idea = () => { $('ideaw').hidden = A.look !== 'new'; };
 $('looks').addEventListener('change', e => { A.look = e.target.value; save(); idea(); show(1); }); idea();
 $('want').innerHTML = [...Object.entries(B.WANT).map(([k, [n, p]]) => ['want', k, n, p]), ...Object.entries(B.EXTRA).map(([k, n]) => ['extra', k, n, 'Extra'])].map(([g, k, n, p]) => `<label><input type="checkbox" data-g="${g}" value="${k}"${A[g].includes(k) ? ' checked' : ''}><span>${n}</span><small>${p}</small></label>`).join('');
-const price = () => { const p = B.pack(A); $('pk').textContent = p; $('pr').textContent = p === 'Essential' ? 'From $300' : 'We’ll send you a quote on WhatsApp'; };
+const price = () => { const p = B.pack(A); $('pk').textContent = p; $('pr').textContent = p === 'Essential' ? 'From BZ$300' : 'We’ll send you a quote on WhatsApp'; };
 $('want').addEventListener('change', e => { const L = A[e.target.dataset.g], v = e.target.value; if (e.target.checked) L.push(v); else L.splice(L.indexOf(v), 1); save(); price(); count(); });
 
 // ---- typed answers

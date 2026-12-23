@@ -22,6 +22,8 @@ export const inside = (html, page) => {
   if (!head) throw new Error('shop header changed');
   swap(head[0], HEADER);
   swap('</head>', LOOK + '</head>');
+  // the shop writes plain $; here it says BZ$ so visitors from abroad don't have to guess
+  const cash = "const money=n=>'$'+"; if (html.split(cash).length === 2) html = html.replace(cash, () => "const money=n=>'BZ$'+");
   const go = '{const m=/^\\/go\\/([a-z0-9-]{2,30})\\/?$/i.exec(location.pathname);if(m)';
   if (START[page]) swap(go, `{S.p=${JSON.stringify(START[page])};S.tab='s'}` + go);
   return html;
