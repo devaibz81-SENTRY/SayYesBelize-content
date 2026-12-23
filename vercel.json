@@ -1,14 +1,57 @@
 {
   "redirects": [
-    { "source": "/wood", "destination": "https://custom-wood-gifts.vercel.app/", "permanent": false },
-    { "source": "/gifts", "destination": "https://custom-wood-gifts.vercel.app/", "permanent": false },
-    { "source": "/pets", "destination": "https://custom-wood-gifts.vercel.app/go/pets", "permanent": false },
-    { "source": "/print", "destination": "https://custom-wood-gifts.vercel.app/print", "permanent": false }
+    {
+      "source": "/gifts",
+      "destination": "/wood",
+      "permanent": false
+    },
+    {
+      "source": "/pets",
+      "destination": "/wood/pets",
+      "permanent": false
+    },
+    {
+      "source": "/print",
+      "destination": "https://custom-wood-gifts.vercel.app/print",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/weddings", "destination": "/weddings.html" },
-    { "source": "/cards", "destination": "/aluminum.html" },
-    { "source": "/aluminum", "destination": "/aluminum.html" },
-    { "source": "/track", "destination": "/track.html" }
+    {
+      "source": "/wood",
+      "destination": "/api/wood"
+    },
+    {
+      "source": "/wood/:page",
+      "destination": "/api/wood?page=:page"
+    },
+    {
+      "source": "/engine.js",
+      "destination": "https://custom-wood-gifts.vercel.app/engine.js"
+    },
+    {
+      "source": "/fonts.js",
+      "destination": "https://custom-wood-gifts.vercel.app/fonts.js"
+    },
+    {
+      "source": "/api/shop",
+      "destination": "https://custom-wood-gifts.vercel.app/api/shop"
+    },
+    {
+      "source": "/weddings",
+      "destination": "/weddings.html"
+    },
+    {
+      "source": "/cards",
+      "destination": "/aluminum.html"
+    },
+    {
+      "source": "/aluminum",
+      "destination": "/aluminum.html"
+    },
+    {
+      "source": "/track",
+      "destination": "/track.html"
+    }
   ]
 }

@@ -1,6 +1,10 @@
 /* Say Yes Belize: shared look for the home, weddings and aluminum pages. */
 :root{color-scheme:light;--ink:#16181a;--muted:#54595c;--blush:#f4c8c1;--blush-l:#fdf0ee;--rose:#a8433f;--green:#1d4338;--sage:#dfe7e0;--teal:#0b6a72;--black:#101113;--silver:#d9dde0;--line:#d9d9d6;
 --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;--app:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--script:"Allura","Snell Roundhand",cursive}
+/* pages of this site fade into each other, so moving around feels like one page */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.top{view-transition-name:top}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}

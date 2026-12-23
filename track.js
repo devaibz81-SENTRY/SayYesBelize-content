@@ -1,6 +1,6 @@
 // Order tracking. Reads the stage Dev sets on the order board (/print). Shows no name, number or price.
 {
-const SHOP = 'https://custom-wood-gifts.vercel.app/api/shop?op=track&id=';
+const SHOP = '/api/shop?op=track&id=';
 const STAGE = [['new', 'We got it'], ['cutting', 'Being made'], ['ready', 'Ready'], ['sent', 'On the way'], ['done', 'Delivered']];
 const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const day = x => { const d = new Date(x); return isNaN(d) ? '' : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}); };
