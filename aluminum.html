@@ -5,45 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aluminum cards</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Engraved aluminum cards with a heart you can scan. Type your words, choose what the heart opens and order on WhatsApp.">
+<meta name="description" content="Engraved aluminum cards. Add your photo, see it the way the laser marks it, flip the card, look closer and order.">
 <meta name="theme-color" content="#101113">
 <link rel="icon" href="img/mark.jpg">
 <link rel="manifest" href="/app.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:wght@500&family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sy.css">
 <script src="season.js"></script>
 <style>
-.make{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);min-height:calc(100vh - 69px)}
-.see{background:#1b1d1f;color:#fff}
-.see>div{position:sticky;top:69px;height:calc(100vh - 69px);max-height:820px;display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:clamp(22px,3vw,44px) max(5vw,16px);background:radial-gradient(80% 60% at 42% 48%,#544c5c,#17131a 75%)}
-.see p{color:#c9ced1;max-width:32em}
-.see h1+p{margin-top:10px}
-.see h1{color:#fff}
-.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,2.4vw,40px);align-items:center;perspective:1300px}
-.opens{text-align:center;font-size:16px;color:#e6dce9;font-weight:500}.opens p{color:inherit;margin-bottom:12px}
-.opens .phone{--k:.42;text-align:left}
-@media(min-width:1500px){.opens .phone{--k:.52}}
+.make{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,1fr);min-height:calc(100vh - 69px)}
+.see{background:#17131a;color:#fff}
+.see>div{position:sticky;top:69px;height:calc(100vh - 69px);max-height:860px;display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:clamp(22px,3vw,44px) max(4vw,16px);background:radial-gradient(80% 60% at 50% 48%,#544c5c,#17131a 75%)}
+.see p{color:#c9ced1;max-width:34em}.see h1{color:#fff}.see h1+p{margin-top:10px}
+/* the card: drag it to turn it, tap to flip */
+#stage{display:grid;place-items:center;perspective:1500px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}#stage:active{cursor:grabbing}
+.lie{position:relative;width:min(100%,690px,calc((100vh - 400px)*1.59));min-width:min(100%,300px);aspect-ratio:86/54}
+.lie::before{content:"";position:absolute;left:5%;right:5%;bottom:-4%;height:18%;background:#000;opacity:.6;filter:blur(26px);border-radius:50%}
+#flip{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--x,0deg)) rotateY(var(--y,0deg));transition:transform .75s cubic-bezier(.2,.85,.25,1)}#flip.held{transition:none}
+.side{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3.72%/5.93%;overflow:hidden}.side.b{transform:rotateY(180deg)}.side canvas{width:100%;height:100%;display:block}
+.side::after{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,transparent 38%,#ffffff2b 47%,#ffffff3d 50%,#ffffff2b 53%,transparent 62%);transform:translateX(var(--g,-46%));transition:inherit}.held .side::after{transition:none}
+.ctl{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}.ctl .btn{min-height:48px}.ctl .btn.line{border-color:#ffffff80;color:#fff}.ctl p{flex:1 0 100%;text-align:center;max-width:none;font-size:16px}
+.set legend{padding:0}.set fieldset{padding:0;margin:0;border:0}.set{padding:clamp(22px,3vw,40px) max(3vw,16px) 60px;display:grid;gap:20px;align-content:start;max-width:640px}
+.set h2{font-size:30px;padding-top:24px;border-top:1px solid var(--line)}.set h2:first-of-type{border:0;padding-top:0}
+.pick{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.pick label{display:block;cursor:pointer;font-size:15.500px;text-align:center;line-height:1.25}.pick input{position:absolute;opacity:0;pointer-events:none}.pick canvas{width:100%;aspect-ratio:86/54;display:block;border-radius:8px;margin-bottom:6px;outline:3px solid transparent;outline-offset:3px}.pick input:checked+canvas{outline-color:var(--pink)}.pick input:checked~span{font-weight:600}.pick input:focus-visible+canvas{outline-color:#e2447b}
+.drop{margin-top:10px;display:flex;align-items:center;gap:16px;border:2px dashed #c3b3c6;border-radius:18px;padding:14px;cursor:pointer;line-height:1.35}.drop:hover,.over .drop{border-color:var(--pink);background:var(--blush-l)}.drop canvas{width:92px;height:72px;border-radius:10px;flex:none;background:var(--blush)}.drop b{display:block;font-weight:600}.drop span span{color:var(--muted);font-size:16px}#pf:focus-visible+.drop{outline:3px solid #e2447b;outline-offset:3px}
+.tune{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:14px}.tune label{font-size:16px;font-weight:500}.tune input{width:100%;accent-color:var(--rose);height:32px;margin:0;display:block}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;margin-top:6px}.tick input{width:22px;height:22px;accent-color:var(--rose);flex:none}
+.what{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}.what .phone{--k:.33;text-align:left}.what .opts{align-items:start}.what p{font-size:16px;text-align:center;color:var(--muted);margin-bottom:8px}
 .o1,.o2,.o3{height:874px;overflow:hidden;color:var(--ink)}
 .o1{background:#fff3ee;text-align:center}.o1 .ph1{height:470px;background:url(img/sunset-tall.webp) 60% 60%/cover}.o1 b{display:block;font:400 74px/1.05 var(--script);margin:26px 14px 4px;overflow-wrap:anywhere}.o1 span{font-size:22px}.o1 div+b+span+div{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:28px 16px}.o1 i{height:120px;border-radius:14px;background:url(img/rings.jpg) 50%/cover}.o1 i+i{background-image:url(img/ceremony.webp)}.o1 i+i+i{background-image:url(img/reception.webp)}
-.o2{background:#e9e2d6}.o2 header{background:var(--green);color:#fff;padding:66px 20px 16px;display:flex;gap:14px;align-items:center;font-size:24px;font-weight:500}.o2 header i{width:54px;height:54px;border-radius:50%;background:#f4c8c1;color:var(--ink);font:400 26px/54px var(--show);text-align:center}.o2 p{margin:26px 16px 0 60px;background:#d9f7c8;border-radius:20px 4px 20px 20px;padding:16px 20px;font-size:25px;line-height:1.35;color:var(--ink)}
-.o3{background:#fff}.o3 p{margin:64px 16px 18px;background:#f1eaf2;border-radius:16px;padding:13px 18px;font-size:21px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.o3 b{display:block;background:var(--plum);color:#fff;font:400 58px/1.05 var(--show);padding:90px 24px 70px;overflow-wrap:anywhere}.o3 i{display:block;height:20px;border-radius:10px;background:#eee4ef;margin:26px 24px 0}.o3 i+i{margin-top:16px;width:74%}
-#card{width:min(100%,640px);display:block;filter:drop-shadow(0 34px 34px rgba(0,0,0,.6));transform:rotateX(var(--x,7deg)) rotateY(var(--y,-9deg));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.set{padding:clamp(22px,3vw,44px) max(3vw,16px);display:grid;gap:20px;align-content:start;max-width:620px}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{width:48px;height:48px;border-radius:50%;border:1.5px solid #c3b3c6;background:#fff;font-size:24px;line-height:1}
-.qty output{min-width:44px;text-align:center;font-weight:600;font-size:22px}
-.pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:20px}
-.pay b{font:400 42px/1 var(--show)}
-.pay .btn{flex:1 1 230px}
+.what .o2 p,.what .o3 p{text-align:left}.o2{background:#e9e2d6}.o2 header{background:var(--green);color:#fff;padding:66px 20px 16px;display:flex;gap:14px;align-items:center;font-size:24px;font-weight:500}.o2 header i{width:54px;height:54px;border-radius:50%;background:#f4c8c1;color:var(--ink);font:400 26px/54px var(--show);text-align:center}.o2 p{margin:26px 16px 0 60px!important;background:#d9f7c8;border-radius:20px 4px 20px 20px;padding:16px 20px;font-size:25px!important;line-height:1.35;color:var(--ink)!important}
+.o3{background:#fff}.o3 p{margin:64px 16px 18px!important;background:#f1eaf2;border-radius:16px;padding:13px 18px;font-size:21px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)!important}.o3 b{display:block;background:var(--plum);color:#fff;font:400 58px/1.05 var(--show);padding:90px 24px 70px;overflow-wrap:anywhere}.o3 i{display:block;height:20px;border-radius:10px;background:#eee4ef;margin:26px 24px 0}.o3 i+i{margin-top:16px;width:74%}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:48px;height:48px;border-radius:50%;border:1.5px solid #c3b3c6;background:#fff;font-size:24px;line-height:1}.qty output{min-width:44px;text-align:center;font-weight:600;font-size:22px}
+.pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:20px}.pay b{font:400 42px/1 var(--show)}.pay .btn{flex:1 1 230px}
 .dot{width:18px;height:18px;border-radius:50%;background:linear-gradient(140deg,#3a3d40,#0c0d0e);box-shadow:0 0 0 1px #888}
 .note{color:var(--muted);font-size:16px}
-.who2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:22px}.who2>.w{grid-column:1/-1}
+.who2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.who2>.w{grid-column:1/-1}
 .extra{background:var(--blush);border-radius:18px;padding:14px 18px;font-weight:500;line-height:1.4}
+.files{background:var(--blush);border-radius:18px;padding:18px}.files .row{margin-top:12px}.files h2{border:0;padding:0}
 .done{padding:clamp(28px,4vw,64px) max(3vw,16px);max-width:620px}.done h2{font-size:clamp(36px,4vw,56px)}.done .code1{font:400 clamp(64px,7vw,104px)/1 var(--show);letter-spacing:.05em;margin:16px 0 4px}.done p{font-size:18px;color:var(--muted);margin-top:10px}
-@media(max-width:480px){.who2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:900px){.make{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.opens{display:grid;grid-template-columns:auto auto;gap:22px;align-items:center;text-align:left}.opens p{order:2;margin:0;font:400 26px/1.12 var(--show);color:#fff;max-width:6em}.opens .phone{--k:.36}.see>div{position:static;height:auto;padding-block:20px 22px;gap:14px}.set{max-width:none}}
+/* look closer */
+#near{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:radial-gradient(90% 70% at 50% 45%,#4b4452,#120e15);color:#fff;overflow:hidden}#near::backdrop{background:#120e15}
+#pan{position:absolute;inset:0;touch-action:none;cursor:grab;overflow:hidden}#pan:active{cursor:grabbing}#pan canvas{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:0;max-width:none}
+.nb{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;pointer-events:none}.nb .btn,#nx{pointer-events:auto;background:#fff;color:var(--ink);border-color:#fff;min-height:50px;padding:0 18px}.nb .sq{width:50px;padding:0;font-size:26px}
+#nx{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top,0px))}
+#bar{position:absolute;left:20px;top:max(24px,env(safe-area-inset-top,0px));font-size:16px;font-weight:500;text-shadow:0 1px 6px #000}#bar i{display:block;height:8px;border:2px solid #fff;border-top:0;margin-bottom:6px;box-shadow:0 2px 4px #0006}
+#mini{display:none}
+@media(max-width:480px){.who2{grid-template-columns:minmax(0,1fr)}.what{gap:12px}.what .phone{--k:.28}}
+@media(max-width:900px){.make{grid-template-columns:minmax(0,1fr)}.see>div{position:static;height:auto;padding-block:20px 20px;gap:22px}.lie{width:min(100%,560px)}.set{max-width:none}
+ #mini{display:block;position:fixed;z-index:40;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));width:148px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 14px #0007);transition:opacity .2s,transform .2s}#mini canvas{width:100%;display:block;aspect-ratio:86/54}#mini.off{opacity:0;pointer-events:none;transform:translateY(20px);visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#flip,.side::after{transition:none}}
 </style>
 </head>
 <body>
@@ -54,132 +67,49 @@
 </div></header>
 <main class="make">
   <section class="see"><div>
-    <header><h1>Aluminum cards</h1><p>Your words and a heart that scans, engraved in silver on black aluminum. Prefer wood? <a href="/wood">Open the wood shop</a>.</p></header>
-    <div class="stage" id="stage"><svg id="card" viewBox="0 0 860 540" role="img" aria-label="Preview of your card"></svg><div class="opens"><p>Scan it, this opens</p><div class="phone" aria-hidden="true"><div class="bod"><div class="glass" id="shows"></div></div></div></div></div>
-    <p id="tip">The heart really scans. Point another phone at it.</p>
+    <header><h1>Aluminum cards</h1><p>Your photo, your words and a heart that scans, engraved in silver on black aluminum. Prefer wood? <a href="/wood">Open the wood shop</a>.</p></header>
+    <div id="stage"><div class="lie"><div id="flip"><div class="side"><canvas id="front" role="img" aria-label="Front of your card"></canvas></div><div class="side b"><canvas id="back" role="img" aria-label="Back of your card"></canvas></div></div></div></div>
+    <div class="ctl"><button class="btn light" type="button" id="closer">Look closer</button><button class="btn line" type="button" id="turn">See the back</button><p id="tip">Drag the card to turn it in the light.</p></div>
   </div></section>
   <form class="set" id="set" novalidate>
-    <fieldset><legend>Who is it for?</legend><div class="opts" id="kinds"></div></fieldset>
+    <section class="files" id="files" hidden><h2 id="fh"></h2><p>Black is what the laser marks. Each file is 86 × 54 mm at 508 dots per inch. In LightBurn, turn on Pass-Through so every dot stays as it is.</p><div class="row"><button class="btn" type="button" data-file="front">Front, for the laser</button><button class="btn" type="button" data-file="back">Back, for the laser</button><a class="btn line" id="fp" target="_blank" rel="noopener">Their photo</a></div></section>
+    <h2>The front</h2>
+    <fieldset><legend>What’s it for?</legend><div class="opts" id="kinds"></div></fieldset>
+    <fieldset><legend>Pick a design</legend><div class="pick" id="designs"></div></fieldset>
+    <fieldset id="pbox"><legend id="pl">Your photo</legend><input class="sr" type="file" id="pf" accept="image/*"><label class="drop" for="pf"><canvas id="pt" width="184" height="144"></canvas><span><b id="ph1"></b><span id="ph2"></span></span></label>
+      <div class="tune" id="tune" hidden><label>Closer<input type="range" id="pz" min="1" max="3" step=".02" value="1"></label><label>Brighter<input type="range" id="plr" min="-1" max="1" step=".05" value="0"></label><label>Left and right<input type="range" id="px" min="-1" max="1" step=".02" value="0"></label><label>Up and down<input type="range" id="py" min="-1" max="1" step=".02" value="0"></label></div>
+      <label class="tick" id="lt"><input type="checkbox" id="later">I’ll send the photo on WhatsApp</label></fieldset>
     <label class="f" for="a">Big line<input id="a" maxlength="26" autocomplete="off"></label>
     <label class="f" for="b">Small line<input id="b" maxlength="40" autocomplete="off"></label>
+    <div class="who2" id="biz"><label class="f" for="c">Phone or email<input id="c" maxlength="40" autocomplete="off"></label><label class="f" for="d">Address or website<input id="d" maxlength="40" autocomplete="off"></label></div>
     <fieldset><legend>Lettering</legend><div class="opts" id="faces"></div></fieldset>
-    <fieldset><legend>What should the heart open?</legend><div class="opts" id="opens"></div></fieldset>
-    <label class="f" for="to" id="tol"><span id="tot"></span><input id="to" maxlength="160" autocomplete="off"></label>
-    <p class="note" id="ton"></p>
+    <h2>The back</h2>
+    <fieldset><legend>What goes there?</legend><div class="opts" id="backs"></div></fieldset>
+    <label class="f" for="msg" id="ml"><span id="mt"></span><input id="msg" maxlength="110" autocomplete="off"></label>
+    <div id="hbox" style="display:grid;gap:16px"><div class="what"><fieldset><legend>What should the heart open?</legend><div class="opts" id="opens"></div></fieldset><div><p>Scan it, this opens</p><div class="phone" aria-hidden="true"><div class="bod"><div class="glass" id="shows"></div></div></div></div></div>
+      <label class="f" for="to" id="tol"><span id="tot"></span><input id="to" maxlength="160" autocomplete="off"></label><p class="note" id="ton"></p></div>
+    <h2>Your order</h2>
     <fieldset><legend>Color</legend><div class="opts"><label><input type="radio" name="color" value="Black" checked><span><i class="dot"></i>Black</span></label><label><input type="radio" name="color" value="Another color, please send me the choices"><span>Another color</span></label></div></fieldset>
     <p class="note" id="cn" hidden>We’ll send you a photo of the colors in stock on WhatsApp so you can pick.</p>
     <div class="f"><span id="ql">How many?</span><div class="qty" role="group" aria-labelledby="ql" style="margin-top:7px"><button type="button" id="less" aria-label="One less">−</button><output id="q" aria-live="polite">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
-    <div class="who2"><label class="f" for="nm">Your name<input id="nm" maxlength="40" autocomplete="name"></label><label class="f" for="ph">WhatsApp number<input id="ph" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="600-0000"></label>
+    <div class="who2 buy"><label class="f" for="nm">Your name<input id="nm" maxlength="40" autocomplete="name"></label><label class="f" for="ph">WhatsApp number<input id="ph" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="600-0000"></label>
       <fieldset class="w"><legend>Where should it go?</legend><div class="opts"><label><input type="radio" name="ship" value="twin"><span>San Ignacio or Santa Elena, free</span></label><label><input type="radio" name="ship" value="out"><span>Anywhere else in Belize</span></label></div></fieldset>
       <label class="f w" for="wh"><span id="whl">Street or place</span><input id="wh" maxlength="120" autocomplete="street-address"></label></div>
     <p class="extra" id="extra" hidden></p>
-    <div class="pay"><b id="sum"></b><button class="btn" id="send" type="button">Place my order</button></div>
+    <div class="pay buy"><b id="sum"></b><button class="btn" id="send" type="button">Place my order</button></div>
     <p class="err" id="err" role="alert"></p>
-    <p class="note">Each card is 86 × 54 mm, the size of a bank card. Want a photo on it? Send it in the chat. We confirm everything with you before engraving. Nothing is charged here.</p>
+    <p class="note buy">Each card is 86 × 54 mm, the size of a bank card. Your photo reaches us only when you order. We confirm everything with you before engraving. Nothing is charged here.</p>
   </form>
   <section class="done" id="done" hidden aria-live="polite"><h2 id="dh"></h2><p>This is your order code. Keep it to follow along.</p><p class="code1" id="code" style="color:var(--ink)"></p><div class="row"><a class="btn pink" id="wa" target="_blank" rel="noopener">Say hi on WhatsApp</a><a class="btn line" id="tr">Follow my order</a></div><p id="nxt"></p><p><button class="btn line" type="button" id="again">Design another card</button></p></section>
 </main>
+<button id="mini" class="off" type="button" aria-label="Back to the big preview"><canvas id="mc" width="516" height="324"></canvas></button>
+<dialog id="near" aria-label="Your card up close"><div id="pan"><canvas id="nc"></canvas></div><div id="bar"><i></i><span></span></div><button class="btn" id="nx" type="button">Done</button><div class="nb"><button class="btn sq" type="button" data-z="-" aria-label="Zoom out">−</button><button class="btn sq" type="button" data-z="+" aria-label="Zoom in">+</button><button class="btn" type="button" data-z="f">Flip</button><button class="btn" type="button" data-z="0">Whole card</button></div></dialog>
 <footer class="wrap"><div class="in"><a data-wa="Hi Say Yes Belize!" href="https://wa.me/5016332821">WhatsApp +501 633-2821</a><a href="https://www.instagram.com/say.yes.bz/" target="_blank" rel="noopener">Instagram @say.yes.bz</a><span>Say Yes Belize. Made in Belize.</span></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="heart.js"></script>
+<script src="card.js"></script>
 <script src="site.js"></script>
 <script src="news.js"></script>
-<script>
-{
-// ---- change these when prices or presets change
-let PRICE = 10; // the real price comes from Settings on the order board
-const MONEY = 'BZ$', SITE = 'https://say-yes-bz.vercel.app';
-const KINDS = {
-  wedding:  {n: 'Wedding',   a: 'Ana & Marco',   b: '12 June 2027, Placencia',  f: 'script',  o: 'invite'},
-  couple:   {n: 'Anniversary', a: 'Ana & Marco', b: 'Married 12 June 2027',     f: 'script',  o: 'page'},
-  business: {n: 'Business',  a: 'Reef & Rye',    b: 'Café, Burns Avenue',       f: 'clean',   o: 'chat'},
-  memory:   {n: 'In memory', a: 'Elsie Young',   b: '1941 to 2026',             f: 'classic', o: 'page'},
-  pet:      {n: 'Pet',       a: 'Coco',          b: 'If I’m lost, scan me',     f: 'script',  o: 'chat'},
-};
-const FACES = {script: ['Script', '"Allura",cursive', 400, 1.25], classic: ['Classic', '"Cormorant Garamond",Georgia,serif', 600, 1.05], clean: ['Clean', '"Jost",sans-serif', 600, .9]};
-const OPENS = {
-  invite: ['Our wedding invitation', '', '', 'If we’re making your invitation, the heart opens it. This sample heart opens our website.'],
-  page: ['A page or site we make', '', '', 'Photos, a story, a menu, a memorial. We build it with you. This sample heart opens our website.'],
-  chat: ['A WhatsApp chat', 'WhatsApp number', '600-0000', 'Anyone who scans it lands in a chat with this number.'],
-  link: ['My own link', 'Paste your link', 'instagram.com/yourname', 'Your website, Instagram, menu or photo album.'],
-};
-const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const S = {kind: 'wedding', a: '', b: '', f: 'script', o: 'page', to: {chat: '', link: ''}, q: 1, name: '', phone: '', ship: '', where: ''};
-const radios = (id, set, cur) => $(id).innerHTML = Object.entries(set).map(([k, v]) => `<label><input type="radio" name="${id}" value="${k}"${k === cur ? ' checked' : ''}><span>${v.n || v[0]}</span></label>`).join('');
-
-function target() {
-  if (S.o === 'chat') { let d = S.to.chat.replace(/\D/g, ''); if (d.length === 7) d = '501' + d; return d.length >= 9 ? 'https://wa.me/' + d : ''; }
-  if (S.o === 'link') { const t = S.to.link.trim().replace(/\s+/g, ''); return /^(https?:\/\/)?[^\/.]+\.[^\/.]{2,}/i.test(t) ? (/^https?:/i.test(t) ? t : 'https://' + t) : ''; }
-  return '';
-}
-const pen = document.createElement('canvas').getContext('2d');
-const wide = (t, f, size) => { pen.font = `${FACES[f][2]} ${size}px ${FACES[f][1]}`; return pen.measureText(t).width; };
-function fit(t, f, room, max) { const s = max * FACES[f][3]; return Math.min(s, s * room / Math.max(1, wide(t, f, s))); }
-
-function draw() {
-  const K = KINDS[S.kind], a = S.a.trim() || K.a, b = S.b.trim() || K.b, url = target() || SITE;
-  const H = heartQR(url), k = 384 / H.h, cx = 860 - 52 - H.w * k / 2, room = 860 - 52 - H.w * k - 52 - 34, fam = FACES[S.f];
-  // two short lines beat one tiny one
-  let rows = [a]; const cut = a.includes(' & ') ? a.split(' & ').map((x, i) => i ? '& ' + x : x) : a.split(/ (?=[^ ]*$)/);
-  if (cut.length > 1 && fit(a, S.f, room, 108) < 74) rows = cut;
-  const size = Math.min(...rows.map(r => fit(r, S.f, room, 108))), gap = size * (S.f === 'script' ? .98 : 1.04);
-  const small = Math.min(29, 29 * room / Math.max(1, wide(b, 'clean', 29))), block = gap * rows.length + 34 + small, y0 = 270 - block / 2 + size * .8;
-  $('card').innerHTML = `<defs><linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2e31"/><stop offset=".45" stop-color="#17181a"/><stop offset="1" stop-color="#0c0d0e"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f5f6"/><stop offset="1" stop-color="#c9ced2"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b9195"/><stop offset=".5" stop-color="#34383b"/><stop offset="1" stop-color="#6b7074"/></linearGradient></defs>
-  <rect x="2" y="2" width="856" height="536" rx="34" fill="url(#face)" stroke="url(#edge)" stroke-width="4"/>
-  ${rows.map((r, i) => `<text x="52" y="${y0 + i * gap}" font-family='${fam[1]}' font-weight="${fam[2]}" font-size="${size}" fill="#e3e7e9">${esc(r)}</text>`).join('')}
-  <path d="M54 ${y0 + (rows.length - 1) * gap + size * .34 + 6}h74" stroke="#aeb4b8" stroke-width="2.5"/>
-  <text x="52" y="${y0 + (rows.length - 1) * gap + size * .34 + 22 + small}" font-family='${FACES.clean[1]}' font-weight="500" font-size="${small}" fill="#c4cacd">${esc(b)}</text>
-  <g transform="translate(${cx} 270) scale(${k})">${H.svg}</g>`;
-  // what the phone shows after the scan
-  const host = (target() || 'yourlink.com').replace(/^https?:\/\//, '').replace(/\/$/, ''), num = S.to.chat.trim() || '600-0000', hi = {business: 'Hi! Are you open today?', pet: `Hi! I think I found ${a}.`}[S.kind] || 'Hi! I just scanned your card.';
-  const shows = S.o === 'invite' ? '<img src="img/film-boho.webp" alt="">' : S.o === 'page' ? `<div class="o1"><div class="ph1"></div><b>${esc(a)}</b><span>${esc(b)}</span><div><i></i><i></i><i></i></div></div>` : S.o === 'chat' ? `<div class="o2"><header><i>${esc(a[0] || 'S')}</i>${esc(num)}</header><p>${esc(hi)}</p></div>` : `<div class="o3"><p>${esc(host)}</p><b>${esc(a)}</b><i></i><i></i></div>`;
-  if ($('shows').dataset.is !== shows) { $('shows').dataset.is = shows; $('shows').innerHTML = shows; } $('shows').classList.toggle('lt', S.o === 'chat' || S.o === 'page');
-  const quote = S.o === 'page'; $('sum').textContent = quote ? 'Quote' : MONEY + PRICE * S.q; $('send').textContent = quote ? 'Get a quote' : 'Place my order';
-  $('extra').hidden = !quote && S.o !== 'invite'; $('extra').innerHTML = quote ? `Cards are ${MONEY}${PRICE} each. The page is extra. We’ll send you the price on WhatsApp before you decide.` : 'Don’t have an invitation with us yet? <a href="/start">Start one here</a>.';
-  $('q').textContent = S.q;
-  const O = OPENS[S.o], big = S.o === 'link' && url.length > 60 && target();
-  $('tol').hidden = !O[1]; $('tot').textContent = O[1]; $('to').placeholder = O[2]; $('ton').textContent = big ? 'That’s a long link. We’ll shorten it so the heart stays easy to scan.' : O[3];
-  $('cn').hidden = S_color() === 'Black';
-}
-const S_color = () => document.querySelector('[name=color]:checked').value;
-const words = () => [`Hi Say Yes Belize! I’d like ${S.q} aluminum card${S.q > 1 ? 's' : ''} (${S.o === 'page' ? 'with a page, please send me a quote' : MONEY + PRICE * S.q}).`, `Big line: ${S.a.trim()}`, S.b.trim() && `Small line: ${S.b.trim()}`, `Lettering: ${FACES[S.f][0]}`, `The heart opens: ${S.o === 'page' ? 'a page you make for me' : S.o === 'invite' ? 'our wedding invitation' : target() || OPENS[S.o][0]}`, `Color: ${S_color()}`].filter(Boolean).join('\n');
-function kind(k) { S.kind = k; const K = KINDS[k]; S.f = K.f; S.o = K.o; radios('faces', FACES, S.f); radios('opens', OPENS, S.o); $('a').placeholder = K.a; $('b').placeholder = K.b; $('to').value = S.to[S.o] || ''; draw(); }
-
-// #d=<base64 JSON> opens a card someone ordered, from the order board
-let mine = null; try { const h = /^#d=([\w-]+)$/.exec(location.hash); if (h) mine = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch (e) {}
-S.kind = KINDS[location.hash.slice(1)] ? location.hash.slice(1) : mine && Object.hasOwn(KINDS, mine.kind) ? mine.kind : 'wedding'; radios('kinds', KINDS, S.kind); kind(S.kind);
-if (mine) { const t = (x, n) => typeof x === 'string' ? x.slice(0, n) : ''; S.a = $('a').value = t(mine.a, 26); S.b = $('b').value = t(mine.b, 40); if (Object.hasOwn(FACES, mine.face)) S.f = mine.face; if (Object.hasOwn(OPENS, mine.open)) S.o = mine.open; if (S.o in S.to) S.to[S.o] = $('to').value = t(mine.to, 160); S.q = Math.min(200, Math.max(1, mine.q | 0)); radios('faces', FACES, S.f); radios('opens', OPENS, S.o); draw(); }
-fetch('/api/shop?op=prices').then(r => r.ok ? r.json() : 0).then(p => { if (p && typeof p.alu === 'number' && p.alu > 0) { PRICE = p.alu; draw(); } }).catch(() => {});
-$('set').addEventListener('input', e => { const t = e.target; if (t.id === 'a' || t.id === 'b') S[t.id] = t.value; if (t.id === 'to') S.to[S.o] = t.value; $('err').textContent = ''; draw(); });
-$('set').addEventListener('change', e => { const t = e.target; if (t.name === 'kinds') kind(t.value); if (t.name === 'faces') { S.f = t.value; draw(); } if (t.name === 'opens') { S.o = t.value; $('to').value = S.to[S.o] || ''; draw(); } });
-$('set').addEventListener('submit', e => e.preventDefault());
-$('less').onclick = () => { S.q = Math.max(1, S.q - 1); draw(); }; $('more').onclick = () => { S.q = Math.min(200, S.q + 1); draw(); };
-for (const [i, k] of [['nm', 'name'], ['ph', 'phone'], ['wh', 'where']]) $(i).addEventListener('input', e => { S[k] = e.target.value; $('err').textContent = ''; });
-for (const x of document.querySelectorAll('[name=ship]')) x.addEventListener('change', () => { S.ship = x.value; $('whl').textContent = x.value === 'out' ? 'Town, and the carrier you like. You pay them when it arrives.' : 'Street or place'; });
-const makeId = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
-let sent = '';
-// the order goes to the same order board as everything else
-$('send').addEventListener('click', async () => {
-  const bad = !S.a.trim() ? ['a', 'Type the big line first, so we know what to engrave.'] : OPENS[S.o][1] && !target() ? ['to', S.o === 'chat' ? 'Add the WhatsApp number the heart should open.' : 'Paste the link the heart should open.'] : !S.name.trim() ? ['nm', 'Add your name.'] : S.phone.replace(/\D/g, '').length < 7 ? ['ph', 'Add your WhatsApp number so we can reply.'] : !S.ship ? ['wh', 'Pick where it should go.'] : S.ship === 'out' && !S.where.trim() ? ['wh', 'Which town should it go to?'] : null;
-  if (bad) { $('err').textContent = bad[1]; $(bad[0]).focus(); return; }
-  const btn = $('send'), was = btn.textContent, quote = S.o === 'page'; btn.disabled = true; btn.textContent = 'Sending'; $('err').textContent = '';
-  const w = {kind: S.kind, a: S.a.trim(), b: S.b.trim(), face: S.f, open: S.o, to: S.to[S.o] || '', color: S_color() === 'Black' ? 'Black' : 'Another color, send the choices'};
-  try {
-    for (let i = 0; ; i++) {
-      sent ||= makeId();
-      const r = await fetch('/api/shop?op=order', {method: 'POST', body: JSON.stringify({order: {id: sent, customer: {name: S.name.trim(), phone: S.phone.trim()}, needBy: '', note: '', ship: {to: S.ship, where: S.where.trim(), by: ''}, items: [{p: 'alu', q: S.q, w}]}}), signal: AbortSignal.timeout(20000)}), o = await r.json().catch(() => ({}));
-      if (r.ok) break; if (r.status === 409 && i < 3) { sent = ''; continue; } throw new Error(o.error || 'That didn’t send. Try again.');
-    }
-    $('dh').textContent = quote ? 'Your quote is on the way.' : 'We’ve got it.'; $('code').textContent = sent; $('tr').href = '/track#track-' + sent; $('wa').href = 'https://wa.me/5016332821?text=' + encodeURIComponent(words() + `\nOrder code: ${sent}`);
-    $('nxt').textContent = quote ? 'Next, we message you about the page and send you a price. Nothing is made until you say yes.' : 'Next, we message you to confirm the card and the payment. Then we engrave it.'; $('set').hidden = true; $('done').hidden = false; $('done').scrollIntoView({block: 'start'}); sent = '';
-  } catch (e) { $('err').textContent = e.name === 'TimeoutError' || e.name === 'TypeError' ? 'That didn’t send. Check your signal and tap again.' : e.message; }
-  btn.disabled = false; btn.textContent = was;
-});
-$('again').onclick = () => { $('done').hidden = true; $('set').hidden = false; S.a = S.b = $('a').value = $('b').value = ''; S.q = 1; draw(); scrollTo(0, 0); };
-const st = $('stage'); st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(), c = $('card').style; c.setProperty('--y', ((e.clientX - r.left) / r.width - .5) * 22 + 'deg'); c.setProperty('--x', (.5 - (e.clientY - r.top) / r.height) * 16 + 'deg'); });
-st.addEventListener('pointerleave', () => { $('card').style = ''; });
-document.fonts && document.fonts.ready.then(() => Promise.all(['400 40px "Allura"', '600 40px "Cormorant Garamond"', '600 40px "Jost"'].map(f => document.fonts.load(f)))).then(draw);
-}
-</script>
+<script src="cards-page.js"></script>
 </body>
 </html>
