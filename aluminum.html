@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aluminum cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Engraved aluminum cards with a heart you can scan. Type your words, choose what the heart opens and order on WhatsApp.">
+<meta name="theme-color" content="#101113">
+<link rel="icon" href="img/mark.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sy.css">
+<style>
+.make{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);min-height:calc(100vh - 69px)}
+.see{background:#1b1d1f;color:#fff}
+.see>div{position:sticky;top:69px;height:calc(100vh - 69px);max-height:820px;display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:clamp(22px,3vw,44px) max(5vw,16px);background:radial-gradient(80% 60% at 50% 48%,#43484c,#1b1d1f 75%)}
+.see p{color:#c9ced1;max-width:32em}
+.see h1+p{margin-top:10px}
+.see h1{color:#fff}
+.stage{display:grid;place-items:center;perspective:1300px}
+#card{width:min(100%,640px);display:block;filter:drop-shadow(0 34px 34px rgba(0,0,0,.6));transform:rotateX(var(--x,7deg)) rotateY(var(--y,-9deg));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.set{padding:clamp(22px,3vw,44px) max(3vw,16px);display:grid;gap:20px;align-content:start;max-width:620px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:48px;height:48px;border-radius:50%;border:1.5px solid #b9bcbd;background:#fff;font-size:24px;line-height:1}
+.qty output{min-width:44px;text-align:center;font-weight:600;font-size:22px}
+.pay{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.pay b{font-size:34px;font-weight:600;line-height:1}
+.pay .btn{flex:1 1 230px}
+.dot{width:18px;height:18px;border-radius:50%;background:linear-gradient(140deg,#3a3d40,#0c0d0e);box-shadow:0 0 0 1px #888}
+.note{color:var(--muted);font-size:16px}
+@media(max-width:900px){.make{grid-template-columns:minmax(0,1fr)}.see>div{position:static;height:auto;padding-block:20px 22px;gap:14px}.set{max-width:none}}
+</style>
+</head>
+<body>
+<header class="top wrap"><div class="in">
+  <a class="brand" href="index.html"><img src="img/mark.png" alt="" width="249" height="231">Say Yes Belize</a>
+  <nav aria-label="Main"><a href="aluminum.html" aria-current="page">Aluminum</a><a href="https://custom-wood-gifts.vercel.app/">Wood</a><a href="weddings.html">Weddings</a><a href="track.html">Track</a></nav>
+  <a class="btn line" data-wa="Hi Say Yes Belize! I have a question about the aluminum cards." href="https://wa.me/5016332821">WhatsApp</a>
+</div></header>
+<main class="make">
+  <section class="see"><div>
+    <header><h1>Aluminum cards</h1><p>Your words and a heart that scans, engraved in silver on black aluminum. Prefer wood? <a href="https://custom-wood-gifts.vercel.app/">Open the wood shop</a>.</p></header>
+    <div class="stage" id="stage"><svg id="card" viewBox="0 0 860 540" role="img" aria-label="Preview of your card"></svg></div>
+    <p id="tip">The heart really scans. Point another phone at it.</p>
+  </div></section>
+  <form class="set" id="set" novalidate>
+    <fieldset><legend>Who is it for?</legend><div class="opts" id="kinds"></div></fieldset>
+    <label class="f" for="a">Big line<input id="a" maxlength="26" autocomplete="off"></label>
+    <label class="f" for="b">Small line<input id="b" maxlength="40" autocomplete="off"></label>
+    <fieldset><legend>Lettering</legend><div class="opts" id="faces"></div></fieldset>
+    <fieldset><legend>What should the heart open?</legend><div class="opts" id="opens"></div></fieldset>
+    <label class="f" for="to" id="tol"><span id="tot"></span><input id="to" maxlength="160" autocomplete="off"></label>
+    <p class="note" id="ton"></p>
+    <fieldset><legend>Color</legend><div class="opts"><label><input type="radio" name="color" value="Black" checked><span><i class="dot"></i>Black</span></label><label><input type="radio" name="color" value="Another color, please send me the choices"><span>Another color</span></label></div></fieldset>
+    <p class="note" id="cn" hidden>We’ll send you a photo of the colors in stock on WhatsApp so you can pick.</p>
+    <div class="f"><span id="ql">How many?</span><div class="qty" role="group" aria-labelledby="ql" style="margin-top:7px"><button type="button" id="less" aria-label="One less">−</button><output id="q" aria-live="polite">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
+    <div class="pay"><b id="sum"></b><a class="btn" id="send" target="_blank" rel="noopener" href="https://wa.me/5016332821">Order on WhatsApp</a></div>
+    <p class="err" id="err" role="alert"></p>
+    <p class="note">Each card is 86 × 54 mm, the size of a bank card. Want a photo on it? Send it in the chat. We confirm everything with you before engraving.</p>
+  </form>
+</main>
+<footer class="wrap"><div class="in"><a data-wa="Hi Say Yes Belize!" href="https://wa.me/5016332821">WhatsApp +501 633-2821</a><a href="https://www.instagram.com/say.yes.bz/" target="_blank" rel="noopener">Instagram @say.yes.bz</a><span>Say Yes Belize. Made in Belize.</span></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="heart.js"></script>
+<script src="site.js"></script>
+<script>
+{
+// ---- change these when prices or presets change
+const PRICE = 10, MONEY = 'US$', SITE = 'https://say-yes-bz.vercel.app';
+const KINDS = {
+  wedding:  {n: 'Wedding',   a: 'Ana & Marco',   b: '12 June 2027, Placencia',  f: 'script',  o: 'invite'},
+  couple:   {n: 'Anniversary', a: 'Ana & Marco', b: 'Married 12 June 2027',     f: 'script',  o: 'page'},
+  business: {n: 'Business',  a: 'Reef & Rye',    b: 'Café, Burns Avenue',       f: 'clean',   o: 'chat'},
+  memory:   {n: 'In memory', a: 'Elsie Young',   b: '1941 to 2026',             f: 'classic', o: 'page'},
+  pet:      {n: 'Pet',       a: 'Coco',          b: 'If I’m lost, scan me',     f: 'script',  o: 'chat'},
+};
+const FACES = {script: ['Script', '"Allura",cursive', 400, 1.25], classic: ['Classic', '"Cormorant Garamond",Georgia,serif', 600, 1.05], clean: ['Clean', '"Jost",sans-serif', 600, .9]};
+const OPENS = {
+  invite: ['Our wedding invitation', '', '', 'If we’re making your invitation, the heart opens it. This sample heart opens our website.'],
+  page: ['A page we make', '', '', 'A private page with your photos and words. We build it with you after you order, and quote it first. This sample heart opens our website.'],
+  chat: ['A WhatsApp chat', 'WhatsApp number', '600-0000', 'Anyone who scans it lands in a chat with this number.'],
+  link: ['My own link', 'Paste your link', 'instagram.com/yourname', 'Your website, Instagram, menu or photo album.'],
+};
+const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const S = {kind: 'wedding', a: '', b: '', f: 'script', o: 'page', to: {chat: '', link: ''}, q: 1};
+const radios = (id, set, cur) => $(id).innerHTML = Object.entries(set).map(([k, v]) => `<label><input type="radio" name="${id}" value="${k}"${k === cur ? ' checked' : ''}><span>${v.n || v[0]}</span></label>`).join('');
+
+function target() {
+  if (S.o === 'chat') { let d = S.to.chat.replace(/\D/g, ''); if (d.length === 7) d = '501' + d; return d.length >= 9 ? 'https://wa.me/' + d : ''; }
+  if (S.o === 'link') { const t = S.to.link.trim().replace(/\s+/g, ''); return /^(https?:\/\/)?[^\/.]+\.[^\/.]{2,}/i.test(t) ? (/^https?:/i.test(t) ? t : 'https://' + t) : ''; }
+  return '';
+}
+const pen = document.createElement('canvas').getContext('2d');
+const wide = (t, f, size) => { pen.font = `${FACES[f][2]} ${size}px ${FACES[f][1]}`; return pen.measureText(t).width; };
+function fit(t, f, room, max) { const s = max * FACES[f][3]; return Math.min(s, s * room / Math.max(1, wide(t, f, s))); }
+
+function draw() {
+  const K = KINDS[S.kind], a = S.a.trim() || K.a, b = S.b.trim() || K.b, url = target() || SITE;
+  const H = heartQR(url), k = 384 / H.h, cx = 860 - 52 - H.w * k / 2, room = 860 - 52 - H.w * k - 52 - 34, fam = FACES[S.f];
+  // two short lines beat one tiny one
+  let rows = [a]; const cut = a.includes(' & ') ? a.split(' & ').map((x, i) => i ? '& ' + x : x) : a.split(/ (?=[^ ]*$)/);
+  if (cut.length > 1 && fit(a, S.f, room, 108) < 74) rows = cut;
+  const size = Math.min(...rows.map(r => fit(r, S.f, room, 108))), gap = size * (S.f === 'script' ? .98 : 1.04);
+  const small = Math.min(29, 29 * room / Math.max(1, wide(b, 'clean', 29))), block = gap * rows.length + 34 + small, y0 = 270 - block / 2 + size * .8;
+  $('card').innerHTML = `<defs><linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2e31"/><stop offset=".45" stop-color="#17181a"/><stop offset="1" stop-color="#0c0d0e"/></linearGradient><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3f5f6"/><stop offset="1" stop-color="#c9ced2"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b9195"/><stop offset=".5" stop-color="#34383b"/><stop offset="1" stop-color="#6b7074"/></linearGradient></defs>
+  <rect x="2" y="2" width="856" height="536" rx="34" fill="url(#face)" stroke="url(#edge)" stroke-width="4"/>
+  ${rows.map((r, i) => `<text x="52" y="${y0 + i * gap}" font-family='${fam[1]}' font-weight="${fam[2]}" font-size="${size}" fill="#e3e7e9">${esc(r)}</text>`).join('')}
+  <path d="M54 ${y0 + (rows.length - 1) * gap + size * .34 + 6}h74" stroke="#aeb4b8" stroke-width="2.5"/>
+  <text x="52" y="${y0 + (rows.length - 1) * gap + size * .34 + 22 + small}" font-family='${FACES.clean[1]}' font-weight="500" font-size="${small}" fill="#c4cacd">${esc(b)}</text>
+  <g transform="translate(${cx} 270) scale(${k})">${H.svg}</g>`;
+  $('sum').textContent = MONEY + PRICE * S.q; $('q').textContent = S.q;
+  const O = OPENS[S.o], big = S.o === 'link' && url.length > 60 && target();
+  $('tol').hidden = !O[1]; $('tot').textContent = O[1]; $('to').placeholder = O[2]; $('ton').textContent = big ? 'That’s a long link. We’ll shorten it so the heart stays easy to scan.' : O[3];
+  $('cn').hidden = S_color() === 'Black';
+  $('send').href = 'https://wa.me/5016332821?text=' + encodeURIComponent(words());
+}
+const S_color = () => document.querySelector('[name=color]:checked').value;
+const words = () => [`Hi Say Yes Belize! I’d like ${S.q} aluminum card${S.q > 1 ? 's' : ''} (${MONEY}${PRICE * S.q}).`, `Big line: ${S.a.trim()}`, S.b.trim() && `Small line: ${S.b.trim()}`, `Lettering: ${FACES[S.f][0]}`, `The heart opens: ${S.o === 'page' ? 'a page you make for me' : S.o === 'invite' ? 'our wedding invitation' : target() || OPENS[S.o][0]}`, `Color: ${S_color()}`].filter(Boolean).join('\n');
+function kind(k) { S.kind = k; const K = KINDS[k]; S.f = K.f; S.o = K.o; radios('faces', FACES, S.f); radios('opens', OPENS, S.o); $('a').placeholder = K.a; $('b').placeholder = K.b; $('to').value = S.to[S.o] || ''; draw(); }
+
+S.kind = KINDS[location.hash.slice(1)] ? location.hash.slice(1) : 'wedding'; radios('kinds', KINDS, S.kind); kind(S.kind);
+$('set').addEventListener('input', e => { const t = e.target; if (t.id === 'a' || t.id === 'b') S[t.id] = t.value; if (t.id === 'to') S.to[S.o] = t.value; $('err').textContent = ''; draw(); });
+$('set').addEventListener('change', e => { const t = e.target; if (t.name === 'kinds') kind(t.value); if (t.name === 'faces') { S.f = t.value; draw(); } if (t.name === 'opens') { S.o = t.value; $('to').value = S.to[S.o] || ''; draw(); } });
+$('set').addEventListener('submit', e => e.preventDefault());
+$('less').onclick = () => { S.q = Math.max(1, S.q - 1); draw(); }; $('more').onclick = () => { S.q = Math.min(200, S.q + 1); draw(); };
+$('send').addEventListener('click', e => {
+  const bad = !S.a.trim() ? ['a', 'Type the big line first, so we know what to engrave.'] : OPENS[S.o][1] && !target() ? ['to', S.o === 'chat' ? 'Add the WhatsApp number the heart should open.' : 'Paste the link the heart should open.'] : null;
+  if (bad) { e.preventDefault(); $('err').textContent = bad[1]; $(bad[0]).focus(); }
+});
+const st = $('stage'); st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(), c = $('card').style; c.setProperty('--y', ((e.clientX - r.left) / r.width - .5) * 22 + 'deg'); c.setProperty('--x', (.5 - (e.clientY - r.top) / r.height) * 16 + 'deg'); });
+st.addEventListener('pointerleave', () => { $('card').style = ''; });
+document.fonts && document.fonts.ready.then(() => Promise.all(['400 40px "Allura"', '600 40px "Cormorant Garamond"', '600 40px "Jost"'].map(f => document.fonts.load(f)))).then(draw);
+}
+</script>
+</body>
+</html>

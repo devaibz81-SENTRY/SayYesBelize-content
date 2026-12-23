@@ -1,0 +1,87 @@
+/* Say Yes Belize: shared look for the home, weddings and aluminum pages. */
+:root{color-scheme:light;--ink:#16181a;--muted:#54595c;--blush:#f4c8c1;--blush-l:#fdf0ee;--rose:#a8433f;--green:#1d4338;--sage:#dfe7e0;--teal:#0b6a72;--black:#101113;--silver:#d9dde0;--line:#d9d9d6;
+--sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;--app:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--script:"Allura","Snell Roundhand",cursive}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(34px,3.7vw,54px)}
+h2{font-size:clamp(30px,3.3vw,46px)}
+h3{font-size:20px;font-weight:600;line-height:1.2}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e0675f;outline-offset:3px}
+.wrap,.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(52px,6.5vw,96px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:18.5px;color:var(--muted);max-width:36em;margin-top:14px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:500;font-size:17px;line-height:1.1;text-decoration:none;text-align:center;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.light{background:#fff;border-color:#fff;color:var(--ink)}
+.btn svg,.ico{width:20px;height:20px;fill:currentColor;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* header: weddings and ordering are separate worlds */
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ececea}
+.top .in{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;text-decoration:none;white-space:nowrap}
+.brand img{width:44px}
+.brand small{display:block;font-size:15px;font-weight:500;line-height:1.1;color:var(--rose)}.brand span{line-height:1.1}
+.top nav{display:flex;gap:6px;margin-left:auto}
+.top nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:500}
+.top nav a:hover{background:#f3f3f1}
+.top nav a[aria-current]{background:#ecece9}
+.top .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(max-width:760px){
+ html{scroll-padding-top:122px}
+ .top .in{flex-wrap:wrap;height:auto;gap:0 12px;padding-block:8px 0}
+ .top .btn{margin-left:auto}
+ .top nav{order:3;flex:1 0 100%;margin:6px 0 0;gap:0}
+ .top nav a{flex:1;justify-content:center;border-radius:0;padding:0 4px;border-bottom:3px solid transparent}
+ .top nav a:hover{background:none}
+ .top nav a[aria-current]{background:none;color:var(--ink);border-color:var(--ink)}
+}
+
+/* phone frame */
+.ph{background:#0d0e0f;border-radius:38px;padding:8px;box-shadow:0 0 0 1px #3a3d40 inset,0 30px 50px -28px rgba(20,10,10,.55)}
+.ph>.sc{border-radius:30px;overflow:hidden;background:#fbf6ee;height:100%}
+.ph img{width:100%;border-radius:30px}
+
+/* status colours used in the app */
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:500;line-height:1.35;white-space:nowrap;background:#f1ead9;color:#74501b}
+.pill.yes{background:#1f7a4d;color:#fff}.pill.no{background:#f7e1dd;color:#842f27}.pill.off{background:#e8ecef;color:#3c5568}
+
+/* closing strip + footer */
+.ask{background:var(--ink);color:#fff}
+.ask .in{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.ask h2{max-width:16em}
+footer{background:var(--ink);color:#b9bdc0;font-size:15.5px;border-top:1px solid #34383b}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;padding-block:26px}
+footer a{color:#fff;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+footer a:hover{text-decoration:underline}
+footer span:last-child{margin-left:auto}
+@media(max-width:700px){footer span:last-child{margin-left:0;flex-basis:100%}}
+
+/* forms */
+label.f,.f>span,legend{display:block;font-weight:500}
+fieldset{border:0;padding:0;margin:0}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:50px;margin-top:5px;padding:9px 14px;border:1.5px solid #b9bcbd;border-radius:12px;background:#fff;font-size:17px}
+.f small{font-weight:400;color:var(--muted);font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:7px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0}
+.opts span{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1.5px solid #b9bcbd;border-radius:999px;font-weight:500;background:#fff}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid #e0675f;outline-offset:3px}
+.err{color:#a02a20;font-weight:500;margin-top:10px}.err:empty{display:none}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
