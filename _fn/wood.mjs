@@ -4,7 +4,7 @@
 const SHOP = 'https://custom-wood-gifts.vercel.app/';
 const START = {pets: 'tag', keyrings: 'key', ornaments: 'orn', valentines: 'val', fireplace: 'fire'};
 const HEADER = `<header class="syn"><a class="syb" href="/"><img src="/img/mark.png" alt="" width="44" height="41">Say Yes Belize</a><nav aria-label="Main"><a href="/cards">Aluminum</a><a href="/wood" aria-current="page">Wood</a><a href="/weddings">Weddings</a><a href="/track">Track</a></nav><small id="spot"></small><button class="pill" id="cart">Cart (0)</button></header><h1 class="sys">Wood gifts</h1>`;
-const LOOK = `<meta name="description" content="Custom wood pet tags, keyrings, ornaments and gifts. Type a name and see it in 3D."><meta name="theme-color" content="#ffffff"><link rel="icon" href="/img/mark.jpg"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/img/app-180.png"><script src="/news.js" defer></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet"><style>
+const LOOK = `<meta name="description" content="Custom wood pet tags, keyrings and gifts. Type a name and see it in 3D."><meta name="theme-color" content="#ffffff"><link rel="icon" href="/img/mark.jpg"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/img/app-180.png"><script src="/news.js" defer></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet"><style>
 @view-transition{navigation:auto}
 body{font-family:"Jost",system-ui,sans-serif}h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;letter-spacing:-.01em}
 .sys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -32,8 +32,8 @@ export const inside = (html, page) => {
 
 export async function GET(req) {
   const page = new URL(req.url).searchParams.get('page') || '';
-  // ornaments end 11:59 pm on 23 December 2026, Belize time (same date as season.js)
-  if (page === 'ornaments' && Date.now() >= Date.parse('2026-12-24T00:00:00-06:00')) return new Response(null, {status: 302, headers: {location: '/wood/valentines', 'cache-control': 'no-store'}});
+  // Christmas things came down at 11:59 pm on 23 December 2026, Belize time (same date as season.js)
+  if ((page === 'ornaments' || page === 'fireplace') && Date.now() >= Date.parse('2026-12-24T00:00:00-06:00')) return new Response(null, {status: 302, headers: {location: '/wood/valentines', 'cache-control': 'no-store'}});
   try {
     const r = await fetch(SHOP, {signal: AbortSignal.timeout(8000)});
     if (!r.ok) throw new Error('shop is down');
