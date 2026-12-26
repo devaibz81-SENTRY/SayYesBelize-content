@@ -15,7 +15,11 @@ swap('public/index.html', [
   [".filter(([k])=>k!=='val'||vals().length).map(([k,v])=>[k,v.name,", ".filter(([k])=>(k!=='val'||vals().length)&&!SEASON.gone(k)).sort(SEASON.order).map(([k,v])=>[k,v.name+SEASON.note(k),"],
   // sample names, never a customer's
   ["orn:[['Name','Elena',", "orn:[['Name','Kim',"], ["key:[['Name','Elena',", "key:[['Name','Kim',"], ["'Maria & Jose'", "'Kim & Leo'"], ['Mom, Dad, Elena, Coco', 'Mom, Dad, Kim, Coco'],
-  ['S={...S,...d};S.list=', 'S={...S,...d};if(SEASON.gone(S.p))S.p=SEASON.first;S.list=']
+  // Valentine's gifts that are paused (season.js) can't be picked, and don't linger in a saved cart
+  ["filter(s=>/[?&]preview/.test(location.search)||SHOP.prices['val_'+s]>0)", "filter(s=>!SEASON.off(s)&&(/[?&]preview/.test(location.search)||SHOP.prices['val_'+s]>0))"],
+  ["p==='val'?Object.keys(VAL).map(", "p==='val'?Object.keys(VAL).filter(s=>!SEASON.off(s)).map("],
+  ["val:{s:'tunnel',", "val:{s:'box',"],
+  ['S={...S,...d};S.list=S.list.filter(o=>tidy(o)&&o.d)', "S={...S,...d};if(SEASON.gone(S.p))S.p=SEASON.first;if(!S.d.val)S.d.val=copy(START.val);if(SEASON.off(S.d.val.s))S.d.val.s='box';S.list=S.list.filter(o=>tidy(o)&&o.d&&!SEASON.gone(o.p)&&!(o.p==='val'&&SEASON.off(o.d.s)))"]
 ]);
 swap('public/engine.js', [["cash=n=>'$'+(", "cash=n=>'BZ$'+("]]);
 
