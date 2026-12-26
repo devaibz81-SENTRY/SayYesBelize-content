@@ -2,18 +2,19 @@
 // To look ahead: open any page with ?see=valentines (and ?see=today to go back).
 window.SEASON = (() => {
   const bz = s => Date.parse(s + '-06:00');
-  const ORNAMENTS_END = bz('2026-12-24T00:00:00');                          // last order 11:59 pm on 23 December
+  const XMAS = ['orn', 'fire'];                                             // Christmas things: ornaments and the stocking fireplace
+  const XMAS_END = bz('2026-12-24T00:00:00');                               // they come down here. Move this date to bring them back next Christmas
   const LOVE = [bz('2026-12-27T00:00:00'), bz('2027-02-15T00:00:00')];      // Valentine's look, 27 December to 14 February
   let see = ''; try { see = new URLSearchParams(location.search).get('see') || sessionStorage.see || ''; if (see === 'valentines') sessionStorage.see = see; else { see = ''; sessionStorage.removeItem('see'); } } catch (e) {}
-  const now = () => see ? LOVE[0] + 9 * 864e5 : Date.now(), love = () => now() >= LOVE[0] && now() < LOVE[1], gone = k => k === 'orn' && now() >= ORNAMENTS_END;
+  const now = () => see ? LOVE[0] + 9 * 864e5 : Date.now(), love = () => now() >= LOVE[0] && now() < LOVE[1], gone = k => XMAS.includes(k) && now() >= XMAS_END;
   const left = t => { const m = Math.max(0, Math.ceil((t - now()) / 6e4)), h = Math.floor(m / 60); return h >= 48 ? Math.ceil(h / 24) + ' days left' : h ? h + 'h ' + m % 60 + 'm left' : m + ' min left'; };
-  const limit = k => k === 'orn' && !gone('orn') ? 'Last day, ' + left(ORNAMENTS_END) : k === 'val' && love() ? (LOVE[1] - now() > 7 * 864e5 ? 'Until 14 February' : 'Ends 14 February, ' + left(LOVE[1])) : '';
+  const limit = k => k === 'orn' && !gone('orn') ? 'Last day, ' + left(XMAS_END) : k === 'val' && love() ? (LOVE[1] - now() > 7 * 864e5 ? 'Until 14 February' : 'Ends 14 February, ' + left(LOVE[1])) : '';
   const S = {
     love, gone, limit, get first() { return love() ? 'val' : gone('orn') ? 'tag' : 'orn'; },
     note: k => { const t = limit(k); return t ? `<small style="color:var(--hot);font-weight:700">${t}</small>` : ''; },
     order: (a, b) => love() ? (b[0] === 'val') - (a[0] === 'val') : 0,
     apply() {
-      const c = document.documentElement.classList; c.toggle('love', love()); c.toggle('no-orn', gone('orn'));
+      const c = document.documentElement.classList; c.toggle('love', love()); c.toggle('no-xmas', gone('orn'));
       for (const e of document.querySelectorAll('[data-lim]')) { const t = limit(e.dataset.lim); if (e.textContent !== t) e.textContent = t; e.hidden = !t; }
       for (const e of document.querySelectorAll('[data-love]')) { e.dataset.usual ??= e.textContent; const t = love() ? e.dataset.love : e.dataset.usual; if (e.textContent !== t) e.textContent = t; }
     }
