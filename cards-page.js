@@ -56,7 +56,7 @@ function draw() {
 // ---- choices
 const sample = k => { for (const n of [KINDS[k].pic, KINDS[k].pic2]) fetchPic(n); };
 const fetchPic = async n => { if (!n || pics[n]) return; const i = new Image(); i.src = `img/${n}.${n === 'rings' ? 'jpg' : 'webp'}`; try { await i.decode(); pics[n] = {id: n, img: i, w: i.naturalWidth, h: i.naturalHeight}; paint(); } catch (e) {} };
-function designs() { const L = KINDS[S.kind].d; $('designs').innerHTML = (L.includes(S.design) ? L : [S.design, ...L]).map(k => `<label><input type="radio" name="design" value="${k}"${k === S.design ? ' checked' : ''}><canvas data-d="${k}" width="430" height="270"></canvas><span>${D[k].n}</span></label>`).join(''); }
+function designs() { const own = KINDS[S.kind].d, every = Object.keys(D), L = S.all ? [...own, ...every.filter(k => !own.includes(k))] : own; $('allb').hidden = !!S.all; $('allb').textContent = `Show all ${every.length} designs`; $('designs').innerHTML = (L.includes(S.design) ? L : [S.design, ...L]).map(k => `<label><input type="radio" name="design" value="${k}"${k === S.design ? ' checked' : ''}><canvas data-d="${k}" width="430" height="270"></canvas><span>${D[k].n}</span></label>`).join(''); }
 function design(k) { const was = !!D[S.design].qr, now = !!D[k].qr; S.design = k; if (was !== now && S.back !== 'blank') { S.back = now ? 'words' : 'qr'; radios('backs', BACKS, S.back); } }
 function kind(k) { S.kind = k; const K = KINDS[k]; S.f = K.f; S.o = K.o; design(K.d[0]); designs(); radios('faces', FACE, S.f); radios('opens', OPENS, S.o); $('to').value = S.to[S.o] || ''; sample(k); draw(); }
 
@@ -112,6 +112,7 @@ if (mine) {
 }
 fetch('/api/shop?op=prices').then(r => r.ok ? r.json() : 0).then(p => { if (p && typeof p.alu === 'number' && p.alu > 0) { PRICE = p.alu; draw(); } }).catch(() => {});
 
+$('allb').onclick = () => { const n = $('designs').children.length; S.all = true; designs(); paint(); $('designs').children[n]?.querySelector('input').focus({preventScroll: true}); };
 const BACKSIDE = new Set(['msg', 'to']);
 $('set').addEventListener('input', e => { const t = e.target; if ('abcd'.includes(t.id) && t.id) S[t.id] = t.value; else if (t.id === 'to') S.to[S.o] = t.value; else if (t.id === 'msg') { S.msg = t.value; S.mine = true; } else if (t.id === 'plr') slot(S.at).pl = +t.value; else if (t.id === 'px' || t.id === 'py' || t.id === 'pz') slot(S.at)[t.id] = +t.value; else return; $('err').textContent = ''; turnTo(BACKSIDE.has(t.id) && !(t.id === 'to' && S.back !== 'qr') ? 1 : 0); draw(); });
 $('set').addEventListener('change', e => { const t = e.target; if (t.name === 'kinds') { kind(t.value); turnTo(0); } else if (t.name === 'design') { design(t.value); turnTo(0); draw(); } else if (t.name === 'faces') { S.f = t.value; draw(); } else if (t.name === 'backs') { S.back = t.value; if (t.value !== 'blank' && !S.mine) S.msg = ''; turnTo(1); draw(); } else if (t.name === 'opens') { S.o = t.value; $('to').value = S.to[S.o] || ''; draw(); } else if (t.name === 'color') draw(); else if (t.name === 'which') { S.at = +t.value; draw(); } else if (t.id === 'later') S.later = t.checked; else if (t.id === 'pf' || t.id === 'pf2') { take(t.files[0], t.id === 'pf2' ? 1 : 0); t.value = ''; } });
