@@ -6,6 +6,7 @@
 
 - [Wedding invitations](https://say-yes-bz.vercel.app/weddings.md): packages from BZ$300, what each includes, common questions
 - [Wedding page](https://say-yes-bz.vercel.app/weddings): the same, with a demo
+- [Getting married in Belize](https://say-yes-bz.vercel.app/getting-married-in-belize.md): licence, costs, timing and places, for visitors
 - [Start an invitation](https://say-yes-bz.vercel.app/start): pick a look and add names, about five minutes
 - [Sample invitation](https://say-yes-bz.vercel.app/invite.html): what a guest sees
 
