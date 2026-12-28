@@ -3,6 +3,7 @@
 import {get, put} from '@vercel/blob';
 import webpush from 'web-push';
 import {createHmac, randomBytes, timingSafeEqual} from 'node:crypto';
+import whatsapp from './bot.mjs';
 const SITE = 'https://say-yes-bz.vercel.app', SHOP = 'https://custom-wood-gifts.vercel.app/api/shop?op=login', FILE = 'news.json', MAX = 4000;
 const A = {access: 'private'}, KINDS = {deal: 'Deal', new: 'New', news: 'News'}, WHERE = ['/', '/wood', '/wood/pets', '/wood/keyrings', '/wood/ornaments', '/wood/valentines', '/wood/fireplace', '/cards', '/weddings', '/track'];
 const PUSHERS = /(^|\.)(googleapis\.com|push\.services\.mozilla\.com|push\.apple\.com|notify\.windows\.com)$/;
@@ -78,5 +79,7 @@ const POSTS = {
   async test(q) { const d = await admin(q), {endpoint} = await json(q), s = d.subs.filter(x => x.endpoint === endpoint); return J({sent: (await push(d, s, {title: 'It works!', body: 'This is how your deals will look.', url: '/send', tag: 'test'})).sent}); },
   async remove(q) { await admin(q); const {id} = await json(q); await change(d => { d.items = d.items.filter(i => i.id !== id); }); return J({ok: 1}); }
 };
+// The WhatsApp bot shares this file's sign-in, storage and phone alerts.
+const bot = whatsapp({Oops, J, read, change, push, admin, same, slow, BOT}); Object.assign(GETS, bot.GETS); Object.assign(POSTS, bot.POSTS);
 async function run(q, set) { try { const op = new URL(q.url, SITE).searchParams.get('op') || (q.method === 'GET' ? 'list' : ''); if (!Object.hasOwn(set, op)) throw new Oops('Not found', 404); return await set[op](q, (q.headers.get('x-forwarded-for') || '').split(',')[0]); } catch (e) { if (e.s) return J({error: e.message}, e.s); console.error(e); return J({error: 'Something broke on our side. Try again.'}, 500); } }
 export const GET = q => run(q, GETS), POST = q => run(q, POSTS);

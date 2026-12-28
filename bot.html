@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhatsApp bot</title>
+<meta name="description" content="Private page for Say Yes Belize.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/mark.jpg">
+<link rel="apple-touch-icon" href="/img/app-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sy.css">
+<style>
+.gate{max-width:430px;margin:9vh auto;padding:0 16px}.gate form{display:grid;gap:16px;margin-top:22px}
+.top nav a{font-size:17px}
+.desk{max-width:1180px;margin:0 auto;padding-block:30px 120px;display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:0 56px;align-items:start}
+.desk>header{grid-column:1/-1;margin-bottom:26px}.desk h2{font-size:33px;margin-bottom:4px}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px;font-size:17px}.state b{display:inline-flex;align-items:center;gap:9px;font-weight:600;background:var(--blush-l);border-radius:999px;padding:9px 16px}.state b::before{content:"";width:10px;height:10px;border-radius:50%;background:#c98a1b}.state.live b{background:#dff3e8;color:#17503b}.state.live b::before{background:#1f7a4d}.state span{color:var(--muted)}
+.main{grid-column:1}.side{grid-column:2;grid-row:2/span 9;position:sticky;top:88px}
+.part{margin-bottom:46px}.part>p{color:var(--muted);max-width:38em}
+
+/* the practice phone */
+.ph{background:var(--plum);border-radius:34px;padding:8px;box-shadow:0 24px 60px #2a133333}
+.ph .in{display:flex;flex-direction:column;height:min(640px,calc(100vh - 130px));min-height:440px;background:#f6ece8;border-radius:27px;overflow:hidden}
+.ph .hd{display:flex;align-items:center;gap:11px;background:var(--plum);color:#fff;padding:13px 16px}.ph .hd img{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:contain;padding:5px}.ph .hd b{display:block;font-weight:600;line-height:1.2}.ph .hd small{font-size:14.5px;color:#d9c9de}.ph .hd button{margin-left:auto;white-space:nowrap;border:0;background:#ffffff1f;color:#fff;border-radius:999px;min-height:38px;padding:0 14px;font-size:15px}
+.chat{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.b{max-width:86%;border-radius:18px;padding:9px 13px;font-size:16px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .28s cubic-bezier(.2,1.2,.4,1)}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.b.me{align-self:flex-end;background:#ffd3de;border-bottom-right-radius:5px}.b.it{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}.b a{color:#8f2349}
+.b.note{align-self:center;max-width:94%;background:none;color:var(--muted);font-size:15px;text-align:center;padding:2px 8px}
+.ch{align-self:flex-start;display:grid;gap:5px;width:86%}.ch button,.ch a{display:block;border:0;background:#fff;border-radius:13px;min-height:44px;padding:9px 14px;font-weight:500;font-size:16px;line-height:1.25;color:#8f2349;text-align:center;text-decoration:none}.ch.ls button{text-align:left}.ch small{display:block;font-weight:400;font-size:14.5px;color:var(--muted)}.ch button:hover,.ch a:hover{background:#fff1ee}.ch.old{opacity:.55;pointer-events:none}
+.try{display:flex;gap:7px;overflow-x:auto;padding:9px 12px 0;scrollbar-width:none}.try button{flex:none;border:1.5px solid #dcc9cf;background:#fff;border-radius:999px;min-height:38px;padding:0 13px;font-size:15px}
+.send{display:flex;gap:8px;padding:10px 12px 12px}.send input{flex:1;min-height:46px;border:0;border-radius:999px;padding:0 17px;background:#fff;font-size:16px}.send button{border:0;border-radius:999px;background:var(--pink);min-width:64px;font-weight:600;font-size:16px}
+
+/* keywords */
+.kw{border-bottom:1px solid var(--line);padding:17px 0}.kw .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.kw .w{font:400 25px/1.1 var(--show);overflow-wrap:anywhere}.kw .also{color:var(--muted);font-size:16px;line-height:1.4;grid-column:1/-1}.kw.off .w,.kw.off .also{opacity:.45}
+.kw .do{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin-top:9px}
+.sm{display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:999px;border:1.5px solid #c3b3c6;background:#fff;padding:0 16px;font-weight:500;font-size:16px;text-decoration:none;color:var(--ink)}.sm:hover{background:#faf3f5}.sm[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:#fff}.sm.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.sw{position:relative;width:52px;height:32px;cursor:pointer}.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.sw i{position:absolute;inset:0;border-radius:99px;background:#d9ccd3;transition:background .18s;pointer-events:none}.sw i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s}.sw input:checked+i{background:#1f7a4d}.sw input:checked+i::after{transform:translateX(20px)}.sw input:focus-visible+i{outline:3px solid #e2447b;outline-offset:3px}
+.box{display:grid;gap:17px;background:var(--shell);border-radius:20px;padding:20px;margin-top:14px}.box .two{display:grid;grid-template-columns:1fr 1fr;gap:17px}.box textarea{min-height:170px;line-height:1.45;resize:vertical}.box .f small{display:block;margin-top:5px}
+.box .opts span{min-height:42px;padding:0 14px;font-size:16px}.ck{display:flex;gap:11px;align-items:flex-start;cursor:pointer}.ck input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--rose);flex:none}.ck small{display:block;color:var(--muted);font-size:15.5px;line-height:1.35}
+.cp{background:#fff;border-radius:14px;padding:14px 16px;display:grid;gap:9px;justify-items:start}.cp b{font-weight:600}.cp p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16.5px;line-height:1.45}
+.gone{border:0;background:none;color:#a02a20;font-weight:500;min-height:42px;padding:0;justify-self:start;text-decoration:underline;text-underline-offset:4px}
+#add{margin-top:20px}
+
+/* people */
+.who{border-bottom:1px solid var(--line);padding:17px 0;display:grid;gap:8px}.who b{font-weight:600;font-size:20px}.who small{color:var(--muted);font-size:16px}.who p{white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--pink);padding-left:13px}.who .row{margin-top:3px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.nums .f:nth-child(n+3){grid-column:1/-1}
+details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600;font-size:19px;min-height:32px}details .box{margin-top:12px}
+
+.bar{position:fixed;z-index:60;left:0;right:0;bottom:0;background:var(--plum);color:#fff;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:flex-end;animation:rise .3s}.bar span{margin-right:auto;font-weight:500}.bar .btn{min-height:46px}@media(max-width:480px){.bar{flex-wrap:nowrap;gap:8px}.bar .btn{padding:0 17px}.bar span{font-size:16px;line-height:1.25}}.bar .btn.line{border-color:#ffffff66;color:#fff}
+#toast{position:fixed;z-index:70;left:50%;bottom:92px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#toast.on{opacity:1}
+@media(max-width:980px){.desk{display:flex;flex-direction:column;align-items:stretch;padding-top:22px}.desk>*{order:3}.desk>header{order:0}#people{order:1}.side{order:2;position:static;width:100%;max-width:460px;margin:0 auto 46px}.ph .in{height:560px}.box .two,.nums{grid-template-columns:1fr}.nums .f{grid-column:1/-1}.box{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top wrap"><div class="in"><a class="brand" href="/"><img src="img/mark.png" alt="" width="249" height="231">Say Yes Belize</a><nav aria-label="Private pages"><a href="/bot" aria-current="page">Bot</a><a href="/clicks">Who clicked</a><a href="/print">Orders</a></nav></div></header>
+<main>
+<section class="gate" id="gate" hidden><h1>WhatsApp bot</h1><p class="lead">Same passcode as your order board.</p><form id="lf"><label class="f" for="pw">Passcode<input id="pw" type="password" autocomplete="current-password"></label><button class="btn">Sign in</button><p class="err" id="le" role="alert"></p></form></section>
+<section class="wrap" id="desk" hidden><div class="desk">
+  <header><h1>WhatsApp bot</h1><p class="state" id="state"></p></header>
+  <aside class="side" aria-label="Try it"><div class="ph"><div class="in">
+    <div class="hd"><img src="/img/mark.png" alt="" width="38" height="38"><div><b>Try it here</b><small>Only you see this</small></div><button id="clear">Start over</button></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="try" id="try"></div>
+    <form class="send" id="sf"><input id="tx" autocomplete="off" placeholder="Type like a customer" aria-label="Type like a customer" maxlength="600"><button>Send</button></form>
+  </div></div></aside>
+  <section class="main part" id="people" hidden><h2>Waiting for you</h2><div id="who"></div></section>
+  <section class="main part"><h2>Keywords</h2><p>The bot answers when someone types one of these, or uses it in a sentence.</p><div id="kws"></div><button class="btn line" id="add">Add a keyword</button></section>
+  <section class="main part" id="set"><h2>Numbers</h2><p>Every keyword link follows the number you set here. If you change numbers, change it here and everything you’ve posted still works.</p>
+    <div class="nums"><label class="f">Keyword links open<input id="num" inputmode="tel" autocomplete="off"></label><label class="f">Talk to Trey goes to<input id="human" inputmode="tel" autocomplete="off"></label>
+    <fieldset class="f"><legend>When nobody typed a keyword</legend><div class="opts"><label><input type="radio" name="miss" value="trey"><span>Pass them to me</span></label><label><input type="radio" name="miss" value="quiet"><span>Stay quiet</span></label></div></fieldset>
+    <label class="f" id="msl">What it says when it passes them to you<textarea id="ms" maxlength="900"></textarea></label></div>
+  </section>
+  <section class="main"><details id="link"><summary>Connect to Meta</summary><div class="box" id="meta"></div></details></section>
+</div></section>
+</main>
+<div class="bar" id="bar" hidden><span id="bm" role="status">Unsaved changes</span><button class="btn line" id="undo">Undo</button><button class="btn pink" id="save">Save</button></div>
+<div id="toast" role="status"></div>
+<script src="news.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), when = t => new Date(t).toLocaleString('en-US', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
+const nice = n => /^501\d{7}$/.test(n) ? `501 ${n.slice(3, 6)}-${n.slice(6)}` : n, up = r => (r.words[0] || r.name || 'New').toUpperCase(), linkOf = r => 'https://say-yes-bz.vercel.app/wa/' + encodeURIComponent((r.words[0] || 'menu').replace(/[^a-z0-9]+/gi, ' ').trim().toLowerCase());
+let was, D, S = {}, open = '';           // was = what's saved, D = what's on screen, S = what the practice chat remembers
+const body = () => ({rev: D.rev, num: D.num, human: D.human, miss: D.miss, missSay: D.missSay, rules: D.rules}), copy = x => JSON.parse(JSON.stringify(x));
+const dirty = () => { const on = JSON.stringify(body()) !== was; $('bar').hidden = !on; if (on) $('bm').textContent = 'Unsaved changes'; };
+const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('on'), 1900); };
+const clip = async t => { try { await navigator.clipboard.writeText(t); toast('Copied'); } catch (e) { prompt('Copy this', t); } };
+
+// ---- keywords
+const postOf = r => ({cap: `Comment ${up(r)} and I’ll send it to you.`, dm: `Hey! You asked for it 💍 Tap here and it opens on WhatsApp: ${linkOf(r)}`});
+const cp = (t, x, k) => `<div class="cp"><b>${t}</b><p>${esc(x)}</p><button class="sm" type="button" data-copy="${esc(x)}">Copy</button></div>`;
+const editor = r => `<div class="box" data-ed="${r.id}">
+  <label class="f">Keywords<input data-k="words" value="${esc(r.words.join(', '))}" autocomplete="off" autocapitalize="off"><small>Put a comma between them. The first one is the one you post.</small></label>
+  <label class="f">Reply<textarea data-k="say" maxlength="900">${esc(r.say)}</textarea></label>
+  <div class="two"><label class="f">Button name<input data-k="name" maxlength="20" value="${esc(r.name)}"></label><label class="f">Small line under it<input data-k="hint" maxlength="72" value="${esc(r.hint)}"></label></div>
+  <fieldset class="f"><legend>Buttons under the reply</legend><div class="opts">${D.rules.filter(x => x !== r).map(x => `<label><input type="checkbox" data-go="${x.id}"${r.go.includes(x.id) ? ' checked' : ''}><span>${esc(x.name || up(x))}</span></label>`).join('')}</div></fieldset>
+  <div class="two"><label class="f">Link button says<input data-u="label" maxlength="20" value="${esc(r.url?.label)}" placeholder="Design a card"></label><label class="f">Link<input data-u="href" inputmode="url" value="${esc(r.url?.href)}" placeholder="https://"></label></div>
+  <label class="ck"><input type="checkbox" data-f="ask"${r.ask ? ' checked' : ''}><span>Save their next message for me<small>Use it when the reply asks for names, a date or details.</small></span></label>
+  <label class="ck"><input type="checkbox" data-f="only"${r.only ? ' checked' : ''}><span>Only when it’s the whole message<small>So it won’t go off in the middle of a sentence.</small></span></label>
+  <label class="ck"><input type="checkbox" data-f="hand"${r.hand ? ' checked' : ''}><span>Pass them to me<small>Shows a button to your own WhatsApp.</small></span></label>
+  <button class="gone" type="button" data-del="${r.id}">Delete this keyword</button></div>`;
+const poster = r => { const p = postOf(r); return `<div class="box">${cp('In your caption', p.cap)}${cp('The message they get', p.dm)}${cp('Just the link', linkOf(r))}</div>`; };
+const kws = () => {
+  $('kws').innerHTML = D.rules.map(r => { const n = r.words.reduce((a, w) => a + (D.taps[w.replace(/[^a-z0-9]+/gi, ' ').trim().toLowerCase()] || 0), 0), more = r.words.slice(1, 6); return `<article class="kw${r.on ? '' : ' off'}" data-id="${r.id}"><div class="hd"><b class="w">${esc(up(r))}</b><label class="sw"><input type="checkbox" data-on="${r.id}"${r.on ? ' checked' : ''} aria-label="${esc(up(r))} on"><i></i></label><span class="also">${more.length ? 'Also ' + esc(more.join(', ')) + (r.words.length > 6 ? ' and more' : '') : esc(r.hint)}${n ? `. ${n} link tap${n > 1 ? 's' : ''}` : ''}</span><div class="do"><button class="sm" type="button" data-open="ed-${r.id}" aria-expanded="${open === 'ed-' + r.id}">Edit</button><button class="sm" type="button" data-open="po-${r.id}" aria-expanded="${open === 'po-' + r.id}">Use it on a post</button><button class="sm" type="button" data-try="${esc(r.words[0] || '')}">Try it</button></div></div>${open === 'ed-' + r.id ? editor(r) : open === 'po-' + r.id ? poster(r) : ''}</article>`; }).join('');
+};
+const of = e => D.rules.find(r => r.id === e.target.closest('[data-id]')?.dataset.id);
+$('kws').addEventListener('input', e => {
+  const r = of(e), t = e.target; if (!r) return;
+  if (t.dataset.k === 'words') r.words = t.value.split(',').map(w => w.trim().toLowerCase()).filter(Boolean); else if (t.dataset.k) r[t.dataset.k] = t.value;
+  if (t.dataset.u) { r.url = {label: r.url?.label || '', href: r.url?.href || '', [t.dataset.u]: t.value}; if (!r.url.label && !r.url.href) r.url = null; }
+  if (t.dataset.f) r[t.dataset.f] = t.checked;
+  if (t.dataset.go) r.go = t.checked ? [...r.go, t.dataset.go].slice(0, 9) : r.go.filter(g => g !== t.dataset.go);
+  if (t.dataset.on) { r.on = t.checked; t.closest('.kw').classList.toggle('off', !r.on); }
+  if (t.dataset.k === 'words') t.closest('.kw').querySelector('.w').textContent = up(r); dirty();
+});
+$('kws').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.open) { open = open === d.open ? '' : d.open; kws(); document.querySelector(`[data-open="${d.open}"]`)?.focus({preventScroll: true}); }
+  if (d.try !== undefined) { S = {}; talk({text: d.try.toUpperCase()}); if (innerWidth <= 980) document.querySelector('.side').scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  if (d.del && confirm('Delete this keyword?')) { D.rules = D.rules.filter(r => r.id !== d.del); for (const r of D.rules) r.go = r.go.filter(g => g !== d.del); open = ''; kws(); dirty(); }
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) clip(b.dataset.copy); });
+$('add').onclick = () => { const id = 'k' + Math.random().toString(36).slice(2, 9); D.rules.push({id, name: '', hint: '', words: [], say: '', go: [], url: null, only: false, ask: false, hand: false, on: true}); open = 'ed-' + id; kws(); dirty(); document.querySelector(`[data-ed="${id}"] input`).focus(); };
+
+// ---- practice chat
+const rich = s => esc(s).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`), put = h => { $('chat').insertAdjacentHTML('beforeend', h); $('chat').scrollTop = 1e6; };
+let busy = 0;
+async function talk(m) {
+  if (busy) return; busy = 1; for (const c of $('chat').querySelectorAll('.ch')) c.classList.add('old');
+  put(`<div class="b me">${esc(m.show || m.text)}</div>`);
+  try {
+    const a = await SYNews.post('bottry', {...body(), id: m.id || '', text: m.text, s: S}); if (a.s) S = a.s;
+    for (const o of a.out) { put(`<div class="b it">${rich(o.opts.length && o.url ? o.say + '\n\n' + o.url.href : o.say)}</div>`); if (o.opts.length) put(`<div class="ch${o.opts.length > 3 ? ' ls' : ''}">${o.opts.map(x => `<button type="button" data-tap="${x.id}">${esc(x.name)}${o.opts.length > 3 && x.hint ? `<small>${esc(x.hint)}</small>` : ''}</button>`).join('')}</div>`); else if (o.url) put(`<div class="ch"><a href="${esc(o.url.href)}" target="_blank" rel="noopener">${esc(o.url.label)}</a></div>`); }
+    if (a.lead) put('<div class="b note">Your phone buzzes and they show up under Waiting for you.</div>'); else if (!a.out.length) put('<div class="b note">The bot stays quiet here.</div>');
+  } catch (e) { put(`<div class="b note">${esc(e.message)}</div>`); if (e.message === 'login') load(); }
+  busy = 0;
+}
+$('chat').onclick = e => { const b = e.target.closest('[data-tap]'); if (b) talk({id: b.dataset.tap, text: b.firstChild.textContent, show: b.firstChild.textContent}); };
+$('sf').onsubmit = e => { e.preventDefault(); const t = $('tx').value.trim(); if (!t) return; $('tx').value = ''; talk({text: t}); };
+$('try').innerHTML = ['VIRTUAL', 'YES', 'how much is it?', 'can you do Saturday?', 'STOP'].map(t => `<button type="button">${t}</button>`).join(''); $('try').onclick = e => { if (e.target.tagName === 'BUTTON') talk({text: e.target.textContent}); };
+const wipe = () => { S = {}; $('chat').innerHTML = '<div class="b note">Type a keyword, or tap one below.</div>'; }; $('clear').onclick = wipe;
+
+// ---- people
+const about = x => D.rules.find(r => r.id === x.kind)?.name || {missed: 'The bot couldn’t answer them', miss: 'Asked something else'}[x.kind] || 'Asked something else';
+const who = () => { $('people').hidden = !D.leads.length; $('who').innerHTML = D.leads.map(x => `<article class="who"><div><b>${esc(x.name)}</b><br><small>${esc(about(x))}, ${when(x.last)}</small></div>${x.said.length ? `<p>${esc(x.said.join('\n'))}</p>` : ''}<div class="row">${x.tel ? `<a class="sm dark" target="_blank" rel="noopener" href="https://wa.me/${esc(x.tel)}?text=${encodeURIComponent('Hi' + (x.name === 'Someone' ? '' : ' ' + x.name.split(' ')[0]) + ', it’s Trey from Say Yes Belize!')}">Message them</a>` : '<small>Their number is hidden. The bot gave them your link.</small>'}<button class="sm" type="button" data-done="${x.id}">Done</button></div></article>`).join(''); };
+$('who').onclick = async e => { const id = e.target.dataset.done; if (!id) return; e.target.disabled = true; try { await SYNews.post('botdone', {id}); D.leads = D.leads.filter(x => x.id !== id); who(); } catch (x) { e.target.disabled = false; toast(x.message); } };
+
+// ---- numbers and saving
+const nums = () => { $('num').value = nice(D.num); $('human').value = nice(D.human); $('ms').value = D.missSay; for (const r of document.getElementsByName('miss')) r.checked = r.value === D.miss; $('msl').hidden = D.miss === 'quiet'; };
+$('set').addEventListener('input', () => { const n = v => { v = v.replace(/\D/g, ''); return v.length === 7 ? '501' + v : v; }; D.num = n($('num').value); D.human = n($('human').value); D.missSay = $('ms').value; D.miss = document.querySelector('[name=miss]:checked').value; $('msl').hidden = D.miss === 'quiet'; dirty(); });
+$('save').onclick = async () => { $('save').disabled = true; $('bm').textContent = 'Saving'; try { Object.assign(D, await SYNews.post('botsave', body())); was = JSON.stringify(body()); kws(); nums(); dirty(); toast('Saved'); } catch (e) { if (e.message === 'login') load(); else $('bm').textContent = e.message; } $('save').disabled = false; };
+$('undo').onclick = () => { Object.assign(D, copy(JSON.parse(was))); open = ''; kws(); nums(); dirty(); };
+addEventListener('beforeunload', e => { if (!$('bar').hidden) e.preventDefault(); });
+
+async function load() {
+  const r = await fetch('/api/news?op=bot').catch(() => null);
+  if (!r || !r.ok) { $('desk').hidden = true; $('gate').hidden = false; if (!r || r.status !== 401) $('le').textContent = 'This page isn’t answering right now. Try again in a minute.'; return; }
+  try { localStorage.syMine = 1; } catch (e) {} D = await r.json(); was = JSON.stringify(body()); $('gate').hidden = true; $('desk').hidden = false;
+  $('state').classList.toggle('live', D.live); $('state').innerHTML = D.live ? '<b>Connected to WhatsApp</b>' : `<b>Not on WhatsApp yet</b><span>Keyword links already work. They open your own chat at ${nice(D.num)}.</span>`;
+  if (!D.phones) $('state').insertAdjacentHTML('beforeend', '<span>Your phone won’t buzz until you turn it on in <a href="/clicks">Who clicked</a>.</span>');
+  $('meta').innerHTML = cp('Callback URL', D.hook) + cp('Verify token', D.code); $('link').open = !D.live && location.hash === '#link'; kws(); nums(); who(); wipe(); dirty();
+  if (location.hash === '#people' && D.leads.length) $('people').scrollIntoView();
+}
+$('lf').onsubmit = async e => { e.preventDefault(); $('le').textContent = ''; try { await SYNews.post('login', {pass: $('pw').value}); $('pw').value = ''; await load(); } catch (x) { $('le').textContent = x.message; } };
+// new people show up by themselves, without touching anything being edited
+setInterval(async () => { if (document.visibilityState !== 'visible' || !D || $('desk').hidden) return; const r = await fetch('/api/news?op=bot').catch(() => null); if (r && r.ok) { const n = await r.json(); D.leads = n.leads; D.taps = n.taps; who(); } }, 60000);
+load();
+}
+</script>
+</body>
+</html>
