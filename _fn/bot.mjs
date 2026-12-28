@@ -6,33 +6,47 @@ const SITE = 'https://say-yes-bz.vercel.app', GRAPH = 'https://graph.facebook.co
 
 const START = [
   // what each email and post tells people to send
-  {id: 'quote', name: 'Free quote', hint: 'Names, date and guests', words: ['yes', 'quote', 'free quote'], say: 'You said yes 💍 Let’s get you a free quote today.\n\nSend me this in one message:\n• Both your names\n• Your date, or just the month\n• Where, and about how many guests\n\nTrey will message you with your price.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'quote', name: 'Free quote', hint: 'Names, date and guests', words: ['yes', 'quote', 'free quote'], say: 'You said yes 💍 Let’s get you a free quote today.\n\nSend me this in one message:\n• Both your names\n• Your date, or just the month\n• Where, and about how many guests\n\nWe’ll message you with your price.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
   {id: 'packages', name: 'Wedding packages', hint: 'From BZ$300', words: ['package', 'packages', 'wedding', 'invitation', 'invitations', 'invite', 'invites'], say: 'Here’s how it works 💍 Your invitation opens like a letter right on WhatsApp, guests tap to answer, and your phone goes off every time one does.\n\nThere are three packages. Tap one to see what’s inside.', go: ['essential', 'signature', 'luxe', 'quote', 'trey']},
-  {id: 'venue', name: 'For venues', hint: 'A real headcount, early', words: ['venue'], only: true, say: 'Good to hear from you 💍 Here’s what your venue gets:\n\n• Guests answer by name with meals and allergies, so your kitchen gets a real count\n• With our top package, the couple seats the whole room in 3D before anyone arrives\n• You pay nothing. The couple deals with us, from BZ$300\n\nTell me your name and about how many weddings you host a year. Trey will take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
-  {id: 'stay', name: 'For places to stay', hint: 'Proposals and honeymoons', words: ['stay'], only: true, say: 'Good to hear from you 💍 When a couple says yes at your place:\n\n• You send them our link, and their invitation starts with you\n• Your name goes right where every guest looks for directions\n• You pay nothing. The couple deals with us, from BZ$300\n\nTell me your name and whether you host weddings too, or just the proposal and honeymoon. Trey will take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
-  {id: 'planner', name: 'For planners', hint: 'Guests fill in the list for you', words: ['planner'], only: true, say: 'Good to hear from you 💍 Here’s what comes off your plate:\n\n• Yes or no by name, with meals and allergies, filled in by the guests\n• Song requests and messages for the couple, all in one place\n• With our top package, a 3D seating chart and check-in at the door\n\nThe couple deals with us, from BZ$300. Tell me your name and when your next wedding is. Trey will take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
-  {id: 'photo', name: 'For photographers', hint: 'Your work, your name, your link', words: ['photo', 'photographer'], only: true, say: 'Good to hear from you 📸 Here’s the idea:\n\n• Your photos go inside the invitation, so every guest sees your work before the dress\n• Your name and your link go on it too\n• Send us a couple and we’ll look after you. Trey agrees the referral with you himself\n\nTell me your name and your Instagram. Trey will take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
-  {id: 'partner', name: 'Work with us', hint: 'Flowers, music, decor and more', words: ['partner', 'partners', 'work with you', 'work together'], say: 'Good to hear from you 💍 We want every wedding in Belize on Say Yes in 2027, and we’d like to do it with you.\n\nSend us a couple and we’ll look after you. When a couple asks us who to call, we want your name ready.\n\nTell me your name and what you do. Trey will take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
-  {id: 'referral', name: 'Referrals', hint: 'Send a couple our way', words: ['referral', 'referrals', 'refer', 'commission'], say: 'Send us a couple and we’ll look after you 💍 Trey agrees each referral himself, so it fits what you do.\n\nTell me your name, what you do and how you’d like it to work.', go: ['sample', 'trey'], ask: true, tell: true},
+  {id: 'venue', name: 'For venues', hint: 'A real headcount, early', words: ['venue'], only: true, say: 'Good to hear from you 💍 Here’s what your venue gets:\n\n• Guests answer by name with meals and allergies, so your kitchen gets a real count\n• With our top package, the couple seats the whole room in 3D before anyone arrives\n• You pay nothing. The couple deals with us, from BZ$300\n\nTell me your name and about how many weddings you host a year. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'stay', name: 'For places to stay', hint: 'Proposals and honeymoons', words: ['stay'], only: true, say: 'Good to hear from you 💍 When a couple says yes at your place:\n\n• You send them our link, and their invitation starts with you\n• Your name goes right where every guest looks for directions\n• You pay nothing. The couple deals with us, from BZ$300\n\nTell me your name and whether you host weddings too, or just the proposal and honeymoon. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'planner', name: 'For planners', hint: 'Guests fill in the list for you', words: ['planner'], only: true, say: 'Good to hear from you 💍 Here’s what comes off your plate:\n\n• Yes or no by name, with meals and allergies, filled in by the guests\n• Song requests and messages for the couple, all in one place\n• With our top package, a 3D seating chart and check-in at the door\n\nThe couple deals with us, from BZ$300. Tell me your name and when your next wedding is. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'photo', name: 'For photographers', hint: 'Your work, your name, your link', words: ['photo', 'photographer'], only: true, say: 'Good to hear from you 📸 Here’s the idea:\n\n• Your photos go inside the invitation, so every guest sees your work before the dress\n• Your name and your link go on it too\n• Send us a couple and we’ll look after you. We’ll agree the referral with you directly\n\nTell me your name and your Instagram. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'partner', name: 'Work with us', hint: 'Flowers, music, decor and more', words: ['partner', 'partners', 'work with you', 'work together'], say: 'Good to hear from you 💍 We want every wedding in Belize on Say Yes in 2027, and we’d like to do it with you.\n\nSend us a couple and we’ll look after you. When a couple asks us who to call, we want your name ready.\n\nTell me your name and what you do. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'referral', name: 'Referrals', hint: 'Send a couple our way', words: ['referral', 'referrals', 'refer', 'commission'], say: 'Send us a couple and we’ll look after you 💍 We agree each referral one by one, so it fits what you do.\n\nTell me your name, what you do and how you’d like it to work.', go: ['sample', 'trey'], ask: true, tell: true},
   {id: 'features', name: 'What it does', hint: 'RSVP, seating, songs and more', words: ['features', 'seating', '3d seating', 'song requests', 'rsvp', 'guest list'], say: 'One link, the whole wedding:\n\n• RSVP by name on WhatsApp, with meals and allergies\n• A guest list that updates itself\n• Song requests and messages from guests\n• An app that goes off when someone answers\n• 3D seating and check-in at the door\n\nEvery package has the RSVP and guest list. The rest comes with Signature and Luxe.', go: ['packages', 'quote', 'sample']},
-  {id: 'virtual', name: 'Get set up', hint: 'Names, date and guests', words: ['virtual', 'set up', 'setup', 'set me up', 'get started'], say: 'Let’s get you set up 💌\n\nSend me this in one message:\n• Both your names\n• Your wedding date\n• About how many guests\n\nTrey will get back to you with your price.\n\nWant to see yours right now? Watch it come together with your names on it. It takes about five minutes:\nhttps://say-yes-bz.vercel.app/start', go: ['trey'], ask: true},
+  {id: 'virtual', name: 'Get set up', hint: 'Names, date and guests', words: ['virtual', 'set up', 'setup', 'set me up', 'get started'], say: 'Let’s get you set up 💌\n\nSend me this in one message:\n• Both your names\n• Your wedding date\n• About how many guests\n\nWe’ll get back to you with your price.\n\nWant to see yours right now? Watch it come together with your names on it. It takes about five minutes:\nhttps://say-yes-bz.vercel.app/start', go: ['trey'], ask: true},
   {id: 'essential', name: 'Essential', hint: 'From BZ$300', words: ['essential'], say: '*Essential*, from BZ$300\n\n• Invitation website with the opening envelope\n• Your pick of our looks\n• A private link for every guest, couple or family\n• Replies per person, with meals and allergies\n• Live guest list and WhatsApp send list\n• Add to calendar', go: ['virtual', 'packages', 'trey']},
   {id: 'signature', name: 'Signature', hint: 'Custom quote, a look that’s only yours', words: ['signature'], say: '*Signature*, custom quote\n\nEverything in Essential, plus:\n• A look designed just for you\n• Your story with swipeable photos\n• Song requests and messages\n• Admin app with live alerts\n• See who opened it', go: ['virtual', 'packages', 'trey']},
   {id: 'luxe', name: 'Luxe', hint: 'Custom quote, seating and check-in too', words: ['luxe'], say: '*Luxe*, custom quote\n\nEverything in Signature, plus:\n• QR check-in at the door\n• Seating chart with a 3D room\n• A shared photo drive for your guests', go: ['virtual', 'packages', 'trey']},
   {id: 'sample', name: 'See a sample', hint: 'Break the seal on one', words: ['sample', 'demo', 'example', 'see one'], say: 'Go on, break the seal. It opens in your browser, no app and no login. Tap yes like a guest would and see what happens.', go: [], url: {label: 'Break the seal', href: SITE + '/invite.html?look=noir'}},
-  {id: 'menu', name: 'Main menu', hint: '', words: ['menu', 'hi', 'hello', 'hey', 'start', 'good morning', 'good afternoon', 'good evening'], only: true, say: 'Hi, you’ve reached Say Yes Belize 💍 I’m the quick-answer bot. What are you here for?', go: ['quote', 'packages', 'cards', 'wood', 'price', 'track', 'trey']},
-  {id: 'price', name: 'Prices', hint: 'The quick list', words: ['price', 'prices', 'cost', 'how much', 'pricing'], say: 'The quick list, in Belize dollars:\n\n💌 Wedding invitations, from $300\n💳 Aluminum cards, $10 each\n🐾 Wood pet tags, $8 to $10\n🔑 Wood keyrings, $5\n\nWant something custom? Trey will quote you.', go: ['packages', 'cards', 'wood']},
+  {id: 'menu', name: 'Main menu', hint: '', words: ['menu', 'hi', 'hello', 'hey', 'start', 'good morning', 'good afternoon', 'good evening'], only: true, say: 'Hi, you’ve reached Say Yes Belize 💍 What are you here for?', go: ['quote', 'packages', 'cards', 'wood', 'price', 'track', 'trey']},
+  {id: 'price', name: 'Prices', hint: 'The quick list', words: ['price', 'prices', 'cost', 'how much', 'pricing'], say: 'The quick list, in Belize dollars:\n\n💌 Wedding invitations, from $300\n💳 Aluminum cards, $10 each\n🐾 Wood pet tags, $8 to $10\n🔑 Wood keyrings, $5\n\nWant something custom? We’ll quote you.', go: ['packages', 'cards', 'wood']},
   {id: 'cards', name: 'Aluminum cards', hint: 'Your photo in metal, BZ$10', words: ['cards', 'aluminum', 'aluminium', 'metal card', 'photo card'], say: 'Your photo and your words, engraved in metal, with a heart that opens whatever you want when someone scans it. BZ$10 each, 15 designs.', go: [], url: {label: 'Design a card', href: SITE + '/aluminum'}},
   {id: 'wood', name: 'Wood gifts', hint: 'Keyrings, pet tags and more', words: ['wood', 'wooden', 'gift', 'gifts', 'keyring', 'keyrings', 'keychain', 'pet tag', 'dog tag'], say: 'Cut and engraved here in Belize. Keyrings are BZ$5 and pet tags are BZ$8 to $10. Type a name and see yours in 3D before you order.', go: [], url: {label: 'Open the wood shop', href: SITE + '/wood'}},
   {id: 'delivery', name: 'Delivery', hint: '', words: ['delivery', 'deliver', 'shipping', 'pickup', 'pick up'], say: 'Cards and wood gifts are delivered free in San Ignacio and Santa Elena. Anywhere else in Belize, you choose the carrier and pay them when it arrives.\n\nWedding invitations go out on WhatsApp, so there’s nothing to ship.', go: ['cards', 'wood', 'trey']},
-  {id: 'time', name: 'How long it takes', hint: '', words: ['how long', 'how soon', 'turnaround', 'rush'], say: 'That depends on what you need. Send me what it is and the day you need it by, in one message, and Trey will tell you if he can make it.', go: [], ask: true},
+  {id: 'time', name: 'How long it takes', hint: '', words: ['how long', 'how soon', 'turnaround', 'rush'], say: 'That depends on what you need. Send me what it is and the day you need it by, in one message, and we’ll tell you if we can make it.', go: [], ask: true},
   {id: 'track', name: 'Track my order', hint: 'Have your order code ready', words: ['track', 'tracking', 'my order', 'order status'], say: 'Got your order code? Type it in here and see what stage yours is at.', go: [], url: {label: 'Track it', href: SITE + '/track'}},
-  {id: 'trey', name: 'Talk to Trey', hint: 'A real person', words: ['trey', 'human', 'person', 'agent', 'call me'], say: 'You got it. Tap below and you’re talking to Trey.', go: [], hand: true}
+  {id: 'trey', name: 'Talk to us', hint: 'A real person', words: ['trey', 'human', 'person', 'agent', 'call me'], say: 'You got it. Tap below and you’re talking to a real person.', go: [], hand: true}
 ].map(r => ({url: null, only: false, ask: false, hand: false, tell: false, on: true, ...r}));
 // Keywords added after the bot page was first saved. Each joins an older saved list once, unless its words are already in use there.
 // what a bride's YES opens with, so she says who she is
 const ASK = 'YES, I want a free quote!\n\nOur names: \nWedding date: \nWhere: \nGuests: ';
-const NOW = 3, NEW = {3: [], 2: ['quote', 'venue', 'stay', 'planner', 'photo', 'partner', 'referral', 'features', 'sample']};
+const NOW = 4, NEW = {3: [], 4: [], 2: ['quote', 'venue', 'stay', 'planner', 'photo', 'partner', 'referral', 'features', 'sample']};
+// Dec 28: customers never read Trey's name or the word bot. Swaps the old lines in a list that was already saved.
+const PLAIN = [
+  ['Trey will take it from there.', 'We’ll take it from there.'],
+  ['Trey will message you with your price.', 'We’ll message you with your price.'],
+  ['Trey agrees the referral with you himself', 'We’ll agree the referral with you directly'],
+  ['Trey agrees each referral himself, so it fits what you do.', 'We agree each referral one by one, so it fits what you do.'],
+  ['Trey will get back to you with your price.', 'We’ll get back to you with your price.'],
+  ['Trey will quote you.', 'We’ll quote you.'],
+  ['and Trey will tell you if he can make it.', 'and we’ll tell you if we can make it.'],
+  ['Hi, you’ve reached Say Yes Belize 💍 I’m the quick-answer bot. What are you here for?', 'Hi, you’ve reached Say Yes Belize 💍 What are you here for?'],
+  ['You got it. Tap below and you’re talking to Trey.', 'You got it. Tap below and you’re talking to a real person.'],
+  ['Talk to Trey', 'Talk to us'],
+  ['That one’s for Trey. Tap below to ask him, your message is already typed in.', 'That one needs a person. Tap below to ask us, your message is already typed in.']
+];
 const grow = d => {
   for (let v = d.v || 1; v < NOW; v++) {
     // YES used to open the packages. Now it asks for what a quote needs.
@@ -44,9 +58,10 @@ const grow = d => {
   for (const r of d.rules) if (r.say) r.say = r.say.replace('You answered faster than Auntie Bev', 'Good to hear from you');
   // Dec 28: Say Yes moved to its own number. A number set by hand on the bot page stays.
   if ((d.v || 1) < 3) for (const k of ['num', 'human']) if (d[k] === '5016332' + '821') d[k] = TREY;
+  if ((d.v || 1) < 4) { const fix = t => PLAIN.reduce((x, [a, b]) => x.split(a).join(b), t || ''); for (const r of d.rules) { r.say = fix(r.say); r.name = fix(r.name); } d.missSay = fix(d.missSay); }
   d.v = NOW; return d;
 };
-const fresh = () => ({v: NOW, rev: 0, num: TREY, human: TREY, miss: 'trey', missSay: 'That one’s for Trey. Tap below to ask him, your message is already typed in.', rules: START, leads: [], st: {}, taps: {}});
+const fresh = () => ({v: NOW, rev: 0, num: TREY, human: TREY, miss: 'trey', missSay: 'That one needs a person. Tap below to ask us, your message is already typed in.', rules: START, leads: [], st: {}, taps: {}});
 
 // ---- hearing the keyword
 const flat = s => String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -67,19 +82,19 @@ function hear(rules, text) {
 const pretty = n => /^501\d{7}$/.test(n) ? `+501 ${n.slice(3, 6)}-${n.slice(6)}` : '+' + n;
 export function think(c, m, s = {}, me = '') {
   const said = (m.text || '').trim().slice(0, 600) || (m.odd ? `[${m.odd}]` : ''), same = me && me === c.human;
-  const door = text => same ? null : {label: 'Message Trey', href: `https://wa.me/${c.human}${text ? '?text=' + encodeURIComponent(text.slice(0, 300)) : ''}`};
+  const door = text => same ? null : {label: 'Message us', href: `https://wa.me/${c.human}${text ? '?text=' + encodeURIComponent(text.slice(0, 300)) : ''}`};
   const tap = m.id && c.rules.find(r => r.on && r.id === m.id), hit = tap ? {r: tap, whole: true} : m.text ? hear(c.rules, m.text) : null;
   if (m.text && flat(m.text) === 'stop') return {out: [{say: 'Okay, I’ll stay quiet. Send MENU any time to wake me up.', opts: []}], s: {off: 1}};
-  if (s.ask && said && !(hit && hit.whole)) return {out: [{say: `Got it 💍 Trey will message you${same ? ' right here' : ' from ' + pretty(c.human)}. Talk soon!` + (m.hidden && !same ? '\n\nYour number is hidden from us, so tap below to make sure he can reach you.' : ''), opts: [], url: m.hidden ? door(said) : null}], s: {hand: 1}, lead: {kind: s.ask, said}};
+  if (s.ask && said && !(hit && hit.whole)) return {out: [{say: `Got it 💍 We’ll message you${same ? ' right here' : ' from ' + pretty(c.human)}. Talk soon!` + (m.hidden && !same ? '\n\nYour number is hidden from us, so tap below to make sure we can reach you.' : ''), opts: [], url: m.hidden ? door(said) : null}], s: {hand: 1}, lead: {kind: s.ask, said}};
   // Trey is typing to them himself: only a tapped button or MENU brings the bot back
   if (s.me && !tap && flat(m.text || '') !== 'menu') return {out: [], s: said ? {hand: 1, me: 1} : null, lead: said ? {kind: 'more', said} : null};
   if (hit && (hit.whole || !s.off)) {
-    const r = hit.r; if (r.hand) return {out: [{say: same ? 'You got it. Trey will answer you right here.' : r.say, opts: [], url: door('Hi Trey!')}], s: {hand: 1}, lead: {kind: r.id, said: tap ? '' : said}, rule: r.id};
+    const r = hit.r; if (r.hand) return {out: [{say: same ? 'You got it. We’ll answer you right here.' : r.say, opts: [], url: door('Hi!')}], s: {hand: 1}, lead: {kind: r.id, said: tap ? '' : said}, rule: r.id};
     return {out: [{say: r.say, opts: r.go.map(id => c.rules.find(x => x.id === id && x.on)).filter(Boolean).map(x => ({id: x.id, name: x.name, hint: x.hint})), url: r.url}], s: r.ask ? (s.ask === r.id ? null : {ask: r.id}) : s.off ? {} : null, lead: r.tell ? {kind: r.id, said: tap ? '' : said} : null, rule: r.id};
   }
   if (s.off || c.miss === 'quiet' || !said) return {out: [], s: null};
   if (s.hand) return {out: [], s: null, lead: {kind: 'more', said}};
-  return {out: [{say: same ? 'That one’s for Trey. He’ll answer you right here.' : c.missSay, opts: [], url: door(m.text ? said : '')}], s: {hand: 1}, lead: {kind: 'miss', said}};
+  return {out: [{say: same ? 'That one needs a person. We’ll answer you right here.' : c.missSay, opts: [], url: door(m.text ? said : '')}], s: {hand: 1}, lead: {kind: 'miss', said}};
 }
 
 // ---- the shape WhatsApp wants: up to 3 choices are buttons, more become a list, one link becomes a button
@@ -115,7 +130,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       return r;
     });
     for (const r of rules) r.go = [...new Set(r.go)].filter(g => g !== r.id && ids.has(g));
-    return {num: tel(b.num, 'bot'), human: tel(b.human, 'Talk to Trey'), miss: b.miss === 'quiet' ? 'quiet' : 'trey', missSay: str(b.missSay, 900) || fresh().missSay, rules};
+    return {num: tel(b.num, 'bot'), human: tel(b.human, 'Talk to us'), miss: b.miss === 'quiet' ? 'quiet' : 'trey', missSay: str(b.missSay, 900) || fresh().missSay, rules};
   }
 
   async function say(phone, who, out) {
