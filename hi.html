@@ -49,7 +49,7 @@ const SAY = {
 };
 const k = Object.hasOwn(SAY, q.get('k') || '') ? q.get('k') : bride ? 'yes' : 'partner', wa = '/wa/' + k + (f && !bride ? '?b=' + f : ''), phone = matchMedia('(pointer:coarse)').matches;
 if (q.get('a') === 'no') {
-  $('h').textContent = 'Fair enough.'; $('p').textContent = 'You’re off the list, so no more emails from me. Auntie Bev took it badly.';
+  $('h').textContent = 'Fair enough.'; $('p').textContent = 'You’re off the list, so no more emails from me. No hard feelings.';
   $('a').textContent = 'Changed my mind'; $('a').href = '/hi.html?' + new URLSearchParams({...(f ? {from: f} : {}), a: 'yes'}); for (const i of ['b', 'l', 'q']) $(i).remove();
 } else {
   $('a').href = wa; $('p').textContent = phone ? 'WhatsApp is opening. Your message is typed in, so just hit send.' : 'Your message is typed in. Open WhatsApp and hit send.';
