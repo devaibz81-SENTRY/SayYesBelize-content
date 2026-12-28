@@ -74,15 +74,18 @@ const fresh = () => ({v: NOW, rev: 0, num: TREY, human: TREY, miss: 'trey', miss
 const flat = s => String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const core = t => t.replace(/\b(please|pls|plz|thanks|thank you|hi|hello|hey|good (morning|afternoon|evening|night))\b/g, ' ').replace(/ +/g, ' ').trim();
 const oneOff = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; const j = a.length >= b.length ? 1 : 0, k = b.length >= a.length ? 1 : 0; return a.slice(i + j) === b.slice(i + k) || a.length === b.length && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2); };
+const COST = /^(price|prices|pricing|cost|costs|how much)$/;
 function hear(rules, text) {
   const t = flat(text), W = rules.filter(r => r.on).flatMap(r => r.words.map(w => ({r, w: flat(w)}))); if (!t) return null;
   // the whole message is the keyword, give or take a "please" or one wrong letter
   for (const x of [t, core(t)]) { const h = W.find(e => e.w === x); if (h) return {...h, whole: true}; }
   // links type the keyword, a comma, and who it's from: "VENUE, Victoria House"
-  const head = /^([^,\n]{2,40}),/.exec(String(text)), h1 = head && W.find(e => e.w === flat(head[1])); if (h1) return {...h1, whole: true};
+  const head = /^([^,\n]{2,40}),/.exec(String(text)), h1 = head && core(flat(head[1])) && W.find(e => e.w === flat(head[1])); // "Hi, how much are cards" is about cards
+  if (h1) return {...h1, whole: true};
   if (/^[a-z]{5,}$/.test(t)) { const h = W.find(e => e.w.length > 4 && oneOff(e.w, t)); if (h) return {...h, whole: true}; }
   // or it's somewhere in a sentence. Short words like "yes" and "hi" don't count there. The longest match wins.
-  return W.filter(e => !e.r.only && e.w.length > 3 && ` ${t} `.includes(` ${e.w} `)).sort((a, b) => b.w.length - a.w.length)[0] || null;
+  // A price word only decides when nothing else does, so "how much are pet tags" is about pet tags.
+  return W.filter(e => (!e.r.only || COST.test(e.w)) && e.w.length > 3 && ` ${t} `.includes(` ${e.w} `)).sort((a, b) => COST.test(a.w) - COST.test(b.w) || b.w.length - a.w.length)[0] || null;
 }
 
 // ---- turning what someone typed into a tidy lead. Only what's clearly there is filled in, and their own words are always kept next to it.
