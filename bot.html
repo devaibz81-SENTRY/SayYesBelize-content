@@ -101,6 +101,7 @@ const editor = r => `<div class="box" data-ed="${r.id}">
   <fieldset class="f"><legend>Buttons under the reply</legend><div class="opts">${D.rules.filter(x => x !== r).map(x => `<label><input type="checkbox" data-go="${x.id}"${r.go.includes(x.id) ? ' checked' : ''}><span>${esc(x.name || up(x))}</span></label>`).join('')}</div></fieldset>
   <div class="two"><label class="f">Link button says<input data-u="label" maxlength="20" value="${esc(r.url?.label)}" placeholder="Design a card"></label><label class="f">Link<input data-u="href" inputmode="url" value="${esc(r.url?.href)}" placeholder="https://"></label></div>
   <label class="ck"><input type="checkbox" data-f="ask"${r.ask ? ' checked' : ''}><span>Save their next message for me<small>Use it when the reply asks for names, a date or details.</small></span></label>
+  <label class="ck"><input type="checkbox" data-f="tell"${r.tell ? ' checked' : ''}><span>Buzz me when someone uses it<small>They also show up under Waiting for you.</small></span></label>
   <label class="ck"><input type="checkbox" data-f="only"${r.only ? ' checked' : ''}><span>Only when it’s the whole message<small>So it won’t go off in the middle of a sentence.</small></span></label>
   <label class="ck"><input type="checkbox" data-f="hand"${r.hand ? ' checked' : ''}><span>Pass them to me<small>Shows a button to your own WhatsApp.</small></span></label>
   <button class="gone" type="button" data-del="${r.id}">Delete this keyword</button></div>`;
@@ -125,7 +126,7 @@ $('kws').addEventListener('click', e => {
   if (d.del && confirm('Delete this keyword?')) { D.rules = D.rules.filter(r => r.id !== d.del); for (const r of D.rules) r.go = r.go.filter(g => g !== d.del); open = ''; kws(); dirty(); }
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) clip(b.dataset.copy); });
-$('add').onclick = () => { const id = 'k' + Math.random().toString(36).slice(2, 9); D.rules.push({id, name: '', hint: '', words: [], say: '', go: [], url: null, only: false, ask: false, hand: false, on: true}); open = 'ed-' + id; kws(); dirty(); document.querySelector(`[data-ed="${id}"] input`).focus(); };
+$('add').onclick = () => { const id = 'k' + Math.random().toString(36).slice(2, 9); D.rules.push({id, name: '', hint: '', words: [], say: '', go: [], url: null, only: false, ask: false, hand: false, tell: false, on: true}); open = 'ed-' + id; kws(); dirty(); document.querySelector(`[data-ed="${id}"] input`).focus(); };
 
 // ---- practice chat
 const rich = s => esc(s).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`), put = h => { $('chat').insertAdjacentHTML('beforeend', h); $('chat').scrollTop = 1e6; };

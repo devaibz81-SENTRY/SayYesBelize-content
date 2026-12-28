@@ -12,14 +12,19 @@ const START = [
   {id: 'luxe', name: 'Luxe', hint: 'Custom quote, seating and check-in too', words: ['luxe'], say: '*Luxe*, custom quote\n\nEverything in Signature, plus:\n• QR check-in at the door\n• Seating chart with a 3D room\n• A shared photo drive for your guests', go: ['virtual', 'packages', 'trey']},
   {id: 'menu', name: 'Main menu', hint: '', words: ['menu', 'hi', 'hello', 'hey', 'start', 'good morning', 'good afternoon', 'good evening'], only: true, say: 'Hi, you’ve reached Say Yes Belize 💍 I’m the quick-answer bot. What are you here for?', go: ['packages', 'cards', 'wood', 'price', 'track', 'trey']},
   {id: 'price', name: 'Prices', hint: 'The quick list', words: ['price', 'prices', 'cost', 'how much', 'pricing'], say: 'The quick list, in Belize dollars:\n\n💌 Wedding invitations, from $300\n💳 Aluminum cards, $10 each\n🐾 Wood pet tags, $8 to $10\n🔑 Wood keyrings, $5\n\nWant something custom? Trey will quote you.', go: ['packages', 'cards', 'wood']},
+  {id: 'partner', name: 'Work with us', hint: 'Venues, planners, photographers', words: ['partner', 'partners', 'work with you', 'work together'], say: 'Look at you, answering faster than Auntie Bev 💍\n\nHere’s how it works for venues, planners and photographers:\n• Your couple gets an invitation that opens like a love letter on WhatsApp\n• Guests tap yes with their meals, so you get a real headcount\n• You pay nothing. The couple deals with us, from BZ$300\n\nTell me your name and what you’d like to know. Trey’s phone just went off, so he’ll jump in soon.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'sample', name: 'See a sample', hint: 'Break the seal on one', words: ['sample', 'demo', 'example', 'see one'], say: 'Go on, break the seal. It opens in your browser, no app and no login. Tap yes like a guest would and see what happens.', go: [], url: {label: 'Break the seal', href: SITE + '/invite.html?look=noir'}},
   {id: 'cards', name: 'Aluminum cards', hint: 'Your photo in metal, BZ$10', words: ['cards', 'aluminum', 'aluminium', 'metal card', 'photo card'], say: 'Your photo and your words, engraved in metal, with a heart that opens whatever you want when someone scans it. BZ$10 each, 15 designs.', go: [], url: {label: 'Design a card', href: SITE + '/aluminum'}},
   {id: 'wood', name: 'Wood gifts', hint: 'Keyrings, pet tags and more', words: ['wood', 'wooden', 'gift', 'gifts', 'keyring', 'keyrings', 'keychain', 'pet tag', 'dog tag'], say: 'Cut and engraved here in Belize. Keyrings are BZ$5 and pet tags are BZ$8 to $10. Type a name and see yours in 3D before you order.', go: [], url: {label: 'Open the wood shop', href: SITE + '/wood'}},
   {id: 'delivery', name: 'Delivery', hint: '', words: ['delivery', 'deliver', 'shipping', 'pickup', 'pick up'], say: 'Cards and wood gifts are delivered free in San Ignacio and Santa Elena. Anywhere else in Belize, you choose the carrier and pay them when it arrives.\n\nWedding invitations go out on WhatsApp, so there’s nothing to ship.', go: ['cards', 'wood', 'trey']},
   {id: 'time', name: 'How long it takes', hint: '', words: ['how long', 'how soon', 'turnaround', 'rush'], say: 'That depends on what you need. Send me what it is and the day you need it by, in one message, and Trey will tell you if he can make it.', go: [], ask: true},
   {id: 'track', name: 'Track my order', hint: 'Have your order code ready', words: ['track', 'tracking', 'my order', 'order status'], say: 'Got your order code? Type it in here and see what stage yours is at.', go: [], url: {label: 'Track it', href: SITE + '/track'}},
   {id: 'trey', name: 'Talk to Trey', hint: 'A real person', words: ['trey', 'human', 'person', 'agent', 'call me'], say: 'You got it. Tap below and you’re talking to Trey.', go: [], hand: true}
-].map(r => ({url: null, only: false, ask: false, hand: false, on: true, ...r}));
-const fresh = () => ({rev: 0, num: TREY, human: TREY, miss: 'trey', missSay: 'That one’s for Trey. Tap below to ask him, your message is already typed in.', rules: START, leads: [], st: {}, taps: {}});
+].map(r => ({url: null, only: false, ask: false, hand: false, tell: false, on: true, ...r}));
+// Keywords added after the bot page was first saved. Each joins an older saved list once, unless its words are already in use there.
+const LATER = {2: ['partner', 'sample']}, NOW = 2;
+const grow = d => { for (let v = d.v || 1; v < NOW; v++) for (const id of LATER[v + 1]) { const n = START.find(r => r.id === id), used = new Set(d.rules.flatMap(r => r.words.map(flat))); if (!d.rules.some(r => r.id === id)) { const words = n.words.filter(w => !used.has(flat(w))); if (words.length) d.rules.push({...n, words}); } } d.v = NOW; return d; };
+const fresh = () => ({v: NOW, rev: 0, num: TREY, human: TREY, miss: 'trey', missSay: 'That one’s for Trey. Tap below to ask him, your message is already typed in.', rules: START, leads: [], st: {}, taps: {}});
 
 // ---- hearing the keyword
 const flat = s => String(s).normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -30,8 +35,9 @@ function hear(rules, text) {
   // the whole message is the keyword, give or take a "please" or one wrong letter
   for (const x of [t, core(t)]) { const h = W.find(e => e.w === x); if (h) return {...h, whole: true}; }
   if (/^[a-z]{5,}$/.test(t)) { const h = W.find(e => e.w.length > 4 && oneOff(e.w, t)); if (h) return {...h, whole: true}; }
-  // or it's somewhere in a sentence. Short words like "yes" and "hi" don't count there. The longest match wins.
-  return W.filter(e => !e.r.only && e.w.length > 3 && ` ${t} `.includes(` ${e.w} `)).sort((a, b) => b.w.length - a.w.length)[0] || null;
+  // or it's somewhere in a sentence. Short words like "yes" and "hi" don't count there. A keyword that starts the message wins, then the longest.
+  const first = e => (t + ' ').startsWith(e.w + ' ');
+  return W.filter(e => !e.r.only && e.w.length > 3 && ` ${t} `.includes(` ${e.w} `)).sort((a, b) => first(b) - first(a) || b.w.length - a.w.length)[0] || null;
 }
 
 // ---- deciding what to say. s is what we remember about this person: ask (we asked for details), hand (Trey has them), off (they said stop)
@@ -44,7 +50,7 @@ export function think(c, m, s = {}, me = '') {
   if (s.ask && said && !(hit && hit.whole)) return {out: [{say: `Got it 💍 Trey will message you${same ? ' right here' : ' from ' + pretty(c.human)}. Talk soon!` + (m.hidden && !same ? '\n\nYour number is hidden from us, so tap below to make sure he can reach you.' : ''), opts: [], url: m.hidden ? door(said) : null}], s: {hand: 1}, lead: {kind: s.ask, said}};
   if (hit && (hit.whole || !s.off)) {
     const r = hit.r; if (r.hand) return {out: [{say: same ? 'You got it. Trey will answer you right here.' : r.say, opts: [], url: door('Hi Trey!')}], s: {hand: 1}, lead: {kind: r.id, said: tap ? '' : said}, rule: r.id};
-    return {out: [{say: r.say, opts: r.go.map(id => c.rules.find(x => x.id === id && x.on)).filter(Boolean).map(x => ({id: x.id, name: x.name, hint: x.hint})), url: r.url}], s: r.ask ? (s.ask === r.id ? null : {ask: r.id}) : s.off ? {} : null, rule: r.id};
+    return {out: [{say: r.say, opts: r.go.map(id => c.rules.find(x => x.id === id && x.on)).filter(Boolean).map(x => ({id: x.id, name: x.name, hint: x.hint})), url: r.url}], s: r.ask ? (s.ask === r.id ? null : {ask: r.id}) : s.off ? {} : null, lead: r.tell ? {kind: r.id, said: tap ? '' : said} : null, rule: r.id};
   }
   if (s.off || c.miss === 'quiet' || !said) return {out: [], s: null};
   if (s.hand) return {out: [], s: null, lead: {kind: 'more', said}};
@@ -64,8 +70,8 @@ export function wire(who, m) {
 
 export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
   let kept = null, keptAt = 0; const done = new Set(); let moaned = 0;
-  async function load(now) { if (now || !kept || Date.now() - keptAt > 3e4) { const r = await read(FILE); kept = r ? {...fresh(), ...r.d} : fresh(); keptAt = Date.now(); } return kept; }
-  const edit = async fn => { const o = await change(fn, FILE, fresh); kept = null; return o; };
+  async function load(now) { if (now || !kept || Date.now() - keptAt > 3e4) { const r = await read(FILE); kept = r ? grow({...fresh(), v: 1, ...r.d}) : fresh(); keptAt = Date.now(); } return kept; }
+  const edit = async fn => { const o = await change(d => fn(grow(d)), FILE, fresh); kept = null; return o; };
   const big = async q => { const b = Buffer.from(await q.arrayBuffer()); if (b.length > 9e4) throw new Oops('That’s too big.', 413); try { const o = JSON.parse(b); if (o && typeof o === 'object') return o; } catch (e) {} throw new Oops('Bad request'); };
   const word = async () => createHmac('sha256', (await read()).d.key).update('whatsapp hook').digest('hex').slice(0, 32);
   const buzz = async (title, body, tag) => { const r = await read(), L = r ? r.d.subs.filter(s => s.boss) : []; if (!L.length) return; const {dead} = await push(r.d, L, {title, body, url: '/bot.html#people', tag}); if (dead.length) await change(d => { d.subs = d.subs.filter(s => !dead.includes(s.endpoint)); }); };
@@ -76,7 +82,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
   function tidy(b) {
     if (!Array.isArray(b.rules) || b.rules.length > 40) throw new Oops('That’s too many keywords. 40 is the most.');
     const ids = new Set(), used = new Map(), rules = b.rules.map(x => {
-      const r = {id: String(x.id || ''), name: line(x.name, 20), hint: line(x.hint, 72), words: [...new Set((Array.isArray(x.words) ? x.words : []).map(w => line(w, 40).toLowerCase()).filter(flat))].slice(0, 20), say: str(x.say, 900), go: (Array.isArray(x.go) ? x.go : []).map(String).slice(0, 9), url: null, only: x.only === true, ask: x.ask === true, hand: x.hand === true, on: x.on !== false};
+      const r = {id: String(x.id || ''), name: line(x.name, 20), hint: line(x.hint, 72), words: [...new Set((Array.isArray(x.words) ? x.words : []).map(w => line(w, 40).toLowerCase()).filter(flat))].slice(0, 20), say: str(x.say, 900), go: (Array.isArray(x.go) ? x.go : []).map(String).slice(0, 9), url: null, only: x.only === true, ask: x.ask === true, hand: x.hand === true, tell: x.tell === true, on: x.on !== false};
       if (!/^[a-z0-9-]{1,30}$/.test(r.id) || ids.has(r.id)) throw new Oops('Bad request'); ids.add(r.id);
       const at = r.words[0] ? r.words[0].toUpperCase() : r.name || 'the new one'; if (!r.words.length) throw new Oops(`Give ${at} at least one keyword.`); if (!r.name) throw new Oops(`Give ${at} a button name.`); if (!r.say) throw new Oops(`Write the reply for ${at}.`);
       if (x.url && (str(x.url.href, 500) || line(x.url.label, 20))) { const h = str(x.url.href, 500); let ok = false; try { ok = new URL(h).protocol === 'https:'; } catch (e) {} if (!ok) throw new Oops(`The link for ${at} should start with https://`); r.url = {label: line(x.url.label, 20) || 'Open it', href: h}; }
@@ -112,7 +118,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       if (a.s) { if (Object.keys(a.s).length) d.st[uid] = {...a.s, at: now}; else delete d.st[uid]; }
       if (!lead) return null;
       let L = d.leads.find(x => x.who === uid); if (!L) d.leads.push(L = {id: randomBytes(4).toString('hex'), who: uid, tel: num, name, kind: lead.kind, said: [], at: now});
-      if (lead.kind !== 'more') L.kind = lead.kind; if (lead.said && L.said.length < 12) L.said.push(lead.said.slice(0, 600)); L.last = now; d.leads = d.leads.sort((x, y) => y.last - x.last).slice(0, 200);
+      if (lead.kind !== 'more') L.kind = lead.kind; if (lead.said && L.said.length < 12 && L.said.at(-1) !== lead.said) L.said.push(lead.said.slice(0, 600)); L.last = now; d.leads = d.leads.sort((x, y) => y.last - x.last).slice(0, 200);
       const rule = d.rules.find(x => x.id === lead.kind); return {title: `${name}: ${rule ? rule.name : 'needs you'}`, body: lead.said || 'Wants to talk to you.'};
     });
     if (tell) await buzz(tell.title, tell.body.slice(0, 160), 'bot-' + createHmac('sha256', 'tag').update(uid).digest('hex').slice(0, 12));
@@ -122,13 +128,13 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
     GETS: {
       // say-yes-bz.vercel.app/wa/virtual opens WhatsApp with VIRTUAL typed in, always on the number set on the bot page.
       async wa(q, ip) {
-        const c = await load(), k = flat(new URL(q.url, SITE).searchParams.get('k') || '').slice(0, 40), known = c.rules.some(r => r.on && r.words.some(w => flat(w) === k));
+        const c = await load(), p = new URL(q.url, SITE).searchParams, b = p.get('b') || '', from = /^[a-z0-9-]{2,40}$/.test(b) ? ', ' + b.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '', k = flat(p.get('k') || '').slice(0, 40), known = c.rules.some(r => r.on && r.words.some(w => flat(w) === k));
         if (known && !BOT.test(q.headers.get('user-agent') || 'bot')) try { slow('w' + ip, 20); const month = new Date().toISOString().slice(0, 7); if (!(c.m === month && c.n >= 500)) await edit(d => { if (d.m !== month) { d.m = month; d.n = 0; } d.n++; d.taps[k] = (d.taps[k] || 0) + 1; }); } catch (e) { if (!e.s) console.error(e); }
-        return new Response(null, {status: 302, headers: {location: `https://wa.me/${c.num}?text=${encodeURIComponent(known ? k.toUpperCase() : 'MENU')}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex'}});
+        return new Response(null, {status: 302, headers: {location: `https://wa.me/${c.num}?text=${encodeURIComponent(known ? k.toUpperCase() + from : 'MENU')}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex'}});
       },
       // Meta checks the address once, with the code from the bot page
       async hook(q) { const p = new URL(q.url, SITE).searchParams; if (p.get('hub.mode') !== 'subscribe' || !same(p.get('hub.verify_token') || '', await word())) throw new Oops('Not found', 404); return new Response(p.get('hub.challenge') || '', {headers: {'content-type': 'text/plain'}}); },
-      async bot(q) { const d = await admin(q), {st, m, n, ...c} = await load(true); return J({...c, phones: d.subs.filter(s => s.boss).length, live: !!(process.env.WA_TOKEN && process.env.WA_SECRET), hook: SITE + '/hook', code: await word()}); }
+      async bot(q) { const d = await admin(q), {st, m, n, v, ...c} = await load(true); return J({...c, phones: d.subs.filter(s => s.boss).length, live: !!(process.env.WA_TOKEN && process.env.WA_SECRET), hook: SITE + '/hook', code: await word()}); }
     },
     POSTS: {
       async hook(q) {
