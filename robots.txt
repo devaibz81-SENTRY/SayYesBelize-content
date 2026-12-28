@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /m/
+Disallow: /hi.html
+
+Sitemap: https://say-yes-bz.vercel.app/sitemap.xml
