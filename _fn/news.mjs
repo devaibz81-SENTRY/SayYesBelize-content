@@ -54,7 +54,7 @@ const POSTS = {
       if (say) { const was = x.say; x.say = w; x.sayAt = now; return w === 'yes' && was !== 'yes' ? [named(who) + ' said yes', 'They want to know more. Message them now.'] : null; }
       return !first ? null : k === 'mail' ? [(who === 'bride-email' ? 'A bride' : named(who)) + ' opened your link', {invite: 'Looking at the sample invitation.', weddings: 'Looking at the wedding page.'}[w] || 'Looking around the site.'] : [named(who) + ' sent you someone', 'A couple just opened the link they passed on.'];
     }, TAPS, () => ({who: {}}));
-    if (tell) { const r = await read(), L = r ? r.d.subs.filter(s => s.boss) : []; if (L.length) { const {dead} = await push(r.d, L, {title: tell[0], body: tell[1], url: '/clicks.html', tag: 'click-' + who}); if (dead.length) await change(d => { d.subs = d.subs.filter(s => !dead.includes(s.endpoint)); }); } }
+    if (tell) { const r = await read(), L = r ? r.d.subs.filter(s => s.boss) : []; if (L.length) { const {dead} = await push(r.d, L, {title: tell[0], body: tell[1], url: '/bot.html#clicks', tag: 'click-' + who}); if (dead.length) await change(d => { d.subs = d.subs.filter(s => !dead.includes(s.endpoint)); }); } }
     return J({ok: 1});
   },
   // Which phones buzz when a business clicks. Only after signing in.
