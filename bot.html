@@ -130,10 +130,13 @@ $('eds').onclick = async () => { const x = copy(send()), i = x.rules.findIndex(r
 document.addEventListener('click', e => { const c = e.target.closest('[data-copy]'); if (c) clip(c.dataset.copy); if (e.target.matches('[data-x]') || e.target.matches('dialog')) e.target.closest('dialog').close(); });
 
 // ---- numbers and Meta
+const linked = () => { const c = D.conn || {}; if (!D.live) return 'Not connected yet. Your keys are locked away and never shown again.'; const soon = c.until && new Date(c.until); return `Connected${c.nums?.length ? ' to ' + c.nums.join(', ') : ''}.` + (soon ? ` This access token ${soon < Date.now() ? 'ran out' : 'runs out'} ${soon.toLocaleString([], {weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'})}.` : ''); };
+const badge = () => { $('state').className = D.live ? 'live' : ''; $('state').textContent = D.live ? 'Answering on WhatsApp' : 'Not on WhatsApp yet'; };
+$('setb').onclick = async e => { if (e.target.id !== 'kgo') return; const b = e.target, s = $('kst'); b.disabled = true; s.textContent = 'Checking with Meta…'; try { const r = await SYNews.post('botkeys', {secret: $('ks').value, token: $('kt').value}); D.live = true; D.conn = r.conn; $('ks').value = $('kt').value = ''; s.textContent = linked(); badge(); inbox(); toast('Connected'); } catch (x) { s.textContent = x.message; } b.disabled = false; };
 $('gear').onclick = () => {
   $('sete').textContent = ''; $('setb').innerHTML = `<div class="two"><label class="f">Keyword links open<input id="num" inputmode="tel" autocomplete="off" value="${esc(nice(D.num))}"></label><label class="f">Talk to us goes to<input id="human" inputmode="tel" autocomplete="off" value="${esc(nice(D.human))}"></label></div><p style="font-size:13.5px;color:var(--mute)">Changed numbers? Change it here. Every link you’ve posted follows.</p>
   <div class="f">When nobody typed a keyword<div class="pick"><label><input type="radio" name="miss" value="trey"${D.miss === 'quiet' ? '' : ' checked'}><span>Pass them to me</span></label><label><input type="radio" name="miss" value="quiet"${D.miss === 'quiet' ? ' checked' : ''}><span>Stay quiet</span></label></div></div>
-  <label class="f">What it says when it passes them on<textarea id="ms" maxlength="900" style="min-height:76px">${esc(D.missSay)}</textarea></label><details><summary>Connect to Meta</summary><div>${cp('Callback URL', D.hook)}${cp('Verify token', D.code)}</div></details>`; $('set').showModal();
+  <label class="f">What it says when it passes them on<textarea id="ms" maxlength="900" style="min-height:76px">${esc(D.missSay)}</textarea></label><details id="conn"${D.live ? '' : ' open'}><summary>Connect to Meta</summary><div>${cp('Callback URL', D.hook)}${cp('Verify token', D.code)}<label class="f">App secret<input id="ks" type="password" autocomplete="off" spellcheck="false"></label><label class="f">Access token<input id="kt" type="password" autocomplete="off" spellcheck="false"></label><button class="b hot" type="button" id="kgo" style="justify-self:start">Connect</button><p id="kst" role="status" style="font-size:13.5px">${esc(linked())}</p></div></details>`; $('set').showModal();
 };
 $('sets').onclick = async () => { $('sets').disabled = true; const bad = await save({...copy(send()), num: $('num').value, human: $('human').value, miss: document.querySelector('[name=miss]:checked').value, missSay: $('ms').value}); $('sets').disabled = false; if (bad) $('sete').textContent = bad; else { $('set').close(); toast('Saved'); } };
 
@@ -175,7 +178,7 @@ async function load() {
   const r = await fetch('/api/news?op=bot').catch(() => null);
   if (!r || !r.ok) { $('app').hidden = true; $('gate').hidden = false; if (!r || r.status !== 401) $('le').textContent = 'This isn’t answering right now. Try again in a minute.'; return; }
   try { localStorage.syMine = 1; } catch (e) {} D = await r.json(); $('gate').hidden = true; $('app').hidden = false;
-  $('state').className = D.live ? 'live' : ''; $('state').textContent = D.live ? 'Answering on WhatsApp' : 'Not on WhatsApp yet'; bell(); inbox(); keys(); wipe();
+  badge(); bell(); inbox(); keys(); wipe();
   const h = location.hash.slice(1); go({people: 'in', clicks: 'clicks', keys: 'keys', try: 'try'}[h] || page || (D.leads.length ? 'in' : 'keys'));
 }
 $('lf').onsubmit = async e => { e.preventDefault(); $('le').textContent = ''; try { await SYNews.post('login', {pass: $('pw').value}); $('pw').value = ''; await load(); } catch (x) { $('le').textContent = x.message; } };

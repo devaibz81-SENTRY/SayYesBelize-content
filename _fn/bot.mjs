@@ -1,7 +1,8 @@
 // The WhatsApp bot. It only speaks when it hears a keyword or someone taps one of its buttons, and passes everything else to Trey.
 // Meta calls /hook with each message. Replies go out from whichever number was messaged, so an old and a new number can run side by side.
-// Two secrets live in this project's settings, never in a file: WA_TOKEN (lets it reply) and WA_SECRET (proves a message came from Meta).
-import {createHmac, randomBytes} from 'node:crypto';
+// Two keys from Meta make it work: one lets it reply, the other proves a message came from Meta.
+// They're either in this project's settings (WA_TOKEN, WA_SECRET) or pasted on the bot page, which keeps them encrypted in a private file. They're never sent back out.
+import {createCipheriv, createDecipheriv, createHash, createHmac, randomBytes} from 'node:crypto';
 const SITE = 'https://say-yes-bz.vercel.app', GRAPH = 'https://graph.facebook.com/v25.0/', FILE = 'bot.json', TREY = '5016308373', DAY = 864e5;
 
 const START = [
@@ -114,6 +115,15 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
   const edit = async fn => { const o = await change(d => fn(grow(d)), FILE, fresh); kept = null; return o; };
   const big = async q => { const b = Buffer.from(await q.arrayBuffer()); if (b.length > 9e4) throw new Oops('That’s too big.', 413); try { const o = JSON.parse(b); if (o && typeof o === 'object') return o; } catch (e) {} throw new Oops('Bad request'); };
   const word = async () => createHmac('sha256', (await read()).d.key).update('whatsapp hook').digest('hex').slice(0, 32);
+  // ---- the two keys
+  const KEYS = 'bot-keys.json'; let pair = null, pairAt = 0;
+  const lock = async () => createHash('sha256').update('whatsapp keys ' + (await read()).d.key + (process.env.BLOB_READ_WRITE_TOKEN || '')).digest();
+  async function creds(now) {
+    if (process.env.WA_TOKEN && process.env.WA_SECRET) return {token: process.env.WA_TOKEN, secret: process.env.WA_SECRET, about: {}};
+    if (now || !pair || Date.now() - pairAt > 6e4) { pair = {about: {}}; pairAt = Date.now(); const r = await read(KEYS); if (r && r.d.box) try { const b = Buffer.from(r.d.box, 'base64'), c = createDecipheriv('aes-256-gcm', await lock(), b.subarray(0, 12)); c.setAuthTag(b.subarray(12, 28)); pair = {...JSON.parse(c.update(b.subarray(28), null, 'utf8') + c.final('utf8')), about: r.d.about || {}}; } catch (e) { console.error('bot keys could not be opened'); } }
+    return pair;
+  }
+  const meta = async (path, key, o = {}) => { const r = await fetch(GRAPH + path, {...o, headers: {authorization: 'Bearer ' + key, 'content-type': 'application/json'}, signal: AbortSignal.timeout(9000)}).catch(() => null); if (!r) throw new Oops('Meta isn’t answering. Try again in a minute.', 502); return {ok: r.ok, d: await r.json().catch(() => ({}))}; };
   const buzz = async (title, body, tag) => { const r = await read(), L = r ? r.d.subs.filter(s => s.boss) : []; if (!L.length) return; const {dead} = await push(r.d, L, {title, body, url: '/bot.html#people', tag}); if (dead.length) await change(d => { d.subs = d.subs.filter(s => !dead.includes(s.endpoint)); }); };
 
   // checks everything typed on the bot page before it's kept
@@ -134,8 +144,9 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
   }
 
   async function say(phone, who, out) {
+    const {token} = await creds(); if (!token) return false;
     for (const m of out) {
-      const r = await fetch(GRAPH + phone + '/messages', {method: 'POST', headers: {authorization: 'Bearer ' + process.env.WA_TOKEN, 'content-type': 'application/json'}, body: JSON.stringify(wire(who, m)), signal: AbortSignal.timeout(9000)}).catch(e => ({ok: false, status: 0, json: async () => ({error: {message: e.message}})}));
+      const r = await fetch(GRAPH + phone + '/messages', {method: 'POST', headers: {authorization: 'Bearer ' + token, 'content-type': 'application/json'}, body: JSON.stringify(wire(who, m)), signal: AbortSignal.timeout(9000)}).catch(e => ({ok: false, status: 0, json: async () => ({error: {message: e.message}})}));
       if (r.ok) continue; const e = (await r.json().catch(() => ({}))).error || {}; console.error('whatsapp', r.status, e.code, e.message);
       if (Date.now() - moaned > 36e5) { moaned = Date.now(); await buzz('The bot couldn’t answer someone', e.code === 190 ? 'Its Meta access ran out. It needs a new token.' : 'Check who’s waiting for you.', 'bot-down'); }
       return false;
@@ -174,13 +185,13 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       },
       // Meta checks the address once, with the code from the bot page
       async hook(q) { const p = new URL(q.url, SITE).searchParams; if (p.get('hub.mode') !== 'subscribe' || !same(p.get('hub.verify_token') || '', await word())) throw new Oops('Not found', 404); return new Response(p.get('hub.challenge') || '', {headers: {'content-type': 'text/plain'}}); },
-      async bot(q) { const d = await admin(q), {st, m, n, v, ...c} = await load(true); return J({...c, phones: d.subs.filter(s => s.boss).length, live: !!(process.env.WA_TOKEN && process.env.WA_SECRET), hook: SITE + '/hook', code: await word()}); }
+      async bot(q) { const d = await admin(q), K = await creds(true), {st, m, n, v, ...c} = await load(true); return J({...c, phones: d.subs.filter(s => s.boss).length, live: !!K.token, conn: K.about, hook: SITE + '/hook', code: await word()}); }
     },
     POSTS: {
       async hook(q) {
-        if (!process.env.WA_TOKEN || !process.env.WA_SECRET) throw new Oops('Not connected yet', 503);
+        const {token, secret} = await creds(); if (!token) throw new Oops('Not connected yet', 503);
         const raw = Buffer.from(await q.arrayBuffer()); if (raw.length > 1e6) throw new Oops('Too big', 413);
-        if (!same((q.headers.get('x-hub-signature-256') || '').replace(/^sha256=/, ''), createHmac('sha256', process.env.WA_SECRET).update(raw).digest('hex'))) throw new Oops('Not from Meta', 401);
+        if (!same((q.headers.get('x-hub-signature-256') || '').replace(/^sha256=/, ''), createHmac('sha256', secret).update(raw).digest('hex'))) throw new Oops('Not from Meta', 401);
         let o; try { o = JSON.parse(raw); } catch (e) { throw new Oops('Bad request'); }
         for (const e of o.entry || []) for (const x of e.changes || []) if (x.field === 'messages' && x.value) {
           for (const s of x.value.statuses || []) if (s.status === 'failed') console.error('whatsapp not delivered', JSON.stringify(s.errors || '').slice(0, 300));
@@ -191,10 +202,22 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       async botsave(q) { await admin(q); const b = await big(q), t = tidy(b); const rev = await edit(d => { if (d.rev !== b.rev) throw new Oops('You changed this somewhere else. Reload the page first.', 409); Object.assign(d, t); return ++d.rev; }); return J({ok: 1, rev, rules: t.rules, num: t.num, human: t.human, miss: t.miss, missSay: t.missSay}); },
       // the practice chat: same brain, nothing is sent or kept
       async bottry(q) { await admin(q); const b = await big(q), c = tidy(b), s = b.s && typeof b.s === 'object' ? b.s : {}, a = think(c, {id: typeof b.id === 'string' ? b.id : '', text: str(b.text, 600)}, {ask: typeof s.ask === 'string' ? s.ask : '', hand: !!s.hand, off: !!s.off}); return J({out: a.out, s: a.s, lead: a.lead || null}); },
+      // Both keys are tried with Meta before anything is kept, so a wrong or old one never replaces a working one.
+      async botkeys(q) {
+        await admin(q); slow('keys', 20); const b = await big(q), token = String(b.token || '').trim(), secret = String(b.secret || '').trim();
+        if (!/^[0-9a-f]{32}$/i.test(secret)) throw new Oops('That app secret doesn’t look right. It’s 32 letters and numbers.'); if (!/^EA[\w-]{40,600}$/.test(token)) throw new Oops('That access token doesn’t look right. It starts with EAA.');
+        const app = await meta('app?fields=id', token); if (!app.ok) throw new Oops('Meta says that access token is wrong or has run out. Make a new one.');
+        const look = await meta('debug_token?input_token=' + encodeURIComponent(token), app.d.id + '|' + secret), i = look.d.data || {}; if (!look.ok || !i.is_valid) throw new Oops('Those two don’t go together. Copy the app secret from the same app.');
+        if (!(i.scopes || []).includes('whatsapp_business_messaging')) throw new Oops('That token can’t send WhatsApp messages. Make one with whatsapp_business_messaging ticked.');
+        const ids = [...new Set((i.granular_scopes || []).filter(g => /^whatsapp_business/.test(g.scope)).flatMap(g => g.target_ids || []))].slice(0, 5), nums = []; let heard = 0;
+        for (const id of ids) { const s = await meta(id + '/subscribed_apps', token, {method: 'POST'}); if (s.ok) heard++; const p = await meta(id + '/phone_numbers?fields=display_phone_number', token); for (const n of p.d.data || []) nums.push(String(n.display_phone_number).slice(0, 25)); }
+        const about = {nums, heard, until: i.expires_at ? i.expires_at * 1000 : 0, at: Date.now()}, iv = randomBytes(12), c = createCipheriv('aes-256-gcm', await lock(), iv), x = Buffer.concat([c.update(JSON.stringify({token, secret}), 'utf8'), c.final()]);
+        await change(d => { d.box = Buffer.concat([iv, c.getAuthTag(), x]).toString('base64'); d.about = about; }, KEYS, () => ({})); pair = null; return J({ok: 1, conn: about});
+      },
       // Trey's own answer, sent from the bot's number. WhatsApp allows it for 24 hours after their last message.
       async botsay(q) {
         await admin(q); const b = await big(q), text = str(b.text, 1500), c = await load(true), L = c.leads.find(x => x.id === b.id);
-        if (!process.env.WA_TOKEN) throw new Oops('The bot isn’t on WhatsApp yet.'); if (!L) throw new Oops('They’re not in the list any more. Reload the page.', 404); if (!text) throw new Oops('Type a message first.');
+        if (!(await creds()).token) throw new Oops('The bot isn’t on WhatsApp yet.'); if (!L) throw new Oops('They’re not in the list any more. Reload the page.', 404); if (!text) throw new Oops('Type a message first.');
         if (!L.phone || Date.now() - L.last > DAY) throw new Oops('It’s been over 24 hours, so WhatsApp won’t let this number write first. Message them from your own phone.');
         if (!await say(L.phone, {tel: L.tel, id: L.who}, [{say: text, opts: []}])) throw new Oops('WhatsApp didn’t take it. Try again in a minute.', 502);
         const said = '\u2192 ' + text.slice(0, 600);
