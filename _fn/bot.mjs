@@ -142,7 +142,7 @@ export function think(c, m, s = {}, me = '') {
   const said = (m.text || '').trim().slice(0, 600) || (m.odd ? `[${m.odd}]` : ''), same = me && me === c.human;
   const door = text => same ? null : {label: 'Message us', href: `https://wa.me/${c.human}${text ? '?text=' + encodeURIComponent(text.slice(0, 300)) : ''}`};
   const tap = m.id && c.rules.find(r => r.on && r.id === m.id), hit = tap ? {r: tap, whole: true} : m.text ? hear(c.rules, m.text) : null;
-  if (m.text && flat(m.text) === 'stop') return {out: [{say: 'Okay, I’ll stay quiet. Send MENU any time to wake me up.', opts: []}], s: {off: 1}};
+  if (m.text && flat(m.text) === 'stop') return {out: [{say: 'Okay, we’ll stay quiet. Send YES any time to start again.', opts: []}], s: {off: 1}};
   const answer = (kind, f, words, n) => {
     const bride = kind === 'quote' || kind === 'virtual', gone = (NEED[kind] || []).filter(k => !f[k]), who = bride ? f.names : f.person ? f.person.split(' ')[0] : '', hi = `Got it${who ? ', ' + who : ''} 💍 `;
     // one friendly nudge for what's missing, never two. A business with a question goes straight to a person.
@@ -260,7 +260,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       async wa(q, ip) {
         const c = await load(), p = new URL(q.url, SITE).searchParams, b = p.get('b') || '', from = /^[a-z0-9-]{2,40}$/.test(b) ? ', ' + b.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '', k = flat(p.get('k') || '').slice(0, 40), known = c.rules.some(r => r.on && r.words.some(w => flat(w) === k));
         if (known && !BOT.test(q.headers.get('user-agent') || 'bot')) try { slow('w' + ip, 20); const month = new Date().toISOString().slice(0, 7); if (!(c.m === month && c.n >= 500)) await edit(d => { if (d.m !== month) { d.m = month; d.n = 0; } d.n++; d.taps[k] = (d.taps[k] || 0) + 1; }); } catch (e) { if (!e.s) console.error(e); }
-        return new Response(null, {status: 302, headers: {location: `https://wa.me/${c.num}?text=${encodeURIComponent(known ? (k.toLowerCase() === 'yes' ? ASK + (from ? '\nSent by: ' + from.slice(2) : '') : k.toUpperCase() + from) : 'MENU')}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex'}});
+        return new Response(null, {status: 302, headers: {location: `https://wa.me/${c.num}?text=${encodeURIComponent(known ? (k.toLowerCase() === 'yes' ? ASK + (from ? '\nSent by: ' + from.slice(2) : '') : k.toUpperCase() + from) : 'Hi Say Yes Belize!')}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex'}});
       },
       // Meta checks the address once, with the code from the bot page
       async hook(q) { const p = new URL(q.url, SITE).searchParams; if (p.get('hub.mode') !== 'subscribe' || !same(p.get('hub.verify_token') || '', await word())) throw new Oops('Not found', 404); return new Response(p.get('hub.challenge') || '', {headers: {'content-type': 'text/plain'}}); },
