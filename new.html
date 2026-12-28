@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wedding invitations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A private invitation link for every guest, replies person by person and a live guest list. Packages from BZ$300. Order on WhatsApp.">
+<meta property="og:title" content="Wedding invitations by Say Yes Belize">
+<meta property="og:description" content="A private invitation link for every guest, replies person by person and a live guest list. From BZ$300.">
+<meta property="og:image" content="https://say-yes-bz.vercel.app/img/og.jpg">
+<meta name="theme-color" content="#4a1127">
+<link rel="icon" href="img/mark.jpg">
+<link rel="manifest" href="/app.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:wght@500&family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sy.css">
+<script src="season.js"></script>
+<link rel="stylesheet" href="app.css">
+<style>
+/* 1. sunset: the guest's phone, and yours */
+.dusk{position:relative;margin-top:-69px;padding-top:69px;color:#fff;background:#7b4b94 url(img/sunset.webp) 50% 60%/cover;overflow:clip}
+.dusk::before{content:"";position:absolute;inset:0;background:linear-gradient(97deg,#2a1333d9 8%,#2a133399 40%,#2a133300 72%),linear-gradient(#2a133399,#2a133300 26%,#2a133300 70%,#170a1e)}
+.dusk .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,80px);align-items:center;min-height:min(920px,calc(100svh - 69px));padding-block:26px 58px}
+.dusk h1{font-size:clamp(42px,5.7vw,88px);line-height:.99}
+.dusk .lead{color:#ffe9ee;font-size:clamp(19px,1.5vw,22px);max-width:25em;margin-top:22px}
+.dusk .btn.line{border-color:#fff;color:#fff}
+.pair{display:flex;align-items:flex-end;perspective:1700px;padding-top:34px}
+.pair figure{position:relative}
+.pair figcaption{position:absolute;left:0;right:0;top:-34px;text-align:center;font-weight:500;font-size:17px;white-space:nowrap}
+.pair .theirs .phone{--k:.72;transform:rotateY(13deg) rotateX(3deg)}
+.pair .yours{margin-left:-34px;z-index:2}.pair .yours .phone{--k:.56;transform:rotateY(-15deg) rotateX(3deg)}
+.pair .lockscr{background-image:url(img/ceremony.webp);background-position:52% 50%}
+.pair .not{transform:translateY(60px) scale(.6);opacity:0;transition:transform .5s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.pair.hit .not{transform:none;opacity:1}
+.pair.hit .yours .bod{animation:buzz2 .12s 7 alternate}
+@keyframes buzz2{from{translate:-5px 0;rotate:-1.2deg}to{translate:5px 0;rotate:1.2deg}}
+.pop{position:absolute;z-index:4;left:-26%;right:-8%;top:39%;display:flex;gap:14px;align-items:center;background:#fff;color:var(--ink);border-radius:24px;padding:15px 18px;box-shadow:0 30px 50px -18px #2a1333cc;font-size:17px;line-height:1.25;transform:translateY(90px) scale(.3);opacity:0;transition:transform .55s cubic-bezier(.2,1.6,.4,1) .12s,opacity .15s .12s}
+.pop i{flex:none;width:52px;height:52px;border-radius:14px;background:var(--green);color:#f3dfae;font:500 18px/52px var(--app);text-align:center}.pop b{display:block;font-size:19px;font-weight:600}
+.pair.hit .pop{transform:rotate(-3deg);opacity:1}
+@media(min-width:1000px) and (min-height:940px){.pair .theirs .phone{--k:.86}.pair .yours .phone{--k:.66}}
+@media(max-width:1180px){.pair .theirs .phone{--k:.6}.pair .yours .phone{--k:.48}.pop{left:-34%}}
+/* 2. night: the RSVP moment */
+.ring{height:560vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night);color:#fff}
+.sky{position:absolute;inset:0;background:linear-gradient(#1a0d2ae6,#2b1440c4 50%,#160a22e6),url(img/sunset.webp) 50% 60%/cover;transition:opacity .12s}
+.sky::after{content:"";position:absolute;inset:0 0 45%;background:radial-gradient(#fff 1.4px,transparent 2px) 0 0/173px 131px,radial-gradient(#fff 1px,transparent 1.6px) 61px 47px/127px 97px;opacity:.55}
+.rays{position:absolute;left:50%;top:50%;width:260vmax;height:260vmax;margin:-130vmax;background:repeating-conic-gradient(#ff6a9b 0 9deg,#ff86ab 0 18deg);opacity:0;transition:opacity .1s}
+.pin:not([data-s="0"]) .rays{opacity:1;animation:turn 90s linear infinite}.pin:not([data-s="0"]) .sky{opacity:0}
+@keyframes turn{to{transform:rotate(1turn)}}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.quiet{position:absolute;left:max(5vw,16px);top:50%;width:min(32vw,440px);transform:translateY(-50%);font:400 clamp(27px,2.9vw,44px)/1.12 var(--show);color:#d9c6df;transition:opacity .1s}
+.quiet span{display:block;margin-top:14px;font:400 19px/1.45 var(--sans);color:#b7a3be}
+.pin:not([data-s="0"]) .quiet{opacity:0}
+.held{position:absolute;left:50%;top:calc(50% + 35px);transform:translate(-50%,-50%);transition:transform .5s cubic-bezier(.3,1.2,.4,1)}
+.pin .phone{--k:.76}
+.pin .lockscr{background-image:url(img/reception.webp);transition:filter .1s}
+.pin[data-s="0"] .lockscr{filter:grayscale(1) brightness(.16)}
+.pin[data-s="0"] .glass{background:#000}
+.pin .nots .not{opacity:0;transform:scale(.5);transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .15s}
+.pin[data-s="5"] .nots .not{opacity:1;transform:none}.pin .not:nth-child(2){transition-delay:.05s}.pin .not:nth-child(3){transition-delay:.1s}.pin .not:nth-child(4){transition-delay:.15s}
+.pin:not([data-s="0"]):not([data-s="5"]) .bod{animation:buzz .11s 9 alternate}
+@keyframes buzz{from{translate:-7px 0;rotate:-1.6deg}to{translate:7px 0;rotate:1.6deg}}
+.wave{position:absolute;left:50%;top:50%;width:60vmax;height:60vmax;margin:-30vmax;border-radius:50%;border:5vmax solid #fff;opacity:0}
+.big{position:absolute;z-index:5;left:50%;top:46%;width:min(93vw,960px);margin-left:calc(min(93vw,960px)/-2);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px clamp(14px,2.4vw,30px);align-items:center;background:#fff;color:var(--ink);border-radius:clamp(26px,3.6vw,46px);padding:clamp(18px,3vw,38px);box-shadow:0 60px 90px -30px rgba(80,0,40,.7);transform:translateY(-50%) scale(.08) rotate(-22deg);opacity:0;transition:transform .5s cubic-bezier(.18,1.55,.36,1),opacity .08s}
+.big i{width:clamp(62px,9vw,124px);aspect-ratio:1;border-radius:24%;background:var(--green);color:#f3dfae;font:500 clamp(20px,3vw,40px)/1 var(--app);display:grid;place-items:center}
+.big small{display:flex;justify-content:space-between;font-size:clamp(15px,1.7vw,21px);color:#6d5f72}.big em{font-style:normal}
+.big b{display:block;font:400 clamp(27px,5vw,62px)/1.04 var(--show);letter-spacing:-.012em}
+.big span{display:block;font-size:clamp(18px,2.5vw,32px);line-height:1.25;margin-top:6px;color:#4a3a50}
+.pin[data-s="1"] .b1,.pin[data-s="2"] .b2,.pin[data-s="3"] .b3,.pin[data-s="4"] .b4{opacity:1;transform:translateY(-50%) rotate(-1.6deg)}
+.pin[data-s="2"] .b1,.pin[data-s="3"] .b2,.pin[data-s="4"] .b3{opacity:1;transform:translateY(calc(-50% - clamp(74px,12vh,120px))) scale(.92) rotate(1.8deg)}
+.pin[data-s="3"] .b1,.pin[data-s="4"] .b2{opacity:1;transform:translateY(calc(-50% - clamp(138px,22vh,220px))) scale(.84) rotate(-2.2deg)}
+.pin[data-s="4"] .b1{opacity:1;transform:translateY(calc(-50% - clamp(192px,30vh,300px))) scale(.76) rotate(2.2deg)}
+.pin[data-s="1"]{animation:q1 .6s}.pin[data-s="2"]{animation:q2 .4s}.pin[data-s="3"]{animation:q3 .4s}.pin[data-s="4"]{animation:q4 .4s}
+@keyframes q1{0%{filter:brightness(3)}10%{transform:translate(-22px,8px) rotate(-.9deg)}22%{filter:none;transform:translate(20px,-9px) rotate(.8deg)}36%{transform:translate(-15px,6px)}50%{transform:translate(12px,-5px)}66%{transform:translate(-7px,3px)}82%{transform:translate(4px,0)}}
+@keyframes q2{25%{transform:translate(-8px,4px)}50%{transform:translate(7px,-3px)}75%{transform:translate(-4px,2px)}}
+@keyframes q3{25%{transform:translate(8px,4px)}50%{transform:translate(-7px,-3px)}75%{transform:translate(4px,2px)}}
+@keyframes q4{25%{transform:translate(-8px,4px)}50%{transform:translate(7px,-3px)}75%{transform:translate(-4px,2px)}}
+.pin[data-s="1"] .wave{animation:wave .9s ease-out}.pin[data-s="1"] .wave+.wave{animation-delay:.16s}
+@keyframes wave{0%{opacity:.9;transform:scale(.1)}100%{opacity:0;transform:scale(1.5)}}
+.told{position:absolute;z-index:7;inset:0 max(5vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 380px minmax(0,1fr);gap:40px;align-items:center;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .3s}
+.pin[data-s="5"] .told{opacity:1;pointer-events:auto}
+.told h2{font-size:clamp(30px,3.1vw,50px)}
+.told .r{grid-column:3}.told .num{display:block;font:400 clamp(110px,14vw,220px)/.86 var(--show)}.told .r p{font-size:22px;font-weight:500;margin:10px 0 18px}
+.snd{position:absolute;z-index:8;right:max(5vw,16px);top:84px}
+.pin[data-s="0"] .snd{background:transparent;color:#fff;border-color:#ffffff80}
+/* 3. morning: the tour */
+.tour{background:linear-gradient(#ffd3da,#ffe9e2 22%,#fff8f6 60%,#ffe6ec);color:var(--ink)}
+.tour .intro{padding-bottom:0}.tour .lead{color:#5d4560}
+.trip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,7vw,120px);max-width:1080px}
+.stick{order:2;position:sticky;top:68px;height:calc(100vh - 68px);display:grid;place-items:center}
+.cam{transition:transform .85s cubic-bezier(.4,.1,.1,1)}
+.over{position:absolute;inset:0;z-index:5;overflow:hidden}
+.as-guest{padding:104px 24px 0!important}.as-guest .scr{font-size:50px;margin-bottom:6px;color:#4a2c22}.as-guest .mid{font-size:18px;margin-bottom:26px}
+.as-guest .who{font-size:20px;padding:14px 12px 14px 18px;margin-bottom:12px;border-radius:18px}.as-guest .who span{flex:1}.as-guest .who button{min-width:66px;min-height:46px;font-size:17px}.as-guest .who .n{color:#a58d78}
+.as-guest .send{min-height:62px;font-size:20px;margin-top:14px}.as-guest .done{padding-top:200px;text-align:center}.as-guest .done .scr{font-size:58px}.as-guest .done .mid{font-size:21px}
+.as-home{background:url(img/sunset-tall.webp) 60% 50%/cover;display:grid;grid-template-columns:repeat(4,1fr);gap:24px 22px;align-content:start;padding:92px 28px;color:#fff;text-align:center;font-size:13px;font-weight:500;text-shadow:0 1px 3px #0007}
+.as-home span::before{content:"";display:block;aspect-ratio:1;border-radius:25%;background:var(--c);margin-bottom:6px}
+.as-home .ours{position:relative;border:0;background:none;color:inherit;padding:0;font-size:13px;font-weight:600;line-height:1.55;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.7,.4,1)}
+.as-home .ours i{display:grid;place-items:center;aspect-ratio:1;border-radius:25%;background:var(--green);color:#f3dfae;font:500 22px/1 var(--app);margin-bottom:6px;box-shadow:0 8px 16px #0005}
+.as-home .ours em{position:absolute;right:-9px;top:-9px;min-width:28px;height:28px;border-radius:14px;background:#ff3b5c;font-style:normal;line-height:28px;font-size:16px;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.7,.4,1) .55s}
+.as-home.in .ours,.as-home.in em{transform:none}
+.step{min-height:92vh;display:grid;align-content:center;opacity:.25;transition:opacity .3s}.step.on{opacity:1}
+.step h3{font:400 clamp(30px,3.4vw,48px)/1.04 var(--show);letter-spacing:-.012em}
+.step .cap>p{font-size:20px;margin-top:12px;max-width:27em}
+.step dl{margin-top:20px;display:grid;gap:12px}
+.step dl div{position:relative;padding-left:44px;line-height:1.4;font-size:18px}
+.step dl div::before{content:"";position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;background:#1f7a4d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 15.500l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.step dl .x::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M10 10l10 10M20 10L10 20' fill='none' stroke='%23a2322a' stroke-width='2.800' stroke-linecap='round'/%3E%3C/svg%3E");box-shadow:inset 0 0 0 2px #a2322a55}
+.step dt{font-weight:600}.step .c dt{color:#17683f}.step .x dt{color:#a2322a}
+/* 5. the admin, on a laptop of the right shape */
+.room5{background:var(--shell);overflow:clip}
+.mac{margin:38px auto 0;max-width:1180px}
+.lid{background:#0b070d;border-radius:22px 22px 0 0;padding:14px 14px 16px;box-shadow:inset 0 0 0 2px #8f8995,inset 0 0 0 4px #1d1620,0 50px 60px -50px #2a1333}
+.lid .appbox{aspect-ratio:16/10}.lid .demo{height:100%;border-radius:8px;box-shadow:none}
+.deck{position:relative;height:17px;margin-inline:-5.5%;border-radius:3px 3px 16px 16px;background:linear-gradient(#e9e5eb,#b9b3be 40%,#87808d)}
+.deck::before{content:"";position:absolute;left:44%;right:44%;top:0;height:8px;border-radius:0 0 9px 9px;background:#8d8693}
+.mine{display:none;justify-content:center;margin-top:30px}
+/* 6. packages: three letters */
+.post{background:linear-gradient(#ffe6ec,#ffd3da)}
+.letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,34px);margin-top:44px;align-items:end}
+.letters article{display:flex;flex-direction:column;align-self:stretch;justify-content:flex-end}
+.paper{background:#fffdfa;border-radius:10px 10px 0 0;margin:0 5%;padding:28px 24px 84px;box-shadow:0 -10px 30px -18px #2a133366;flex:1;transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.letters article:hover .paper{transform:translateY(-12px)}
+.paper h3{font:400 34px/1.05 var(--show)}
+.paper ul{display:grid;gap:9px;margin-top:16px}
+.paper li{padding-left:28px;position:relative;line-height:1.38}
+.paper li::before{content:"";position:absolute;left:2px;top:5px;width:8px;height:13px;border:solid var(--rose);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.pocket{position:relative;z-index:1;margin-top:-62px;padding:104px 22px 26px;text-align:center;border-radius:0 0 14px 14px;filter:drop-shadow(0 -5px 7px #2a133340) drop-shadow(0 26px 22px #2a133340)}
+.pocket::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(145deg,#fff3 0 50%,#0000 50%),linear-gradient(215deg,#0001 0 50%,#0000 50%),var(--e);clip-path:polygon(0 0,50% 74px,100% 0,100% 97%,98% 100%,2% 100%,0 97%)}
+.pocket .wax{position:absolute;left:50%;top:32px;width:86px;margin-left:-43px;filter:drop-shadow(0 6px 5px #0006)}
+.pocket .cost{font:400 clamp(28px,2.7vw,38px)/1.1 var(--show);margin:16px 0 14px}
+.l1{--e:#c99f78}.l1 .pocket{color:#331d10}.l2{--e:#ff86ab}.l3{--e:#34183f}.l3 .pocket{color:#fff}
+.l3 .btn{background:#f1dca7;border-color:#f1dca7;color:var(--ink)}
+/* 7. order */
+.order{background:var(--shell)}
+.order .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.btn.go1{min-height:62px;padding:0 32px;font-size:20px}
+.fan{display:flex;justify-content:center;margin-top:46px;height:330px;overflow:hidden}.fan img{width:200px;height:auto;align-self:flex-start;border-radius:26px;border:7px solid #0d080f;box-shadow:0 30px 40px -24px #2a1333;transform:rotate(-9deg) translate(34px,34px)}.fan img+img{z-index:1;transform:translateY(4px)}.fan img+img+img{z-index:0;transform:rotate(9deg) translate(-34px,34px)}
+.next{display:grid;gap:20px;counter-reset:n}
+.next li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:2px 16px;counter-increment:n}
+.next li::before{content:counter(n);grid-row:span 2;width:46px;height:46px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font:400 22px/1 var(--show)}
+.next p{color:var(--muted)}
+.said{margin-top:38px;padding:30px;border-radius:26px;background:var(--plum);color:#fff}
+.said blockquote{font:400 clamp(26px,2.4vw,34px)/1.15 var(--show)}
+.said figcaption{margin-top:12px;color:#e3cfe6}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px;font-weight:600;font-size:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:400;flex:none}.faq details[open] summary::after{content:"−"}
+.faq p{padding-bottom:20px;color:var(--muted);max-width:42em}
+.faq .d{margin-top:22px}
+.tie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tie a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;color:#fff;text-decoration:none;padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.tie h2{font-size:clamp(27px,2.8vw,42px)}.tie p{margin-top:10px;color:#e9e3ea}.tie b{display:inline-block;margin-top:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:600}
+.tie .m{background:#17131a}.tie .o{background:var(--lagoon)}.tie img{filter:drop-shadow(0 18px 16px #0008);transform:rotate(-7deg);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}.tie a:hover img{transform:rotate(-2deg) scale(1.04)}
+@media(max-width:900px){
+ .top{position:relative}html{scroll-padding-top:12px}.ring{height:480vh}
+ .dusk{margin-top:-122px;padding-top:122px;background-image:url(img/sunset-tall.webp)}
+ .dusk::before{background:linear-gradient(#2a1333d9,#2a1333a6 42%,#2a133326 74%,#170a1e)}
+ .dusk .in{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:14px 60px}.dusk h1{font-size:clamp(40px,11.4vw,64px)}.dusk .lead{margin-top:14px}
+ .pair{justify-content:center}.pair .theirs .phone{--k:.52}.pair .yours .phone{--k:.4}.pair .yours{margin-left:-40px}.pop{left:-52%;right:-6%;padding:12px 14px;border-radius:20px;font-size:16px}.pop b{font-size:17px}.pop i{width:44px;height:44px;line-height:44px;font-size:15px}
+ .pin .phone{--k:.6}.held{top:44%}.quiet{top:auto;bottom:22px;width:auto;right:16px;transform:none;text-align:center;font-size:27px}.quiet span{margin-top:8px;font-size:17px}.pin[data-s="0"] .held{top:41%}
+ .told{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:6px;inset:auto 0 0;padding:70px 16px 18px;background:linear-gradient(#ff6a9b00,#ff6a9b 34%);text-align:center}
+ .told h2{font-size:27px}.told .r{display:flex;align-items:baseline;justify-content:center;gap:12px;order:-1}.told .num{font-size:76px}.told .r p{margin:0;font-size:20px}
+ .snd{top:12px;right:12px}.held{transition:none}.pin[data-s="5"] .held{top:39%}
+ .trip{grid-template-columns:minmax(0,1fr);gap:0}.cam{transform-origin:0 0}
+ .stick,.steps{grid-area:1/1}.stick{order:0;top:0;height:100vh;height:100svh;place-items:start center;padding-top:14px;overflow:clip;margin-inline:calc(-1*max(5vw,16px))}
+ .steps{position:relative;z-index:6;padding-top:46vh;pointer-events:none}
+ .step{min-height:0;height:135vh;height:135svh;align-content:end;opacity:1}
+ .cap{position:sticky;bottom:12px;background:#fff;border-radius:26px;padding:20px 20px 22px;box-shadow:0 -14px 50px -10px #2a133359,0 0 0 1px #2a133312;transition:opacity .25s}
+ .step:not(.on) .cap{opacity:0}
+ .step h3{font-size:28px}.step .cap>p{font-size:17px;margin-top:5px;line-height:1.4}.step dl{margin-top:12px;gap:8px}.step dl div{font-size:16.5px;line-height:1.35;padding-left:38px}.step dl div::before{width:26px;height:26px;top:-1px}
+ .step dt,.step dd{display:inline}.step dt::after{content:" "}
+ .order .in{grid-template-columns:minmax(0,1fr)}.tie{grid-template-columns:minmax(0,1fr)}
+ .mac{display:none}.mine{display:flex}
+}
+@media(max-width:860px){.letters{grid-template-columns:minmax(0,1fr);gap:40px;max-width:480px;margin-inline:auto}}
+@media(max-width:560px){.fan img{width:150px}.fan{height:250px}.order .btn{width:100%}.dusk .row{gap:8px}.dusk .btn{padding:0 18px;font-size:16.5px}.said{padding:24px}}
+@media(max-width:900px) and (max-height:700px){.pin .phone{--k:.5}}
+@media(min-width:901px) and (max-height:740px){.pin .phone{--k:.68}.pair .theirs .phone{--k:.62}.pair .yours .phone{--k:.48}}
+@media(prefers-reduced-motion:reduce){.pin,.wave,.rays,.bod{animation:none!important}}
+</style>
+<link rel="stylesheet" href="satin.css">
+<script src="/from.js" defer></script>
+</head>
+<body id="top">
+<header class="top see wrap"><div class="in">
+  <a class="brand" href="#top"><img src="img/mark.png" alt="" width="249" height="231"><span>Say Yes Belize<small>Weddings</small></span></a>
+  <nav aria-label="Weddings"><a href="/">All products</a><a href="#tour">What it does</a><a href="#packages">Packages</a></nav>
+  <a class="btn" href="/start">Start</a>
+</div></header>
+<main>
+<section class="dusk"><div class="wrap"><div class="in">
+  <div><h1>They say yes. Your phone goes&nbsp;off.</h1>
+    <p class="lead">Wedding invitations that open like a letter on WhatsApp, and an app that tells you the second someone answers. From BZ$300.</p>
+    <div class="row"><a class="btn pink" href="/start">Start your invitation</a><a class="btn line" href="invite.html">Open a sample</a></div></div>
+  <div class="pair" id="pair">
+    <figure class="theirs"><figcaption>Your guest’s phone</figcaption><div class="phone"><div class="bod"><div class="glass"><video id="film" muted loop playsinline preload="auto" poster="img/film-boho.webp" src="img/film-boho.mp4" width="402" height="874" aria-label="A guest breaks the wax seal, opens the invitation for Ana and Marco, and taps yes for each person"></video></div></div></div></figure>
+    <figure class="yours"><figcaption>Your phone</figcaption><div class="phone"><div class="bod"><div class="glass nt"><div class="lockscr"><time>Tuesday<b>8:14</b></time><div class="nots"><div class="not"><i>A&amp;M</i><p><small>now</small><b>New RSVP</b>Gomez family, 4 attending</p></div></div></div></div></div></div><p class="pop"><i>A&amp;M</i><span><b>New RSVP: Gomez family</b>4 attending</span></p></figure>
+  </div>
+</div></div></section>
+
+<section class="ring" id="ring" aria-label="What a new reply looks like">
+  <div class="pin" data-s="0">
+    <div class="sky"></div><div class="rays"></div>
+    <p class="quiet">8:14 on a Tuesday night.<span>You’re not even thinking about the wedding.</span></p>
+    <i class="wave"></i><i class="wave"></i>
+    <div class="held" aria-hidden="true"><div class="phone"><div class="bod"><div class="glass nt"><div class="lockscr"><time>Tuesday<b>8:14</b></time><div class="nots">
+      <div class="not"><i>A&amp;M</i><p><small>now</small><b>New RSVP: Bri + guest</b>2 attending. Vegetarian for Alex.</p></div>
+      <div class="not"><i>A&amp;M</i><p><small>now</small><b>New RSVP: Mia Chan</b>1 can’t come.</p></div>
+      <div class="not"><i>A&amp;M</i><p><small>1m</small><b>New RSVP: Grandma Elsie</b>1 attending. “Save me a seat.”</p></div>
+      <div class="not"><i>A&amp;M</i><p><small>1m</small><b>New RSVP: Gomez family</b>4 attending.</p></div>
+    </div></div></div></div></div></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="big b1"><i>A&amp;M</i><div><small>Wedding admin<em>now</em></small><b>New RSVP: Gomez family</b><span>4 attending. Mr. Gomez, Mrs. Gomez, Sofia and Leo.</span></div></div>
+    <div class="big b2"><i>A&amp;M</i><div><small>Wedding admin<em>now</em></small><b>New RSVP: Grandma Elsie</b><span>1 attending. “Save me a seat near the front.”</span></div></div>
+    <div class="big b3"><i>A&amp;M</i><div><small>Wedding admin<em>now</em></small><b>New RSVP: Mia Chan</b><span>1 can’t come.</span></div></div>
+    <div class="big b4"><i>A&amp;M</i><div><small>Wedding admin<em>now</em></small><b>New RSVP: Bri + guest</b><span>2 attending. Vegetarian meal for Alex.</span></div></div>
+    <button class="btn light snd" type="button" aria-pressed="false">Turn the sound on</button>
+    <div class="told"><h2>That’s your guest list filling up while you do the dishes.</h2><div class="r"><span class="num">14</span><p>attending so far</p></div></div>
+  </div>
+</section>
+
+<section class="real" aria-labelledby="rh"><div class="wrap"><h2 id="rh">We’ve made these</h2><p class="lead">Real Say Yes invitations. Names and photos swapped, because their day is theirs.</p></div>
+  <div class="reel" tabindex="0" role="group" aria-label="Screens from real invitations"><figure><img src="img/real-photo.webp" alt="A photo filling the screen behind the couple’s names, with a countdown" width="402" height="874" loading="lazy"><figcaption>Your photo, full screen</figcaption></figure><figure><img src="img/real-shells.webp" alt="An invitation cover framed in seashells" width="402" height="874" loading="lazy"><figcaption>Framed in shells</figcaption></figure><figure><img src="img/real-prints.webp" alt="A stack of printed photos to shuffle" width="402" height="874" loading="lazy"><figcaption>Your story, to shuffle</figcaption></figure><figure><img src="img/real-reply.webp" alt="A family’s reply on a letter with a wax seal, with a vegetarian and a peanut allergy noted" width="402" height="874" loading="lazy"><figcaption>Sealed with their reply</figcaption></figure><figure><img src="img/real-seat.webp" alt="A round table in 3D with a guest’s seat lit up" width="402" height="874" loading="lazy"><figcaption>Their seat, in 3D</figcaption></figure><figure><img src="img/real-gold.webp" alt="A gold oval portrait on the invitation" width="402" height="874" loading="lazy"><figcaption>Hung in gold</figcaption></figure></div></section>
+
+<section class="tour" id="tour" aria-labelledby="th">
+  <div class="band intro"><div class="in"><h2 id="th">What it does, and what it doesn’t</h2><p class="lead">Keep scrolling. The phone does the tapping for you.</p></div></div>
+  <div class="wrap"><div class="in trip" id="trip">
+    <div class="stick"><div class="cam"><div class="phone"><div class="bod"><div class="glass"><div class="appbox"></div><div class="over mg as-guest" hidden></div><div class="over as-home" hidden><span style="--c:linear-gradient(#ff9a8b,#ff6a88)">Photos</span><span style="--c:linear-gradient(#b8e986,#4bb06c)">Maps</span><span style="--c:linear-gradient(#fd6e8a,#e0304e)">Music</span><span style="--c:linear-gradient(#69b7ff,#2f6fe4)">Mail</span><span style="--c:#17131a">Clock</span><button class="ours" tabindex="-1"><i>A&amp;M</i>Wedding<em>3</em></button><span style="--c:linear-gradient(#fff6c9 26%,#fff 26%)">Notes</span><span style="--c:linear-gradient(#dcd9e0,#a7a1ae)">Camera</span></div></div></div></div></div></div>
+    <div class="steps">
+      <article class="step" data-step="guest"><div class="cap"><h3>Guests answer for each person</h3><p>They open their link and tap. No app, no login.</p><dl><div class="c"><dt>Does</dt><dd>Yes or no by name, meals, allergies, a song and a note.</dd></div><div class="x"><dt>Doesn’t</dt><dd>Let anyone add people you didn’t invite.</dd></div></dl></div></article>
+      <article class="step" data-step="list"><div class="cap"><h3>Your list updates itself</h3><p>The numbers move the moment they tap send.</p><dl><div class="c"><dt>Does</dt><dd>Shows who said yes, who said no, and who opened it and went quiet.</dd></div><div class="x"><dt>Doesn’t</dt><dd>Show the list to guests. It’s behind your password.</dd></div></dl></div></article>
+      <article class="step" data-step="whatsapp"><div class="cap"><h3>Nudge the quiet ones</h3><p>Pick a name and the reminder is already written.</p><dl><div class="c"><dt>Does</dt><dd>Opens WhatsApp with their own link in the message.</dd></div><div class="x"><dt>Doesn’t</dt><dd>Message anyone behind your back. You press send.</dd></div></dl></div></article>
+      <article class="step" data-step="seating"><div class="cap"><h3>Seat everyone</h3><p>Tap a name, tap a table. See the room in 3D or from the top.</p><dl><div class="c"><dt>Does</dt><dd>Counts every seat and keeps families together.</dd></div><div class="x"><dt>Doesn’t</dt><dd>Mix in maybes. Only people who said yes show up here.</dd></div></dl></div></article>
+      <article class="step" data-step="songs"><div class="cap"><h3>Songs and messages</h3><p>Everything guests wrote to you, in one place.</p><dl><div class="c"><dt>Does</dt><dd>Copies the whole song list for your DJ in one tap.</dd></div><div class="x"><dt>Doesn’t</dt><dd>Play the music. That’s still the DJ’s job.</dd></div></dl></div></article>
+      <article class="step" data-step="stats"><div class="cap"><h3>See who opened it</h3><p>Know if an invitation was seen or just lost in the chat.</p><dl><div class="c"><dt>Does</dt><dd>Counts views per day and shows who opened and when.</dd></div><div class="x"><dt>Doesn’t</dt><dd>Track where your guests are. No locations are saved.</dd></div></dl></div></article>
+      <article class="step" data-step="home"><div class="cap"><h3>It installs like any app</h3><p>Your names on the icon, sitting on your own phone.</p><dl><div class="c"><dt>Does</dt><dd>Install on Android and sit on an iPhone’s home screen. Notifies you about new replies.</dd></div><div class="x"><dt>Doesn’t</dt><dd>Need an app store. You get it straight from us.</dd></div></dl></div></article>
+    </div>
+  </div></div>
+</section>
+
+<section class="band room5" id="admin" aria-labelledby="mh"><div class="in"><h2 id="mh">The master admin</h2><p class="lead">The whole wedding in one place, on your phone or a laptop. This one’s yours to play with. The guests are made up and nothing gets sent.</p>
+  <div class="mac"><div class="lid"><div class="appbox"></div></div><div class="deck"></div></div>
+  <div class="mine"><div class="phone"><div class="bod"><div class="glass"><div class="appbox"></div></div></div></div></div>
+  <p class="lead" id="pack" aria-live="polite"></p></div></section>
+
+<section class="band post" id="packages" aria-labelledby="ph"><div class="in">
+  <h2 id="ph">Three packages</h2>
+  <p class="lead">Start small. You can move up any time before the wedding.</p>
+  <div class="letters">
+    <article class="l1"><div class="paper"><h3>Essential</h3><ul><li>Invitation website with the opening envelope</li><li>Your pick of our looks</li><li>A private link for every guest, couple or family</li><li>Replies per person, with meals and allergies</li><li>Live guest list and WhatsApp send list</li><li>Add to calendar, Google and Apple</li></ul></div><div class="pocket"><img class="wax" src="img/seal.png" alt="" width="200" height="200"><p class="cost">From BZ$300</p><a class="btn" href="/start">Order Essential</a></div></article>
+    <article class="l2"><div class="paper"><h3>Signature</h3><ul><li>Everything in Essential</li><li>A look designed just for you</li><li>Your story with swipeable photos</li><li>Song requests and messages</li><li>Admin app with live alerts</li><li>Stats on who opened it, and a guest list export</li></ul></div><div class="pocket"><img class="wax" src="img/seal.png" alt="" width="200" height="200"><p class="cost">Custom quote</p><a class="btn" href="/start">Ask for a quote</a></div></article>
+    <article class="l3"><div class="paper"><h3>Luxe</h3><ul><li>Everything in Signature</li><li>QR check-in at the door</li><li>Seating chart with a 3D room</li><li>A shared photo drive for your guests</li></ul></div><div class="pocket"><img class="wax" src="img/seal.png" alt="" width="200" height="200"><p class="cost">Custom quote</p><a class="btn" href="/start">Ask for a quote</a></div></article>
+  </div>
+</div></section>
+
+<section class="tie" aria-label="Things to go with it">
+  <a class="m" href="/cards#wedding"><div><h2>Put it on a card</h2><p>An aluminum card with a heart. Scan it and your invitation opens.</p><b>Design a card</b></div><img src="img/card-heart.webp" alt="Black aluminum card with a heart that scans" width="1000" height="628"></a>
+  <a class="o" href="/wood/keyrings"><div><h2>Give names away</h2><p>Wood keyrings cut in each guest’s name, from BZ$5.</p><b>Open the wood shop</b></div><img src="img/wood-kim.webp" alt="Wood keyring cut as the name Kim" width="560" height="213"></a>
+</section>
+
+<section class="band order" id="order" aria-labelledby="oh"><div class="in">
+  <div><h2 id="oh">Start your invitation</h2><p class="lead">Answer a few questions and watch your own invitation come together, with your names on it and your initials in the wax. About five minutes. Nothing to pay here.</p>
+    <div class="row"><a class="btn pink go1" href="/start">Start with your names</a><a class="btn line" data-wa="Hi Say Yes Belize! We’re getting married and have a question." href="https://wa.me/5016308373">Ask on WhatsApp first</a></div>
+    <div class="fan" aria-hidden="true"><img src="img/look-coast.webp" alt="" width="402" height="874" loading="lazy"><img src="img/look-boho.webp" alt="" width="402" height="874" loading="lazy"><img src="img/look-noir.webp" alt="" width="402" height="874" loading="lazy"></div>
+  </div>
+  <div>
+    <ol class="next"><li><h3>You tell us about the day</h3><p>Pick a look, or ask for one that’s only yours.</p></li><li><h3>We talk on WhatsApp</h3><p>We confirm the package, the price and your date.</p></li><li><h3>We build it with you</h3><p>You see it before anyone else does.</p></li><li><h3>You send the links</h3><p>One tap per guest from the app. Then watch the replies come in.</p></li></ol>
+    <figure class="said"><blockquote>“It was perfect and we don’t need any changes.”</blockquote><figcaption>Kim, Say Yes bride</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band faq" aria-labelledby="qh"><div class="in"><h2 id="qh">Good to know</h2><div class="d">
+  <details open><summary>Do guests need to download anything?</summary><p>No. Each guest opens their own link on any phone. No app and no login. Only the two of you use the admin app.</p></details>
+  <details><summary>How do the invitations go out?</summary><p>From your own WhatsApp. The app writes each message with that guest’s link in it, and keeps track of who you’ve sent it to, who opened it and who replied.</p></details>
+  <details><summary>Can we have a printed or engraved one too?</summary><p>Yes. We engrave <a href="/cards">aluminum cards</a> with a heart that opens your invitation.</p></details>
+</div></div></section>
+</main>
+<footer class="wrap"><div class="in"><a href="/">All products</a><a data-wa href="https://wa.me/5016308373">WhatsApp +501 630-8373</a><a href="https://www.instagram.com/say.yes.bz/" target="_blank" rel="noopener">Instagram @say.yes.bz</a><span>Say Yes Belize. Made in Belize.</span></div></footer>
+<script src="site.js"></script>
+<script src="news.js"></script>
+<script src="app.js"></script>
+<script src="guide.js"></script>
+<script>
+SYRing(document.getElementById("ring"));
+SYTour(document.getElementById("trip"));
+{
+// the menu turns solid once you leave the photo
+const top = document.querySelector('.top'), see = () => top.classList.toggle('see', scrollY < 60 || innerWidth <= 900); addEventListener('scroll', see, {passive: true}); addEventListener('resize', see); see();
+// your phone goes off when the guest in the film has answered for everyone
+const film = document.getElementById('film'), pair = document.getElementById('pair'); SYFilm(film);
+const hit = () => pair.classList.toggle('hit', film.currentTime > 13.2 || film.paused && film.currentTime === 0 && matchMedia('(prefers-reduced-motion:reduce)').matches); film.addEventListener('timeupdate', hit); hit();
+// the sample admin: a laptop on big screens, a phone on a phone
+const small = innerWidth <= 900, mine = document.querySelector('.mine .phone'); mine.style.setProperty('--k', Math.min(.86, (innerWidth - 32) / 434).toFixed(3));
+const m = SYApp(document.querySelector(small ? '.mine .appbox' : '.lid .appbox')); m.onview = (v, t) => document.getElementById("pack").textContent = t; m.reply(); m.draw();
+}
+</script>
+</body>
+</html>

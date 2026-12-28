@@ -1,0 +1,39 @@
+/* Wine satin: the wedding page wears what the emails wear. Every section is a soft card on wine, and nothing ends in a hard line. */
+:root{--wine:#4a1127;--wax:#6e1a33;--cream:#fff8f3;--dim:#e6cdd4;--plum:#4a1127;--night:#2a0815;--pink:#fff3ec;--rose:#8a2747;--shell:#fff8f3;--line:#ecdcd6;--blush:#f3dcd8;--blush-l:#fff1ec;--ink:#210b14;--muted:#674f58;--r:clamp(28px,3.4vw,48px)}
+html{background:var(--wine)}body{background:var(--wine)}
+.btn{background:var(--wax);border-color:var(--wax)}.btn.line{background:transparent;border-color:var(--wax);color:var(--wax)}
+.btn.pink,.btn.pink svg{color:var(--ink)}.order .btn.pink{background:var(--wax);border-color:var(--wax);color:#fff}
+.top{background:#4a1127f2;color:#fff;border-color:transparent}.top .brand small{color:#f0b9c6}.top nav a:hover{background:#ffffff1f}.top .btn{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.love .brand::after{background:#f0b9c6}
+/* the top */
+.dusk,.love .dusk{background:var(--wine) url(img/satin.webp) 50% 0/cover!important}
+.dusk::before{background:linear-gradient(97deg,#2a0815b3 4%,#2a081566 38%,#2a081500 66%),linear-gradient(#4a112700 72%,#4a1127)!important}
+.dusk .lead{color:#fbe6e4}.dusk .in{padding-bottom:84px}
+/* the phone going off */
+.ring{background:var(--wine)}.pin{background:var(--wine)}
+.sky{background:radial-gradient(70% 60% at 50% 45%,#5d1a34,#4a1127 90%)}.sky::after{opacity:.28}
+.rays{background:repeating-conic-gradient(#8a2747 0 9deg,#7a2040 0 18deg)}
+.pin::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;background:linear-gradient(#4a1127,#4a112700 16%,#4a112700 84%,#4a1127)}
+.quiet{color:#f6dfe0}.quiet span{color:#d9b3bd}.told{color:#fff}.told .btn{background:var(--cream);color:var(--ink)}
+/* real screens */
+.real{padding:clamp(40px,6vw,90px) 0 clamp(48px,6vw,90px);color:#fff;background:linear-gradient(#4a1127,#4a112700 24%,#4a112700 76%,#4a1127),url(img/satin.webp) 50% 40%/cover}
+.real .wrap{max-width:calc(1240px + 10vw);margin-inline:auto}.real .lead{color:#fbe6e4}
+.reel{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x proximity;padding:34px max(5vw,16px) 26px;scrollbar-width:none;outline-offset:-4px}.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 clamp(210px,19vw,262px);scroll-snap-align:center}.reel figure:first-child{margin-left:auto}.reel figure:last-child{margin-right:auto}
+.reel img{width:100%;border-radius:36px;border:7px solid #16060d;box-shadow:0 30px 44px -18px #1a040cd9;transition:transform .4s cubic-bezier(.2,1.3,.4,1)}.reel figure:hover img{transform:translateY(-8px)}
+.reel figcaption{text-align:center;margin-top:16px;font-weight:500}
+/* cream cards */
+.tour,.room5,.order,.faq,.post{margin-inline:clamp(10px,1.6vw,26px);border-radius:var(--r)}
+.tour{background:var(--cream)}.tour .lead{color:var(--muted)}
+.room5,.order,.faq{background:var(--cream);margin-top:clamp(12px,1.6vw,24px)}
+.post{background:none;color:#fff;margin-block:clamp(10px,2vw,30px)}.post .lead{color:#fbe6e4}
+.paper{color:var(--ink);background:var(--cream);border-radius:22px 22px 0 0}.pocket{border-radius:0 0 26px 26px}.pocket::before{border-radius:0 0 26px 26px;clip-path:polygon(0 0,50% 74px,100% 0,100% 100%,0 100%)}
+.l1{--e:#e3cbb0}.l2{--e:#a63f5f}.l2 .pocket{color:#fff}.l2 .btn{background:var(--cream);border-color:var(--cream);color:var(--ink)}.l3{--e:#1d0711}
+.tie{gap:clamp(12px,1.6vw,24px);padding-inline:clamp(10px,1.6vw,26px)}.tie a{border-radius:var(--r)}.tie .m{background:#1d0711}.tie .o{background:#7a2040}.tie p{color:#f3dede}
+.said{background:var(--wine) url(img/satin.webp) 40% 30%/170%;border-radius:32px;padding:44px 32px}.said figcaption{color:#f6d3da}
+.next li::before{background:#f3dcd8;color:var(--wax)}
+.faq details{border-color:var(--line)}
+footer{background:none;border:0;color:var(--dim);margin-top:18px}
+.stick{border-radius:var(--r)}
+@media(max-width:900px){.dusk,.love .dusk{background-size:auto 100%!important}.dusk::before{background:linear-gradient(#2a081580,#2a081533 60%,#4a112700 80%,#4a1127)!important}.told{background:linear-gradient(#4a112700,#4a1127 34%)}.tie{gap:12px}.reel figure:first-child,.reel figure:last-child{margin-inline:0}}
+.fan{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
