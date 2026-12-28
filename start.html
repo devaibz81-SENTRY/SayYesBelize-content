@@ -69,6 +69,7 @@ body{background:var(--shell)}
 }
 @media(max-width:480px){.g{grid-template-columns:minmax(0,1fr)}.g.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<script src="/from.js" defer></script>
 </head>
 <body>
 <div class="app" id="app">
@@ -156,6 +157,8 @@ const next = () => { const q = steps()[at], x = bad[q] && bad[q](); if (x) { $('
 $('nx').onclick = next; $('form').onsubmit = e => { e.preventDefault(); next(); };
 $('form').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !e.target.closest('.rows')) { e.preventDefault(); next(); } });
 
+// ---- which partner sent them, if one did (see from.js)
+const cameFrom = () => { const s = window.SYFrom; return !s ? '' : s.f === 'bride-email' ? 'Came from the bride email' : !s.c ? '' : 'Sent by ' + s.f.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); };
 // ---- the order: it lands on the same order board as everything else
 const makeId = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
 async function send() {
@@ -165,7 +168,7 @@ async function send() {
   try {
     for (let i = 0; ; i++) {
       sent ||= makeId();
-      const r = await fetch('/api/shop?op=order', {method: 'POST', body: JSON.stringify({order: {id: sent, customer: {name: B.names(A).slice(0, 40), phone: A.phone}, needBy: A.out || '', note: '', ship: {to: '', where: A.town || ''}, items: [{p: 'wed', q: 1, w}]}}), signal: AbortSignal.timeout(20000)}), o = await r.json().catch(() => ({}));
+      const r = await fetch('/api/shop?op=order', {method: 'POST', body: JSON.stringify({order: {id: sent, customer: {name: B.names(A).slice(0, 40), phone: A.phone}, needBy: A.out || '', note: cameFrom(), ship: {to: '', where: A.town || ''}, items: [{p: 'wed', q: 1, w}]}}), signal: AbortSignal.timeout(20000)}), o = await r.json().catch(() => ({}));
       if (r.ok) break; if (r.status === 409 && i < 3) { sent = ''; continue; } throw new Error(o.error || 'That didn’t send. Try again.');
     }
     $('code').textContent = sent; $('dh').textContent = `We’ve got it, ${A.a.trim()} and ${A.b.trim()}.`; $('tr').href = '/track#track-' + sent;

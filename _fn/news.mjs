@@ -10,11 +10,11 @@ class Oops extends Error { constructor(m, s = 400) { super(m); this.s = s; } }
 const J = (x, s = 200, h = {}) => new Response(JSON.stringify(x), {status: s, headers: {'content-type': 'application/json', 'cache-control': 'no-store', ...h}});
 const text = (x, n) => (typeof x === 'string' ? x : '').replace(/\s+/g, ' ').trim().slice(0, n);
 
-async function read() { const g = await get(FILE, {...A, useCache: false}); return g && g.statusCode !== 304 ? {d: JSON.parse(await new Response(g.stream).text()), tag: g.blob.etag.replace(/^W\//, '')} : null; }
-const write = (d, tag) => put(FILE, JSON.stringify(d), {...A, contentType: 'application/json', ...(tag ? {ifMatch: tag} : {allowOverwrite: false})});
+async function read(file = FILE) { const g = await get(file, {...A, useCache: false}); return g && g.statusCode !== 304 ? {d: JSON.parse(await new Response(g.stream).text()), tag: g.blob.etag.replace(/^W\//, '')} : null; }
+const write = (d, tag, file = FILE) => put(file, JSON.stringify(d), {...A, contentType: 'application/json', ...(tag ? {ifMatch: tag} : {allowOverwrite: false})});
 const blank = () => { const k = webpush.generateVAPIDKeys(); return {pub: k.publicKey, priv: k.privateKey, key: randomBytes(32).toString('hex'), subs: [], items: []}; };
 // Every change rereads the file and only saves if nobody else saved in between.
-async function change(fn) { for (let i = 0; ; i++) { const r = await read(), d = r ? r.d : blank(), out = fn(d); try { await write(d, r && r.tag); return out; } catch (e) { if (i > 7 || !/precondition|already exists|conflict|etag/i.test(e.name + e.message)) throw e; await new Promise(y => setTimeout(y, 60 + Math.random() * 250 * (i + 1))); } } }
+async function change(fn, file = FILE, fresh = blank) { for (let i = 0; ; i++) { const r = await read(file), d = r ? r.d : fresh(), out = fn(d); try { await write(d, r && r.tag, file); return out; } catch (e) { if (i > 7 || !/precondition|already exists|conflict|etag/i.test(e.name + e.message)) throw e; await new Promise(y => setTimeout(y, 60 + Math.random() * 250 * (i + 1))); } } }
 
 const hits = new Map(); function slow(k, n) { const t = Date.now(), L = (hits.get(k) || []).filter(x => t - x < 6e5); if (L.length >= n) throw new Oops('Too many tries. Wait ten minutes and try again.', 429); L.push(t); hits.set(k, L); if (hits.size > 5000) hits.clear(); }
 const json = async q => { const b = Buffer.from(await q.arrayBuffer()); if (b.length > 6000) throw new Oops('That’s too big.', 413); try { const o = JSON.parse(b); if (o && typeof o === 'object') return o; } catch (e) {} throw new Oops('Bad request'); };
@@ -28,14 +28,36 @@ async function push(d, subs, m) {
   await Promise.all(Array.from({length: Math.min(40, L.length)}, async () => { for (let x; x = L.pop();) try { await webpush.sendNotification(x, JSON.stringify(m), {TTL: 259200, urgency: 'normal', timeout: 8000, vapidDetails: {subject: SITE, publicKey: d.pub, privateKey: d.priv}}); sent++; } catch (e) { if ([403, 404, 410].includes(e.statusCode)) dead.push(x.endpoint); else console.error('push', e.statusCode || e.message); } }));
   return {sent, dead};
 }
+// Emails to wedding businesses: every business has its own link, so this knows who opened it, what they looked at, who said yes, and who sent a couple.
+// Kept: the business's short name, page names, counts and times. Nothing about the person or where they are.
+const TAPS = 'clicks.json', SEEN = ['home', 'invite', 'weddings', 'cards', 'start', 'yes', 'no'], BOT = /bot|crawl|spider|headless|preview|scan|facebookexternal|whatsapp\//i;
+const named = s => s.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const GETS = {
+  async clicks(q) { const d = await admin(q), r = await read(TAPS); return J({who: Object.entries(r ? r.d.who : {}).map(([id, x]) => ({id, name: named(id), ...x})), phones: d.subs.filter(s => s.boss).length}); },
   async list() { const r = await read(); return J({items: r ? r.d.items.slice(0, 6).map(out) : []}, 200, {'cache-control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=300'}); },
   async key() { let r = await read(); if (!r) { await change(() => {}); r = await read(); } return J({key: r.d.pub}); },
   async desk(q) { const d = await admin(q); return J({phones: d.subs.length, items: d.items.map(x => ({...out(x), sent: x.sent || 0})), where: WHERE}); }
 };
 const POSTS = {
-  async join(q, ip) { slow('j' + ip, 12); slow('jall', 400); const x = (await json(q)).sub; if (!x || !goodSub(x)) throw new Oops('This browser’s alerts aren’t supported.'); await change(d => { d.subs = [...d.subs.filter(s => s.endpoint !== x.endpoint), {endpoint: x.endpoint, keys: {p256dh: x.keys.p256dh, auth: x.keys.auth}}].slice(-MAX); }); return J({ok: 1}); },
+  async join(q, ip) { slow('j' + ip, 12); slow('jall', 400); const x = (await json(q)).sub; if (!x || !goodSub(x)) throw new Oops('This browser’s alerts aren’t supported.'); await change(d => { const was = d.subs.find(s => s.endpoint === x.endpoint); d.subs = [...d.subs.filter(s => s !== was), {endpoint: x.endpoint, keys: {p256dh: x.keys.p256dh, auth: x.keys.auth}, ...(was && was.boss ? {boss: 1} : {})}].slice(-MAX); }); return J({ok: 1}); },
   async leave(q, ip) { slow('j' + ip, 12); const {endpoint} = await json(q); if (typeof endpoint === 'string') await change(d => { d.subs = d.subs.filter(s => s.endpoint !== endpoint); }); return J({ok: 1}); },
+  async tap(q, ip) {
+    if (BOT.test(q.headers.get('user-agent') || 'bot')) return J({ok: 1}); slow('t' + ip, 40); slow('tall', 500);
+    const b = await json(q), who = typeof b.from === 'string' && /^[a-z0-9-]{2,40}$/.test(b.from) ? b.from : '', w = SEEN.includes(b.w) ? b.w : '', say = w === 'yes' || w === 'no'; if (!who || !w) throw new Oops('Bad request');
+    const month = new Date().toISOString().slice(0, 7), before = await read(TAPS), known = before && Object.hasOwn(before.d.who, who);
+    // A busy month still counts every new business and every answer, but skips repeat visits so storage never runs out.
+    if (before && before.d.m === month && before.d.n > 600 && known && !say) return J({ok: 1}); if (before && !known && Object.keys(before.d.who).length >= 600) return J({ok: 1});
+    const tell = await change(d => {
+      const now = new Date().toISOString(); if (d.m !== month) { d.m = month; d.n = 0; } d.n++;
+      if (!Object.hasOwn(d.who, who)) d.who[who] = {}; const x = d.who[who], k = say || b.mail === true ? 'mail' : 'sent', first = !x[k], c = x[k] ||= {n: 0, first: now, pages: {}}; c.n++; c.last = now; c.pages[w] = (c.pages[w] || 0) + 1;
+      if (say) { const was = x.say; x.say = w; x.sayAt = now; return w === 'yes' && was !== 'yes' ? [named(who) + ' said yes', 'They want to know more. Message them now.'] : null; }
+      return !first ? null : k === 'mail' ? [(who === 'bride-email' ? 'A bride' : named(who)) + ' opened your link', {invite: 'Looking at the sample invitation.', weddings: 'Looking at the wedding page.'}[w] || 'Looking around the site.'] : [named(who) + ' sent you someone', 'A couple just opened the link they passed on.'];
+    }, TAPS, () => ({who: {}}));
+    if (tell) { const r = await read(), L = r ? r.d.subs.filter(s => s.boss) : []; if (L.length) { const {dead} = await push(r.d, L, {title: tell[0], body: tell[1], url: '/clicks.html', tag: 'click-' + who}); if (dead.length) await change(d => { d.subs = d.subs.filter(s => !dead.includes(s.endpoint)); }); } }
+    return J({ok: 1});
+  },
+  // Which phones buzz when a business clicks. Only after signing in.
+  async mine(q) { await admin(q); const {endpoint, on} = await json(q); await change(d => { for (const s of d.subs) if (s.endpoint === endpoint) { if (on) s.boss = 1; else delete s.boss; } }); return J({ok: 1}); },
   // Same passcode as the order board: the shop checks it, this site never stores it.
   async login(q, ip) {
     slow('l' + ip, 6); slow('lall', 30); const pass = (await json(q)).pass; if (typeof pass !== 'string' || !pass || pass.length > 200) throw new Oops('Type your passcode.');
