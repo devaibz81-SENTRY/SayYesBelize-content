@@ -58,7 +58,12 @@ swap('public/print.html', [
   ["[['Code','Ordered',", "[['Code','Kind','Ordered',"],
   ["...L.map(o=>[o.id,day(o),", "...L.map(o=>[o.id,SYO.kind(o),day(o),"],
   ["save('wood-orders-'+today()+'.csv',new Blob([csv([...O.values()].sort(newest))]", "save(SYO.file()+'-'+today()+'.csv',new Blob([csv([...O.values()].filter(SYO.show).sort(newest))]"],
+  // the WhatsApp bot lives on the main site; from here it's one more tab
+  ['<a href="#map" data-p="map">Map</a>', '<a href="https://say-yes-bz.vercel.app/bot">Bot</a><a href="#map" data-p="map">Map</a>'],
   ['function jobPage(o){const n=', "function jobPage(o){if(SYO.is(o)){shown='';return SYO.page(o,{box:$('job'),ask,tell,NAME,SAY,fromTag,stPill,payPill,prog,acts,shipCell,stamp,dueText,isLate})}const n="]
 ]);
+// lets the private Say Yes Admin app open the order board full screen
+fs.mkdirSync('public/.well-known', {recursive: true});
+fs.writeFileSync('public/.well-known/assetlinks.json', JSON.stringify([{relation: ['delegate_permission/common.handle_all_urls'], target: {namespace: 'android_app', package_name: 'bz.sayyesbelize.admin', sha256_cert_fingerprints: ['C7:49:35:54:89:E7:B5:86:92:B5:2F:31:6D:5A:57:65:00:32:EC:26:D8:98:0B:F5:4F:58:20:EF:CF:CB:4D:4A']}}]));
 for (const f of ['brief.js', 'other-orders.js', 'season.js']) fs.copyFileSync(path.join(here, f), 'public/' + f);
 console.log('Weddings, cards, tracking and BZ$ added.');
