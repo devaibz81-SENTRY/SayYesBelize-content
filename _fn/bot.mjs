@@ -204,7 +204,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       async bottry(q) { await admin(q); const b = await big(q), c = tidy(b), s = b.s && typeof b.s === 'object' ? b.s : {}, a = think(c, {id: typeof b.id === 'string' ? b.id : '', text: str(b.text, 600)}, {ask: typeof s.ask === 'string' ? s.ask : '', hand: !!s.hand, off: !!s.off}); return J({out: a.out, s: a.s, lead: a.lead || null}); },
       // Both keys are tried with Meta before anything is kept, so a wrong or old one never replaces a working one.
       async botkeys(q) {
-        await admin(q); slow('keys', 20); const b = await big(q), token = String(b.token || '').trim(), secret = String(b.secret || '').trim();
+        await admin(q); slow('keys', 20); const b = await big(q), token = String(b.token || '').trim(), secret = String(b.secret || '').trim() || (await creds(true)).secret || ''; // a new key alone is enough once the app secret is saved
         if (!/^[0-9a-f]{32}$/i.test(secret)) throw new Oops('That app secret doesn’t look right. It’s 32 letters and numbers.'); if (!/^EA[\w-]{40,600}$/.test(token)) throw new Oops('That access token doesn’t look right. It starts with EAA.');
         const app = await meta('app?fields=id', token); if (!app.ok) throw new Oops('Meta says that access token is wrong or has run out. Make a new one.');
         const look = await meta('debug_token?input_token=' + encodeURIComponent(token), app.d.id + '|' + secret), i = look.d.data || {}; if (!look.ok || !i.is_valid) throw new Oops('Those two don’t go together. Copy the app secret from the same app.');
