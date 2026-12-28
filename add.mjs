@@ -6,9 +6,11 @@ const KNOWN = {'public/index.html': 'f44a39e5795cf72d0a2f6ae7aee741b6e19d3c7c415
 for (const f in KNOWN) if (sum(f) !== KNOWN[f]) throw new Error(f + ' is not the shop file this was made for. Nothing was deployed.');
 const swap = (f, L) => { let s = fs.readFileSync(f, 'utf8'); for (const [a, b] of L) { if (s.split(a).length !== 2) throw new Error(f + ' changed shape near: ' + a.slice(0, 60)); s = s.replace(a, () => b); } fs.writeFileSync(f, s); };
 
-// the shop itself: only the currency
+// the shop itself: the currency and the WhatsApp number
 swap('public/index.html', [
   ["const money=n=>'$'+(", "const money=n=>'BZ$'+("],
+  // Say Yes's own WhatsApp number, not Trey's
+  ["whatsapp:'5016332821'", "whatsapp:'5016308373'"],
   // seasons: when ornaments end, and when Valentine's comes first (dates in season.js)
   ['</head>', `<script src="/season.js"></script><style>html.love #stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ffd3dc'%3E%3Cpath transform='translate(14 18) rotate(-14)' d='M12 21C5 15.500 1 11.500 1 7a6 6 0 0 1 11-3.300A6 6 0 0 1 23 7c0 4.500-4 8.500-11 14z'/%3E%3Cpath transform='translate(78 70) rotate(12) scale(.75)' d='M12 21C5 15.500 1 11.500 1 7a6 6 0 0 1 11-3.300A6 6 0 0 1 23 7c0 4.500-4 8.500-11 14z'/%3E%3C/g%3E%3C/svg%3E")}</style></head>`],
   ["let S={p:'orn',", "let S={p:SEASON.first,"],
