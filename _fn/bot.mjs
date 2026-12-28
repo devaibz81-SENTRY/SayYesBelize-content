@@ -30,6 +30,8 @@ const START = [
   {id: 'trey', name: 'Talk to Trey', hint: 'A real person', words: ['trey', 'human', 'person', 'agent', 'call me'], say: 'You got it. Tap below and you’re talking to Trey.', go: [], hand: true}
 ].map(r => ({url: null, only: false, ask: false, hand: false, tell: false, on: true, ...r}));
 // Keywords added after the bot page was first saved. Each joins an older saved list once, unless its words are already in use there.
+// what a bride's YES opens with, so she says who she is
+const ASK = 'YES, I want a free quote!\n\nOur names: \nWedding date: \nWhere: \nGuests: ';
 const NOW = 2, NEW = {2: ['quote', 'venue', 'stay', 'planner', 'photo', 'partner', 'referral', 'features', 'sample']};
 const grow = d => {
   for (let v = d.v || 1; v < NOW; v++) {
@@ -149,7 +151,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       async wa(q, ip) {
         const c = await load(), p = new URL(q.url, SITE).searchParams, b = p.get('b') || '', from = /^[a-z0-9-]{2,40}$/.test(b) ? ', ' + b.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '', k = flat(p.get('k') || '').slice(0, 40), known = c.rules.some(r => r.on && r.words.some(w => flat(w) === k));
         if (known && !BOT.test(q.headers.get('user-agent') || 'bot')) try { slow('w' + ip, 20); const month = new Date().toISOString().slice(0, 7); if (!(c.m === month && c.n >= 500)) await edit(d => { if (d.m !== month) { d.m = month; d.n = 0; } d.n++; d.taps[k] = (d.taps[k] || 0) + 1; }); } catch (e) { if (!e.s) console.error(e); }
-        return new Response(null, {status: 302, headers: {location: `https://wa.me/${c.num}?text=${encodeURIComponent(known ? k.toUpperCase() + from : 'MENU')}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex'}});
+        return new Response(null, {status: 302, headers: {location: `https://wa.me/${c.num}?text=${encodeURIComponent(known ? (k.toLowerCase() === 'yes' && !from ? ASK : k.toUpperCase() + from) : 'MENU')}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex'}});
       },
       // Meta checks the address once, with the code from the bot page
       async hook(q) { const p = new URL(q.url, SITE).searchParams; if (p.get('hub.mode') !== 'subscribe' || !same(p.get('hub.verify_token') || '', await word())) throw new Oops('Not found', 404); return new Response(p.get('hub.challenge') || '', {headers: {'content-type': 'text/plain'}}); },
