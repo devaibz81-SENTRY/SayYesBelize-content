@@ -39,8 +39,30 @@ const css = document.createElement('style'); css.textContent = `
 #pgT .kinds{margin-bottom:14px}@media(max-width:700px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds button{padding:8px 12px 9px}.kinds button b{font-size:22px}}
 .obig{background:radial-gradient(circle at 50% 45%,#6b5a75,#3b3340 58%,#2a262e);border-radius:18px;display:grid;place-items:center;min-height:240px;padding:26px}.obig svg{width:min(100%,400px);height:auto;filter:drop-shadow(0 18px 18px #0008)}
 .odet section+section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.odet dl{display:block;margin:6px 0 0}.odet dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:6px 0}.odet dd{white-space:pre-line}
-@media(max-width:600px){.odet dl div{grid-template-columns:112px minmax(0,1fr)}}`;
+@media(max-width:600px){.odet dl div{grid-template-columns:112px minmax(0,1fr)}}
+/* phones: every order is one slim row, the filters hold at the top and the list scrolls under them */
+@media(max-width:760px){
+main#shop{padding-top:10px}.head{flex-wrap:nowrap}#hd{font-size:22px}#sub{margin:0;font-size:13px;line-height:1.3}
+#pgO{position:sticky;top:0;z-index:7;background:var(--ink);margin:6px -14px 0;padding:0 14px 7px}#pgO:has(#cut:not([hidden])){position:static}
+#nudge{min-height:36px;font-size:14px;border-radius:18px;margin:2px 0 7px}
+.kinds{display:flex;gap:6px;overflow-x:auto;margin:0 -14px;padding:3px 14px;scrollbar-width:none}.kinds button{flex:1 0 auto;border:0;border-radius:12px;padding:5px 11px 6px;font-size:12.5px;line-height:1.25}.kinds button b{font-size:17px;line-height:1.15}.kinds button small{display:none}#pgT .kinds{margin-bottom:8px}
+#tools{margin:5px 0 0}#tools .chips{gap:5px}#tools .chips button{min-height:34px;padding:0 12px;font-size:14px}
+#q{position:absolute;top:-45px;right:78px;z-index:1;width:38px!important;min-height:38px;height:38px;padding:0 0 0 38px;border:0;border-radius:19px;color:var(--ink);cursor:pointer;background:var(--dark) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23fff' stroke-width='2.200' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.500'/%3E%3Cpath d='M12.500 12.500 16 16'/%3E%3C/svg%3E") no-repeat 10px center;transition:width .15s}
+#q:focus,#q:not(:placeholder-shown){width:calc(100% - 92px)!important;cursor:text;background-color:#fff;padding-right:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23645a6b' stroke-width='2.200' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='5.500'/%3E%3Cpath d='M12.500 12.500 16 16'/%3E%3C/svg%3E")}
+#more{position:absolute;top:-45px;right:14px;z-index:2}#more summary{min-height:38px;padding:0 13px;font-size:14px}.menu>div{top:44px}
+#list{gap:7px}#list .card{grid-template-columns:50px minmax(0,1fr) auto;gap:5px 10px;padding:9px 11px;border-radius:14px}
+#list .pic{width:50px;height:50px;min-height:50px;max-height:50px;padding:4px;border-radius:10px}#list .pic svg{max-height:42px}#list .pic svg+svg{margin-left:-30px}#list .pic b{min-width:20px;height:20px;line-height:20px;font-size:12px;padding:0 5px;right:-6px;top:-6px}
+#list .inf{grid-column:2/4;gap:0;align-content:center;cursor:pointer}#list .tag.no{display:none}#list .tag{min-height:22px;font-size:12px;margin-bottom:2px}#list .who{font-size:16px}#list .who span{font-size:17px}#list .wht,#list .shp,#list .nt{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#list .due{font-size:13.5px}
+#list .pills{grid-column:1/3;gap:6px}#list .st select,#list .pay,#list .acts button{min-height:34px;height:34px;font-size:13.5px;border-radius:17px}#list .st select{padding:0 24px 0 13px;background-position:right 10px center}#list .pay{padding:0 8px;border-width:1.5px}
+#list .acts{grid-column:3}#list .acts button{padding:0 12px}#list .acts button:not(.wa),#list .prog{display:none}#list .miss{font-size:13px}
+#job .row{margin-top:8px!important;gap:6px}#job button,#job a.btn{min-height:38px;font-size:14px;padding:0 13px}#job .two{margin:10px 0;gap:10px}#job .box,.box{padding:13px 14px;border-radius:14px}.obig{min-height:0;padding:14px;border-radius:14px}.obig svg{width:min(62%,230px)}#v3{min-height:200px;border-radius:14px}#v3>svg{height:200px}#job dl{gap:8px 14px;margin-top:10px}#job dt{font-size:13px}#job .pills{margin:9px 0}
+.span{margin:8px 0;gap:5px}.span button{min-height:34px;padding:0 13px;font-size:14px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kpi:first-child{grid-column:auto}.kpi{border-radius:12px;padding:7px 11px 8px}.kpi p{font-size:12.5px}.kpi strong{font-size:20px}.duo{gap:8px;margin-top:8px}.duo h3{font-size:18px}.cols{height:96px;margin-top:26px}.bar{margin-top:9px;font-size:14px}.bar i{height:7px}
+#pgS .box{margin:8px 0 0}#pgS h3{font-size:18px}#pgS p{font-size:14px;margin:4px 0 8px}#pgS button,#pgS .btn{min-height:38px;font-size:14px}.prices{grid-template-columns:1fr;gap:0;margin:6px 0 10px}.prices label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14.5px;border-top:1px solid var(--line);padding:5px 0}.prices label:first-child{border:0}.prices input:not([type=checkbox]){width:84px!important;min-height:36px;flex:none;padding:4px 10px}
+}`;
 document.head.append(css);
+
+// on a phone the whole row opens the order, not just the picture
+document.addEventListener('click', e => { const i = e.target.closest('#list .inf'); if (i && !e.target.closest('button,a,input') && matchMedia('(max-width:760px)').matches) i.parentNode.querySelector('[data-a=open]')?.click(); });
 
 window.SYO = {
   is: o => kindOf(o) !== 'wood',
