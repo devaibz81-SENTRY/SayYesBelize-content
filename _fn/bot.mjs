@@ -211,7 +211,9 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
         if (!(i.scopes || []).includes('whatsapp_business_messaging')) throw new Oops('That token can’t send WhatsApp messages. Make one with whatsapp_business_messaging ticked.');
         const ids = [...new Set((i.granular_scopes || []).filter(g => /^whatsapp_business/.test(g.scope)).flatMap(g => g.target_ids || []))].slice(0, 5), nums = []; let heard = 0;
         for (const id of ids) { const s = await meta(id + '/subscribed_apps', token, {method: 'POST'}); if (s.ok) heard++; const p = await meta(id + '/phone_numbers?fields=display_phone_number', token); for (const n of p.d.data || []) nums.push(String(n.display_phone_number).slice(0, 25)); }
-        const about = {nums, heard, until: i.expires_at ? i.expires_at * 1000 : 0, at: Date.now()}, iv = randomBytes(12), c = createCipheriv('aes-256-gcm', await lock(), iv), x = Buffer.concat([c.update(JSON.stringify({token, secret}), 'utf8'), c.final()]);
+        // tells Meta where to send messages, so nobody has to type the address and code into Meta by hand
+        const hook = await meta(app.d.id + '/subscriptions', app.d.id + '|' + secret, {method: 'POST', body: JSON.stringify({object: 'whatsapp_business_account', callback_url: SITE + '/hook', verify_token: await word(), fields: 'messages', include_values: true})}); if (!hook.ok) console.error('hook link', hook.d.error && hook.d.error.code, hook.d.error && hook.d.error.message);
+        const about = {link: hook.ok, nums, heard, until: i.expires_at ? i.expires_at * 1000 : 0, at: Date.now()}, iv = randomBytes(12), c = createCipheriv('aes-256-gcm', await lock(), iv), x = Buffer.concat([c.update(JSON.stringify({token, secret}), 'utf8'), c.final()]);
         await change(d => { d.box = Buffer.concat([iv, c.getAuthTag(), x]).toString('base64'); d.about = about; }, KEYS, () => ({})); pair = null; return J({ok: 1, conn: about});
       },
       // Trey's own answer, sent from the bot's number. WhatsApp allows it for 24 hours after their last message.
