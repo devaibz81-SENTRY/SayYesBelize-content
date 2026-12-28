@@ -2,7 +2,7 @@
 // Loads after engine.js and before the board: it teaches the shared helpers (tidy, picture, PRODUCTS, PRICES) about the two new kinds,
 // and gives the board window.SYO for the few places where they differ from wood.
 {
-const B = window.SYBrief, KIND = {wood: 'Wood', wed: 'Weddings', alu: 'Cards'}, X = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), str = (x, n) => typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, n) : '';
+const B = window.SYBrief, KIND = {wed: 'Weddings', wood: 'Wood', alu: 'Aluminum cards'}, X = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'), str = (x, n) => typeof x === 'string' ? x.replace(/\s+/g, ' ').trim().slice(0, n) : '';
 const FACE = {script: ['Script'], classic: ['Classic'], show: ['Bold'], clean: ['Clean']}, SITE = 'https://say-yes-bz.vercel.app', DESIGN = {roses: 'Two photos and roses', fade: 'Photo fade', full: 'Full photo', oval: 'Portrait', palm: 'Palms', bloom: 'Hibiscus', sea: 'Sunset', letters: 'Initials', thread: 'One line', wreath: 'Laurel', paws: 'Paw prints', clean: 'Clean', block: 'Block', fret: 'Stone fret', heart: 'Heart in front'}, BACKS = {qr: 'A heart that scans', words: 'Just words', blank: 'Nothing'}, pic = w => /^[0-9a-f]{32}$/.test(w.photo) ? `${SITE}/api/photo?id=${w.photo}` : '', OPENS = {invite: 'Their wedding invitation', page: 'A page we make for them (needs a quote)', chat: 'A WhatsApp chat', link: 'Their own link'}, FOR = {valentine: 'Valentine’s', wedding: 'Wedding', couple: 'Anniversary', business: 'Business', memory: 'In memory', pet: 'Pet'};
 PRODUCTS.wed = {name: 'Wedding invitation', styles: {boho: ['Boho'], noir: ['Noir and gold'], coast: ['Coast'], new: ['New design']}, icons: ['none'], make: () => { throw new Error('Not cut from wood'); }};
 PRODUCTS.alu = {name: 'Aluminum card', styles: FACE, icons: ['none'], make: () => { throw new Error('Not cut from wood'); }};
@@ -35,7 +35,8 @@ const seeIt = o => { const i = o.items[0]; return i.p === 'wed' ? [B.link(i.w), 
 let shown = '', again = () => {};
 
 const css = document.createElement('style'); css.textContent = `
-#kinds{display:flex;gap:6px;margin:14px 0 0;overflow-x:auto;scrollbar-width:none;padding:3px}#kinds button{flex:none;background:none;color:#fff;border:2px solid #4b4351;padding:0 16px}#kinds button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px}.kinds button{display:block;text-align:left;background:var(--dark);color:#fff;border:2px solid transparent;border-radius:16px;padding:10px 14px 11px;min-height:0;font-weight:600;font-size:15px;line-height:1.3}.kinds button b{display:block;font:400 26px/1.15 "Lilita One","Arial Black",sans-serif}.kinds button small{display:block;font-size:14px;font-weight:500;color:#d6cbdc}.kinds button[aria-pressed=true]{background:#fff;color:var(--ink)}.kinds button[aria-pressed=true] small{color:var(--mute)}
+#pgT .kinds{margin-bottom:14px}@media(max-width:700px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.kinds button{padding:8px 12px 9px}.kinds button b{font-size:22px}}
 .obig{background:radial-gradient(circle at 50% 45%,#6b5a75,#3b3340 58%,#2a262e);border-radius:18px;display:grid;place-items:center;min-height:240px;padding:26px}.obig svg{width:min(100%,400px);height:auto;filter:drop-shadow(0 18px 18px #0008)}
 .odet section+section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.odet dl{display:block;margin:6px 0 0}.odet dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:6px 0}.odet dd{white-space:pre-line}
 @media(max-width:600px){.odet dl div{grid-template-columns:112px minmax(0,1fr)}}`;
@@ -46,12 +47,23 @@ window.SYO = {
   // a page or site made for the card is priced by hand
   quote: o => o.items.some(i => i.p === 'alu' && i.w.open === 'page'),
   show: o => !shown || kindOf(o) === shown,
-  // the row of kinds above the order list; it only shows once there's more than one kind
-  begin(all, render) {
-    again = render; let el = document.getElementById('kinds'); if (!el) { el = document.createElement('div'); el.id = 'kinds'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', 'Kind of order'); document.getElementById('tools').before(el); el.onclick = e => { const b = e.target.closest('button'); if (b) { shown = b.dataset.y; again(); } }; }
-    const live = all.filter(o => !['done', 'cancelled'].includes(o.status)), n = k => live.filter(o => kindOf(o) === k).length, has = Object.keys(KIND).filter(k => all.some(o => kindOf(o) === k)); if (shown && !has.includes(shown)) shown = '';
-    const html = has.length < 2 ? '' : [['', 'Everything', live.length], ...has.map(k => [k, KIND[k], n(k)])].map(([k, t, c]) => `<button data-y="${k}" aria-pressed="${k === shown}">${t} <b>${c}</b></button>`).join(''); if (el.innerHTML !== html) el.innerHTML = html;
+  // what an order is worth: the price you set, or the price list. Weddings and pages count once you set their price.
+  amt: o => o.total ?? (window.SYO.is(o) && (kindOf(o) === 'wed' || window.SYO.quote(o)) ? 0 : totalOf(o.items, prices) ?? 0),
+  shown: () => shown,
+  // four totals: everything together, then weddings, wood and cards on their own. Tap one to see only those.
+  tiles(all) {
+    const T = (k, name) => { const L = all.filter(o => o.status !== 'cancelled' && (!k || kindOf(o) === k)), sum = L => L.reduce((s, o) => s + window.SYO.amt(o), 0), owed = sum(L.filter(o => !o.paidAt)), bare = L.filter(o => !window.SYO.amt(o)).length;
+      return `<button data-y="${k}" aria-pressed="${k === shown}">${name}<b>${cash(sum(L))}</b><small>${L.length} order${L.length === 1 ? '' : 's'}${owed ? ', ' + cash(owed) + ' owed' : ''}${bare ? ', ' + bare + ' to price' : ''}</small></button>`; };
+    return `<div class="kinds" role="group" aria-label="Kind of order">${T('', 'All together')}${Object.keys(KIND).map(k => T(k, KIND[k])).join('')}</div>`;
   },
+  begin(all, render) {
+    again = render; let el = document.getElementById('kinds'); if (!el) { el = document.createElement('div'); el.id = 'kinds'; document.getElementById('tools').before(el); for (const box of [el, document.getElementById('pgT')]) box.addEventListener('click', e => { const b = e.target.closest('.kinds [data-y]'); if (b) { shown = b.dataset.y; again(); } }); }
+    const html = window.SYO.tiles(all); if (el.innerHTML !== html) el.innerHTML = html;
+  },
+  // on Stats: the shop visits are about the wood shop, so they step aside for weddings and cards
+  stats(box) { if (shown !== 'wed' && shown !== 'alu') return; const V = ['Visits', 'Visits each day', 'From visit to order', 'Scans by location', 'Most looked at', 'Where visitors came from', 'Phone or computer', 'Country']; for (const e of box.querySelectorAll('.box, .kpi')) if (V.includes(e.querySelector('h3, p')?.textContent)) e.remove(); box.querySelector(':scope > p:last-child')?.remove(); },
+  kind: o => KIND[kindOf(o)],
+  file: () => ({'': 'all-orders', wed: 'wedding-orders', wood: 'wood-orders', alu: 'card-orders'})[shown],
   what: o => { const i = o.items[0], w = i.w; return i.p === 'wed' ? `Wedding, ${B.day(w.date, {day: 'numeric', month: 'short', year: 'numeric'}) || 'no date yet'}. ${PRODUCTS.wed.styles[i.s][0]}, ${B.pack(w)}${w.guests ? ', ' + str(String(w.guests), 6) + ' guests' : ''}` : `${o.items.reduce((s, i) => s + i.q, 0)} aluminum card${o.items.reduce((s, i) => s + i.q, 0) > 1 ? 's' : ''}: ${i.t[0] || ''}${window.SYO.quote(o) ? '. Wants a page, needs a quote' : ''}`; },
   // words for the WhatsApp button; empty means the board's own words fit
   say: (o, k) => { if (window.SYO.quote(o) && k === 'got') return `Hi ${(o.customer.name.trim().split(/\s+/)[0]) || 'there'}! We got your request ${o.id} for ${o.items[0].q} aluminum card${o.items[0].q > 1 ? 's' : ''} with a page behind the heart. Tell us what you’d like on the page and we’ll send you a price.`; if (kindOf(o) !== 'wed') return ''; const w = o.items[0].w, n = (str(w.who, 40) || str(w.a, 40)).split(' ')[0] || 'there'; return {

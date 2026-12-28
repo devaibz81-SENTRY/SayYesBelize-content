@@ -50,6 +50,14 @@ swap('public/print.html', [
   ['<td data-time="${o.id}"></td>', "<td${SYO.is(o)?'>Not cut':` data-time=\"${o.id}\">`}</td>"],
   ['<td><button data-a="files">Get files</button></td>', "<td>${SYO.is(o)?'':'<button data-a=\"files\">Get files</button>'}</td>"],
   ['const L=A.filter(o=>o.status===cutOf)', 'const L=A.filter(o=>o.status===cutOf&&!SYO.is(o))'],
+  // separate totals for weddings, wood and cards, and one for everything
+  ["$('nw').textContent=n('new')||''", "$('nw').textContent=[...O.values()].filter(o=>is('new',o)).length||''"],
+  ["A=[...O.values()].filter(o=>o.status!=='cancelled'&&day(o)>=from),amt=o=>o.total??totalOf(o.items,prices)??0,", "ALL=[...O.values()].filter(o=>o.status!=='cancelled'&&day(o)>=from),A=ALL.filter(SYO.show),amt=SYO.amt,"],
+  ["</button>`).join('')}</div><div class=\"kpis\">", "</button>`).join('')}</div>${SYO.tiles(ALL)}<div class=\"kpis\">"],
+  ["Cancelled orders are left out.</p>`}", "Cancelled orders are left out.</p>`;SYO.stats($('pgT'))}"],
+  ["[['Code','Ordered',", "[['Code','Kind','Ordered',"],
+  ["...L.map(o=>[o.id,day(o),", "...L.map(o=>[o.id,SYO.kind(o),day(o),"],
+  ["save('wood-orders-'+today()+'.csv',new Blob([csv([...O.values()].sort(newest))]", "save(SYO.file()+'-'+today()+'.csv',new Blob([csv([...O.values()].filter(SYO.show).sort(newest))]"],
   ['function jobPage(o){const n=', "function jobPage(o){if(SYO.is(o)){shown='';return SYO.page(o,{box:$('job'),ask,tell,NAME,SAY,fromTag,stPill,payPill,prog,acts,shipCell,stamp,dueText,isLate})}const n="]
 ]);
 for (const f of ['brief.js', 'other-orders.js', 'season.js']) fs.copyFileSync(path.join(here, f), 'public/' + f);
