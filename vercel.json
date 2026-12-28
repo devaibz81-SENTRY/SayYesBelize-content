@@ -62,10 +62,6 @@
     {
       "source": "/track",
       "destination": "/track.html"
-    },
-    {
-      "source": "/getting-married-in-belize",
-      "destination": "/getting-married-in-belize.html"
     }
   ]
 }

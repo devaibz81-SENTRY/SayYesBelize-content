@@ -14,7 +14,7 @@ Digital wedding invitations made in Belize. Each guest gets their own link on Wh
 - **Can guests RSVP from WhatsApp?** The invitation reaches them on WhatsApp. They tap it and answer in the browser.
 - **Do guests need an app?** No.
 - **Who sends the invitations?** The couple, from their own WhatsApp. The app writes each message with that guest's link in it.
-- **Does it work anywhere in Belize?** Yes. It is online, so it works for San Pedro, Placencia, Hopkins, San Ignacio, Belize City and guests abroad.
+- **Do you do weddings all over Belize?** Yes, Corozal to Punta Gorda, Cayo to the cayes. It is one link, so family abroad gets the same invitation. Couples flying in to marry in Belize can use it too.
 - **Can we get a printed or engraved one?** We engrave aluminum cards with a heart that opens the invitation when scanned.
 
 ## Get one

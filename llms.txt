@@ -1,12 +1,11 @@
 # Say Yes Belize
 
-> Say Yes Belize makes digital wedding invitations with RSVP that open on WhatsApp, engraved aluminum photo cards, and wood gifts, in Belize. Prices are in Belize dollars (BZ$). Orders and quotes happen on WhatsApp at +501 630-8373. There is no online checkout.
+> Say Yes Belize is a Belizean business that makes digital wedding invitations with RSVP that open on WhatsApp, engraved aluminum photo cards, and wood gifts, in Belize. Prices are in Belize dollars (BZ$). Orders and quotes happen on WhatsApp at +501 630-8373. There is no online checkout.
 
 ## Weddings
 
 - [Wedding invitations](https://say-yes-bz.vercel.app/weddings.md): packages from BZ$300, what each includes, common questions
 - [Wedding page](https://say-yes-bz.vercel.app/weddings): the same, with a demo
-- [Getting married in Belize](https://say-yes-bz.vercel.app/getting-married-in-belize.md): licence, costs, timing and places, for visitors
 - [Start an invitation](https://say-yes-bz.vercel.app/start): pick a look and add names, about five minutes
 - [Sample invitation](https://say-yes-bz.vercel.app/invite.html): what a guest sees
 
