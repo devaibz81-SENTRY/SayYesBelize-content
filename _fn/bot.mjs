@@ -71,6 +71,8 @@ export function think(c, m, s = {}, me = '') {
   const tap = m.id && c.rules.find(r => r.on && r.id === m.id), hit = tap ? {r: tap, whole: true} : m.text ? hear(c.rules, m.text) : null;
   if (m.text && flat(m.text) === 'stop') return {out: [{say: 'Okay, I’ll stay quiet. Send MENU any time to wake me up.', opts: []}], s: {off: 1}};
   if (s.ask && said && !(hit && hit.whole)) return {out: [{say: `Got it 💍 Trey will message you${same ? ' right here' : ' from ' + pretty(c.human)}. Talk soon!` + (m.hidden && !same ? '\n\nYour number is hidden from us, so tap below to make sure he can reach you.' : ''), opts: [], url: m.hidden ? door(said) : null}], s: {hand: 1}, lead: {kind: s.ask, said}};
+  // Trey is typing to them himself: only a tapped button or MENU brings the bot back
+  if (s.me && !tap && flat(m.text || '') !== 'menu') return {out: [], s: said ? {hand: 1, me: 1} : null, lead: said ? {kind: 'more', said} : null};
   if (hit && (hit.whole || !s.off)) {
     const r = hit.r; if (r.hand) return {out: [{say: same ? 'You got it. Trey will answer you right here.' : r.say, opts: [], url: door('Hi Trey!')}], s: {hand: 1}, lead: {kind: r.id, said: tap ? '' : said}, rule: r.id};
     return {out: [{say: r.say, opts: r.go.map(id => c.rules.find(x => x.id === id && x.on)).filter(Boolean).map(x => ({id: x.id, name: x.name, hint: x.hint})), url: r.url}], s: r.ask ? (s.ask === r.id ? null : {ask: r.id}) : s.off ? {} : null, lead: r.tell ? {kind: r.id, said: tap ? '' : said} : null, rule: r.id};
@@ -141,7 +143,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       if (a.s) { if (Object.keys(a.s).length) d.st[uid] = {...a.s, at: now}; else delete d.st[uid]; }
       if (!lead) return null;
       let L = d.leads.find(x => x.who === uid); if (!L) d.leads.push(L = {id: randomBytes(4).toString('hex'), who: uid, tel: num, name, kind: lead.kind, said: [], at: now});
-      if (lead.kind !== 'more') L.kind = lead.kind; if (lead.said && L.said.length < 12 && L.said.at(-1) !== lead.said) L.said.push(lead.said.slice(0, 600)); L.last = now; d.leads = d.leads.sort((x, y) => y.last - x.last).slice(0, 200);
+      if (lead.kind !== 'more') L.kind = lead.kind; if (lead.said && L.said.at(-1) !== lead.said) L.said = [...L.said, lead.said.slice(0, 600)].slice(-40); L.last = now; L.phone = phone; d.leads = d.leads.sort((x, y) => y.last - x.last).slice(0, 200);
       const rule = d.rules.find(x => x.id === lead.kind); return {title: `${name}: ${rule ? rule.name : 'needs you'}`, body: lead.said || 'Wants to talk to you.'};
     });
     if (tell) await buzz(tell.title, tell.body.slice(0, 160), 'bot-' + createHmac('sha256', 'tag').update(uid).digest('hex').slice(0, 12));
@@ -174,6 +176,15 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       async botsave(q) { await admin(q); const b = await big(q), t = tidy(b); const rev = await edit(d => { if (d.rev !== b.rev) throw new Oops('You changed this somewhere else. Reload the page first.', 409); Object.assign(d, t); return ++d.rev; }); return J({ok: 1, rev, rules: t.rules, num: t.num, human: t.human, miss: t.miss, missSay: t.missSay}); },
       // the practice chat: same brain, nothing is sent or kept
       async bottry(q) { await admin(q); const b = await big(q), c = tidy(b), s = b.s && typeof b.s === 'object' ? b.s : {}, a = think(c, {id: typeof b.id === 'string' ? b.id : '', text: str(b.text, 600)}, {ask: typeof s.ask === 'string' ? s.ask : '', hand: !!s.hand, off: !!s.off}); return J({out: a.out, s: a.s, lead: a.lead || null}); },
+      // Trey's own answer, sent from the bot's number. WhatsApp allows it for 24 hours after their last message.
+      async botsay(q) {
+        await admin(q); const b = await big(q), text = str(b.text, 1500), c = await load(true), L = c.leads.find(x => x.id === b.id);
+        if (!process.env.WA_TOKEN) throw new Oops('The bot isn’t on WhatsApp yet.'); if (!L) throw new Oops('They’re not in the list any more. Reload the page.', 404); if (!text) throw new Oops('Type a message first.');
+        if (!L.phone || Date.now() - L.last > DAY) throw new Oops('It’s been over 24 hours, so WhatsApp won’t let this number write first. Message them from your own phone.');
+        if (!await say(L.phone, {tel: L.tel, id: L.who}, [{say: text, opts: []}])) throw new Oops('WhatsApp didn’t take it. Try again in a minute.', 502);
+        const said = '\u2192 ' + text.slice(0, 600);
+        await edit(d => { const l = d.leads.find(x => x.id === b.id); if (l) l.said = [...l.said, said].slice(-40); d.st[L.who] = {hand: 1, me: 1, at: Date.now()}; }); return J({ok: 1, said});
+      },
       async botdone(q) { await admin(q); const {id} = await big(q); await edit(d => { d.leads = d.leads.filter(x => x.id !== id); }); return J({ok: 1}); }
     }
   };
