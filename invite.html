@@ -275,6 +275,20 @@ h2{text-align:center;font:400 52px/1.05 var(--script);color:var(--ink);margin-to
 :root[data-look=coast] .names{color:#1d5f63;font-size:clamp(64px,19vw,100px)}
 :root[data-look=coast] .date{margin-top:18px}:root[data-look=coast] .count{margin-top:20px}:root[data-look=coast] .hero .plate{margin-top:22px}
 
+
+/* who took the photos: under the main photo, and once more at the end */
+.shot{position:relative;z-index:1;max-width:min(30em,100%);margin:0 auto;text-align:center;text-wrap:balance;overflow-wrap:anywhere;font:italic 500 18px/1.35 var(--serif);color:var(--hero-ink)}
+.shot a{display:inline-block;margin:-11px -6px;padding:11px 6px;color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1px;text-underline-offset:4px}
+.shot .soon{display:block;font:500 22px/1.2 var(--hand);color:var(--accent)}
+.hero .shot{margin:-10px auto 22px}
+:root[data-look=coast] .hero .shot{margin:-4px auto 16px}
+:root[data-look=coast] .shot .soon{color:var(--hero-muted)}
+#moments .shot{margin-top:22px}
+:root[data-look=noir] .shot{font-size:17px}
+:root[data-look=noir] .shot .soon{margin-bottom:5px;font:500 11.5px/1.5 var(--caps);letter-spacing:.2em;color:var(--accent3)}
+.foot .shot{margin-top:20px;font-size:16px}.foot .shot .soon{font-size:19px}
+:root[data-look=noir] .foot .shot{font-size:15px}:root[data-look=noir] .foot .shot .soon{font-size:10.5px}
+
 /* note */
 .dear{text-align:center;font:400 46px/1.1 var(--script);color:var(--ink)}
 :root[data-look=noir] .dear{color:var(--hero-ink)}
@@ -600,8 +614,9 @@ const WEDDING = {
   // One invitation = one guest, couple or family (the private link decides who).
   guest: { title: 'The Gomez Family', dear: 'Gomez family', table: '4', tableName: 'by the ocean',
     people: [{ n: 'Mr. Gomez' }, { n: 'Mrs. Gomez' }, { n: 'Sofia', kid: true }, { n: 'Leo', kid: true }] },
+  by: '', byl: '',         // who took the photos, and their Instagram name or https address. Empty shows nothing.
   look: 'boho',            // boho · noir · coast
-  demo: true,              // demo: replies are not sent anywhere
+  demo: true,              // demo: replies are not sent anywhere, and the photo credit says it's a preview (the pictures are ours)
 };
 
 /* Hook a live wedding to the couple's RSVP backend here
@@ -629,6 +644,7 @@ if (mine) {
   if (Array.isArray(mine.schedule) && mine.schedule.length) WEDDING.schedule = mine.schedule.slice(0, 8).map(x => ({ time: txt(x.time, 8), ampm: txt(x.ampm, 4), what: txt(x.what, 50), where: txt(x.where, 80) }));
   if (Array.isArray(mine.story)) mine.story.slice(0, 2).forEach((x, i) => { if (x && txt(x.text, 400)) Object.assign(WEDDING.story[i], { yr: txt(x.yr, 4) || WEDDING.story[i].yr, text: txt(x.text, 400), ...(txt(x.title, 60) ? { title: txt(x.title, 60) } : {}) }); });
   WEDDING.map = 'https://maps.google.com/?q=' + encodeURIComponent(WEDDING.venue + ' ' + WEDDING.town);
+  if (mine.by) { WEDDING.by = mine.by; WEDDING.byl = mine.byl; } // checked where they're used, below
 }
 const look = ['boho', 'noir', 'coast'].includes(Q.get('look')) ? Q.get('look') : mine && ['boho', 'noir', 'coast'].includes(mine.look) ? mine.look : WEDDING.look;
 document.documentElement.dataset.look = look;
@@ -709,6 +725,20 @@ document.querySelector('label[for=f-msg]').textContent = 'A note for ' + couple;
 $('g-note').textContent = W.gifts.note;
 $('g-acc').innerHTML = W.gifts.accounts.map((a, i) => '<div class="acc"><div><small>' + esc(a.label) + '</small><b>' + esc(a.value) + '</b></div><button class="copy" type="button" data-copy="' + i + '">Copy</button></div>').join('');
 $('p-for').textContent = W.guest.title.toUpperCase() + ' · ' + people.length + (people.length === 1 ? ' GUEST' : ' GUESTS');
+
+/* photo credit: under the main photo (noir has none up top, so under Moments), and once more at the end */
+{ const name = typeof W.by === 'string' ? Array.from(W.by.replace(/[\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, '').replace(/[\s\u0000-\u001f\u007f-\u009f]+/g, ' ').trim()).slice(0, 60).join('').trim() : '';
+  // An Instagram name or an https address. Anything else shows the name with no link.
+  const href = (x => { if (typeof x !== 'string') return ''; x = x.trim();
+    if (/^[A-Za-z0-9._]{2,30}$/.test(x)) return /[A-Za-z0-9_]/.test(x) ? 'https://www.instagram.com/' + x + '/' : '';
+    if (x.length > 200 || !/^https:\/\/[^\s\\<>"'`\u0000-\u001f]+$/i.test(x)) return '';
+    try { const u = new URL(x); return u.protocol === 'https:' && !u.username && !u.password && /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z][a-z0-9-]+$/i.test(u.hostname) ? u.href : ''; } catch { return ''; } })(W.byl);
+  const credit = () => { const p = document.createElement('p'), who = document.createElement(href ? 'a' : 'bdi'); p.className = 'shot';
+    if (href) { who.href = href; who.target = '_blank'; who.rel = 'noopener nofollow'; who.dir = 'auto'; } who.textContent = name;
+    // The sample's pictures are our own, so there it only shows where theirs would go.
+    if (W.demo) { const s = document.createElement('span'); s.className = 'soon'; s.textContent = 'Your photos here.'; p.append(s, ' '); }
+    p.append('Photos by ', who); return p; };
+  if (name) { if (look === 'noir') $('grid').after(credit()); else $('h-seal').after(credit()); $('ft-date').after(credit()); } }
 $('p-table').textContent = W.guest.table; $('p-tname').textContent = W.guest.tableName;
 
 /* paper grain + kraft fibres */
