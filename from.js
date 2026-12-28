@@ -15,6 +15,8 @@
     const body = JSON.stringify({from: s.f, w, mail: !s.c}); if (!navigator.sendBeacon?.('/api/news?op=tap', new Blob([body], {type: 'application/json'}))) fetch('/api/news?op=tap', {method: 'POST', body, headers: {'content-type': 'application/json'}, keepalive: true}).catch(() => {});
   };
   // only count a page someone is really looking at, not one a mail scanner opened in the background
+  // a couple a business sent us keeps that business's name when they open WhatsApp from the wedding page
+  if (s.c && w === 'weddings') { const mark = () => { for (const a of document.querySelectorAll('a[href^="https://wa.me/5016308373"]')) a.href = '/wa/yes?b=' + s.f; }; mark(); addEventListener('load', () => setTimeout(mark, 300)); }
   let t; const wait = () => { clearTimeout(t); if (document.visibilityState === 'visible') t = setTimeout(go, 1200); };
   document.addEventListener('visibilitychange', wait); wait();
 })();

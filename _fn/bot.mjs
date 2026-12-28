@@ -10,9 +10,9 @@ const START = [
   {id: 'quote', name: 'Free quote', hint: 'Names, date and guests', words: ['yes', 'quote', 'free quote'], say: 'You said yes 💍 Let’s get you a free quote today.\n\nSend me this in one message:\n• Both your names\n• Your date, or just the month\n• Where, and about how many guests\n\nWe’ll message you with your price.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
   {id: 'packages', name: 'Wedding packages', hint: 'From BZ$300', words: ['package', 'packages', 'wedding', 'invitation', 'invitations', 'invite', 'invites'], say: 'Here’s how it works 💍 Your invitation opens like a letter right on WhatsApp, guests tap to answer, and your phone goes off every time one does.\n\nThere are three packages. Tap one to see what’s inside.', go: ['essential', 'signature', 'luxe', 'quote', 'trey']},
   {id: 'venue', name: 'For venues', hint: 'A real headcount, early', words: ['venue'], only: true, say: 'Good to hear from you 💍 Here’s what your venue gets:\n\n• Guests answer by name with meals and allergies, so your kitchen gets a real count\n• With our top package, the couple seats the whole room in 3D before anyone arrives\n• You pay nothing. The couple deals with us, from BZ$300\n\nTell me your name and about how many weddings you host a year. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
-  {id: 'stay', name: 'For places to stay', hint: 'Proposals and honeymoons', words: ['stay'], only: true, say: 'Good to hear from you 💍 When a couple says yes at your place:\n\n• You send them our link, and their invitation starts with you\n• Your name goes right where every guest looks for directions\n• You pay nothing. The couple deals with us, from BZ$300\n\nTell me your name and whether you host weddings too, or just the proposal and honeymoon. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'stay', name: 'For places to stay', hint: 'Something for your couples', words: ['stay'], only: true, say: 'Hey, just so you know we exist 💍\n\nWhen a couple says yes at your place, hand them our link. Their invitation opens on WhatsApp with your name on it, and it costs you nothing.\n\nWhat’s your name, and do you host weddings too?', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
   {id: 'planner', name: 'For planners', hint: 'Guests fill in the list for you', words: ['planner'], only: true, say: 'Good to hear from you 💍 Here’s what comes off your plate:\n\n• Yes or no by name, with meals and allergies, filled in by the guests\n• Song requests and messages for the couple, all in one place\n• With our top package, a 3D seating chart and check-in at the door\n\nThe couple deals with us, from BZ$300. Tell me your name and when your next wedding is. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
-  {id: 'photo', name: 'For photographers', hint: 'Your work, your name, your link', words: ['photo', 'photographer'], only: true, say: 'Good to hear from you 📸 Here’s the idea:\n\n• Your photos go inside the invitation, so every guest sees your work before the dress\n• Your name and your link go on it too\n• Send us a couple and we’ll look after you. We’ll agree the referral with you directly\n\nTell me your name and your Instagram. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
+  {id: 'photo', name: 'For photographers', hint: 'Do one with us', words: ['photo', 'photographer'], only: true, say: 'Let’s do one together 📸\n\n• Your photos go inside the invitation, with your name and your link on it\n• Every guest sees your work before they see the dress\n• Got a bride booked already? Tell her about us and we’ll look after you\n\nWe agree the referral with you directly. What’s your name and your Instagram?', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
   {id: 'partner', name: 'Work with us', hint: 'Flowers, music, decor and more', words: ['partner', 'partners', 'work with you', 'work together'], say: 'Good to hear from you 💍 We want every wedding in Belize on Say Yes in 2027, and we’d like to do it with you.\n\nSend us a couple and we’ll look after you. When a couple asks us who to call, we want your name ready.\n\nTell me your name and what you do. We’ll take it from there.', go: ['sample', 'packages', 'trey'], ask: true, tell: true},
   {id: 'referral', name: 'Referrals', hint: 'Send a couple our way', words: ['referral', 'referrals', 'refer', 'commission'], say: 'Send us a couple and we’ll look after you 💍 We agree each referral one by one, so it fits what you do.\n\nTell me your name, what you do and how you’d like it to work.', go: ['sample', 'trey'], ask: true, tell: true},
   {id: 'features', name: 'What it does', hint: 'RSVP, seating, songs and more', words: ['features', 'seating', '3d seating', 'song requests', 'rsvp', 'guest list'], say: 'One link, the whole wedding:\n\n• RSVP by name on WhatsApp, with meals and allergies\n• A guest list that updates itself\n• Song requests and messages from guests\n• An app that goes off when someone answers\n• 3D seating and check-in at the door\n\nEvery package has the RSVP and guest list. The rest comes with Signature and Luxe.', go: ['packages', 'quote', 'sample']},
@@ -33,8 +33,13 @@ const START = [
 // Keywords added after the bot page was first saved. Each joins an older saved list once, unless its words are already in use there.
 // what a bride's YES opens with, so she says who she is
 const ASK = 'YES, I want a free quote!\n\nOur names: \nWedding date: \nWhere: \nGuests: ';
-const NOW = 4, NEW = {3: [], 4: [], 2: ['quote', 'venue', 'stay', 'planner', 'photo', 'partner', 'referral', 'features', 'sample']};
+const NOW = 5, NEW = {3: [], 4: [], 5: [], 2: ['quote', 'venue', 'stay', 'planner', 'photo', 'partner', 'referral', 'features', 'sample']};
 // Dec 28: customers never read Trey's name or the word bot. Swaps the old lines in a list that was already saved.
+// Dec 28: photographers and stays got their own pitch. Only swapped where the old reply was never edited.
+const WAS = {
+  photo: 'Good to hear from you 📸 Here’s the idea:\n\n• Your photos go inside the invitation, so every guest sees your work before the dress\n• Your name and your link go on it too\n• Send us a couple and we’ll look after you. We’ll agree the referral with you directly\n\nTell me your name and your Instagram. We’ll take it from there.',
+  stay: 'Good to hear from you 💍 When a couple says yes at your place:\n\n• You send them our link, and their invitation starts with you\n• Your name goes right where every guest looks for directions\n• You pay nothing. The couple deals with us, from BZ$300\n\nTell me your name and whether you host weddings too, or just the proposal and honeymoon. We’ll take it from there.'
+};
 const PLAIN = [
   ['Trey will take it from there.', 'We’ll take it from there.'],
   ['Trey will message you with your price.', 'We’ll message you with your price.'],
@@ -60,6 +65,7 @@ const grow = d => {
   // Dec 28: Say Yes moved to its own number. A number set by hand on the bot page stays.
   if ((d.v || 1) < 3) for (const k of ['num', 'human']) if (d[k] === '5016332' + '821') d[k] = TREY;
   if ((d.v || 1) < 4) { const fix = t => PLAIN.reduce((x, [a, b]) => x.split(a).join(b), t || ''); for (const r of d.rules) { r.say = fix(r.say); r.name = fix(r.name); } d.missSay = fix(d.missSay); }
+  if ((d.v || 1) < 5) { for (const id in WAS) { const r = d.rules.find(x => x.id === id), n = START.find(x => x.id === id); if (r && r.say === WAS[id]) { r.say = n.say; r.hint = n.hint; } } for (const L of d.leads) if (!L.f) { const S = L.said.filter(t => !t.startsWith('\u2192')), at = S.map(t => /^(?:venue|stay|planner|photo|partner|referral),\s*([^\n@?]{2,80})$/i.exec(t)?.[1]), biz = at.find(Boolean); L.f = {...tidyUp(L.kind, S.filter((t, i) => !at[i] && !/^\w+$/.test(t)).join('\n'), 1), ...(biz ? {biz} : {})}; } }
   d.v = NOW; return d;
 };
 const fresh = () => ({v: NOW, rev: 0, num: TREY, human: TREY, miss: 'trey', missSay: 'That one needs a person. Tap below to ask us, your message is already typed in.', rules: START, leads: [], st: {}, taps: {}});
@@ -79,22 +85,92 @@ function hear(rules, text) {
   return W.filter(e => !e.r.only && e.w.length > 3 && ` ${t} `.includes(` ${e.w} `)).sort((a, b) => b.w.length - a.w.length)[0] || null;
 }
 
-// ---- deciding what to say. s is what we remember about this person: ask (we asked for details), hand (Trey has them), off (they said stop)
+// ---- turning what someone typed into a tidy lead. Only what's clearly there is filled in, and their own words are always kept next to it.
+const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const M = '(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\b\\.?', Y = '(?:,?\\s*(?:of\\s+)?(20\\d\\d)\\b)?';
+const DATES = [
+  [new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?${M}${Y}`, 'i'), m => [m[2], m[1], m[3]]],
+  [new RegExp(`\\b${M}\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?!\\d|\\s*(?:guests|people|ppl|pax))${Y}`, 'i'), m => [m[1], m[2], m[3]]],
+  [new RegExp(`\\b${M}${Y}`, 'i'), m => /^may$/i.test(m[1]) && !m[2] && !/^\W*may\W*$/i.test(m.input) && !/\b(in|next|this|early|mid|late|by)\s+may\b|(^|[,\n]\s*)may\s*([,\n]|$)/i.test(m.input) ? null : [m[1], '', m[2]]]
+];
+const PLACES = /\b(san pedro|ambergris caye|secret beach|caye caulker|placencia|hopkins|maya beach|san ignacio|santa elena|belmopan|belize city|dangriga|corozal|orange walk|punta gorda|cayo|stann creek|toledo|spanish lookout|benque viejo|benque|bullet tree|sarteneja|ladyville|tobacco caye|south water caye|bella vista|independence|san antonio)\b/i;
+const caps = t => t.trim().replace(/\s+/g, ' ').replace(/(^|[\s'’-])([a-zà-ÿ])/g, (x, a, b) => a + b.toUpperCase()).replace(/\bAnd\b/g, 'and').slice(0, 80);
+const lead1 = t => t.replace(/^[\s•*\-–:,.!]+|[\s,.!;:–-]+$/g, '').replace(/^(?:hi|hello|hey|yes|ok|okay|so|sure|thanks)\b[\s,.!]*/i, '').replace(/^(?:we are|we’re|we're|were|i am|i’m|i'm|im|it’s|it's|its|this is|my name is|my name’s|my name's|our names are|names? (?:is|are))\s+/i, '').trim();
+const NOTYET = /\b(not sure|dont know|don['’]t know|no date|not decided|undecided|tbd|no idea|haven['’]?t (?:decided|picked|set))\b/i, NONAME = /\b(guests?|people|ppl|wedding|weddings|beach|resort|hotel|venue|quote|price|package|invitation|invitations|instagram|insta|photos?|photographer|planner|how|what|when|where|much|please|thanks|want|need|looking|looks?|love|nice|good|great|year|about|around|send|call|info|interested|the|for|you|we|yes|no|ok|i|my|me|our|make|do|does|have|is|are|email|work|from|and|name)\b/i;
+export function tidyUp(kind, text, loose, only) {
+  const f = {}, bride = ['quote', 'virtual', 'packages'].includes(kind); let t = String(text || '').replace(/\r/g, '').replace(/\[[a-z ]+\]/g, ' ').slice(0, 2500);
+  const take = (re, fn) => { const m = re.exec(t); if (!m) return; const v = fn(m); if (v) t = t.replace(m[0], ' , '); return v; };
+  // a filled-in form: "Our names: Ana and Marco"
+  for (const [k, re] of [['ref', 'sent by'], ['names', '(?:our |your |both (?:our |your )?)?names?'], ['date', '(?:wedding |our )?date|when'], ['place', 'where|place|venue|location'], ['guests', 'guests?|how many(?: guests)?|headcount'], ['insta', 'instagram|insta|ig']]) {
+    const m = new RegExp(`(?:^|\\n)[ \\t•*-]*(?:${re})[ \\t]*[:=][ \\t]*([^\\n]*)`, 'i').exec(t); if (!m) continue; t = t.replace(m[0], '\n'); const v = m[1].trim().slice(0, 120); if (!v || k === 'names' && !bride) { if (v) f.person = caps(v); continue; }
+    if (k === 'date') { const x = tidyUp('quote', v, 1, 'date').date; f.date = x || v; } else if (k === 'guests') f.guests = (/\d[\d,]*(?:\s*(?:-|–|to)\s*\d+)?/.exec(v) || [v])[0]; else if (k === 'insta') f.insta = v.replace(/^.*instagram\.com\//i, '').replace(/^@|[/?].*$/g, '').trim(); else f[k] = k === 'names' ? caps(v.replace(/\s*[&+]\s*|\s+(?:n|y)\s+/i, ' and ')) : v;
+  }
+  if (!only) {
+    const mail = take(/[\w.+-]+@[\w-]+\.[\w.-]*\w/, m => m[0].toLowerCase()); if (mail) f.email = mail;
+    const ig = take(/(?:https?:\/\/)?(?:www\.)?instagram\.com\/([\w.]{2,30})\/?\S*/i, m => m[1]) || take(/(?:^|[\s(,:])@([\w.]{2,30})/, m => m[1]) || take(/\b(?:instagram|insta|ig)\s*(?:is|:|-|=)?\s+(?!is\b|and\b|page\b|handle\b)([\w.]*[\w])/i, m => m[1]); if (ig && !f.insta) f.insta = ig.replace(/\.$/, '');
+    t = t.replace(/https?:\/\/\S+/g, ' ').replace(/\+?\d[\d\s().-]{6,}\d(?!\d)/g, x => x.replace(/\D/g, '').length >= 7 && !/20\d\d/.test(x) && !/\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}/.test(x) ? ' , ' : x);
+  }
+  if (!f.date) {
+    for (const [re, fn] of DATES) { const v = take(re, m => { const p = fn(m); if (!p) return; const mo = MON.find(n => n.toLowerCase().startsWith(p[0].slice(0, 3).toLowerCase())); if (p[1] && (+p[1] < 1 || +p[1] > 31)) return; return mo + (p[1] ? ' ' + +p[1] : '') + (p[2] ? (p[1] ? ', ' : ' ') + p[2] : ''); }); if (v) { f.date = v; break; } }
+    if (!f.date) { const v = take(/\b(\d{1,4})[-/.](\d{1,2})[-/.](\d{2,4})\b/, m => { let [a, b, c] = [+m[1], +m[2], +m[3]]; if (m[1].length === 4) return b < 13 && c < 32 ? `${MON[b - 1]} ${c}, ${a}` : m[0]; if (c < 100) c += 2000; return a > 12 && b < 13 && b ? `${MON[b - 1]} ${a}, ${c}` : b > 12 && a < 13 && a && b < 32 ? `${MON[a - 1]} ${b}, ${c}` : m[0]; }) || take(/\b(?:(?:early|mid|late|end of|sometime)\s+)?(?:next|this)\s+(?:year|month|summer|spring|winter|fall|christmas|easter)\b/i, m => m[0].charAt(0).toUpperCase() + m[0].slice(1).toLowerCase()) || take(/\b20(?:2[6-9]|3\d)\b/, m => m[0]) || (loose && NOTYET.test(t) ? 'Not set yet' : ''); if (v) f.date = v; }
+  }
+  if (only === 'date') return f;
+  if (!bride && !f.weddings) { const v = take(/\b(\d{1,3}(?:\s*(?:-|–|to)\s*\d{1,3})?)\s*\+?\s*(?:weddings|events|a year|per year|yearly|every year)\b(?:\s*(?:a|per|every)\s*year)?/i, m => m[1].replace(/\s*(-|–|to)\s*/, ' to ')); if (v) f.weddings = v; else if (loose && kind === 'venue') { const n = take(/(?:^|[\s,~])(\d{1,3}(?:\s*(?:-|–|to)\s*\d{1,3})?)(?=\s*(?:[,.;!?\n]|$))/, m => m[1].replace(/\s*(-|–|to)\s*/, ' to ')); if (n) f.weddings = n; } }
+  if (!f.guests) { const v = take(/\b(\d{1,4}(?:\s*(?:-|–|to)\s*\d{1,4})?)\s*\+?\s*(?:guests?|people|ppl|persons?|pax|heads|invites?|invitees)\b/i, m => m[1].replace(/\s*(-|–|to)\s*/, ' to ')) || (loose && bride ? take(/(?:^|[\s,~])(\d{2,4}(?:\s*(?:-|–|to)\s*\d{2,4})?)(?=\s*(?:[,.;!?\n]|$))/, m => { const x = m[1].replace(/\s*(-|–|to)\s*/, ' to '); return parseInt(x) >= 8 && parseInt(x) <= 1500 ? x : ''; }) : ''); if (v) f.guests = v; }
+  const bits = () => t.split(/[,;\n•?!]|\.\s|\s[-–]\s/).map(lead1).filter(Boolean);
+  if (bride && !f.place) { const b = bits().find(x => PLACES.test(x)); if (b) { const at = /\b(?:at|in|on)\s+(?:the\s+)?(.+)$/i.exec(b), v = (at ? at[1] : b.split(' ').length > 6 ? PLACES.exec(b)[0] : b).trim(); f.place = v === v.toLowerCase() ? caps(v) : v.slice(0, 80); t = t.replace(b, ' , '); } else { const v = take(/(?:^|[\s,])(?:at|in)\s+(?:the\s+)?([A-Z][\w'’&]*(?:\s+(?:[A-Z][\w'’&]*|by|the|of))*)/, m => m[1]); if (v) f.place = v.slice(0, 80); } }
+  if (bride && !f.names) {
+    const W = "[\\p{L}][\\p{L}'’.-]*", pair = new RegExp(`^(${W}(?: ${W}){0,2})(?:\\s*[&+]\\s*|\\s+(?:and|n|y)\\s+)(${W}(?: ${W}){0,2})$`, 'iu'), fi = /\b(?:i['’]?m|i am)\s+([\p{L}'’-]+).{0,12}\bmy (?:fianc[eé]e?|partner|boyfriend|girlfriend|husband|wife)(?:['’]s name is|['’]s| is| name is| is called)?\s+([\p{L}'’-]+)/iu.exec(String(text)); if (fi && !NONAME.test(fi[1] + ' ' + fi[2])) f.names = caps(fi[1]) + ' and ' + caps(fi[2]);
+    if (!f.names) for (const b of bits()) { const x = b.replace(/\s+(?:getting|wedding|on|for|around|about|in|at)\b.*$/i, ''), m = pair.exec(x); if (m && !NONAME.test(m[1]) && !NONAME.test(m[2])) { f.names = caps(m[1]) + ' and ' + caps(m[2]); break; } }
+  }
+  if (bride && !f.place && loose) { const b = bits().map(x => f.names ? x.replace(new RegExp(f.names.split(' and ').map(n => n.replace(/[^\p{L} ]/gu, '.')).join('\\s*(?:&|\\+|and|n|y)\\s*'), 'i'), '').trim() : x).find(x => x.split(' ').length < 7 && /\b(lodge|resort|hotel|house|island|farm|church|hall|inn|villas?|gardens?|cabanas?|cabañas?|beach club|ranch|marina|chapel|cathedral)\b/i.test(x)); if (b) f.place = b === b.toLowerCase() ? caps(b) : b.slice(0, 80); }
+  if (!bride && !f.person) {
+    const T0 = String(text), in1 = /\b(?:i am|i’m|i'm|im|my name is|my name’s|my name's|name is|this is|it’s|it's)\s+/i.exec(T0), m = in1 && /^([\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+)?)/u.exec(T0.slice(in1.index + in1[0].length)) || /^\s*([\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+)?) here\b/u.exec(T0); if (m && !NONAME.test(m[1])) f.person = caps(m[1]);
+    else if (loose) { const b = bits().find(x => { x = x.replace(/\s+(?:and|from|here)\b.*$/i, ''); return /^[\p{L}'’.-]+(?: [\p{L}'’.-]+){0,2}$/u.test(x) && !NONAME.test(x) && !/^(both|just|weddings?|proposals?|honeymoons?|sometimes|not|none|nope|yep|yeah|yup)\b/i.test(x); }); if (b) f.person = caps(b.replace(/\s+(?:and|from|here)\b.*$/i, '')); }
+  }
+  if (kind === 'stay') { const x = String(text).toLowerCase(); f.hosts = /\b(just|only)\b.*\b(proposal|honeymoon|stay)|\bno\b|\bnot? weddings?\b|don['’]?t host/.test(x) ? 'No, just proposals and honeymoons' : /\b(both|too|yes|yeah|yep|yup|sure|we do|host weddings|weddings as well|also)\b/.test(x) ? 'Yes' : ''; }
+  if (!bride) delete f.guests; if (!bride && kind !== 'planner') delete f.date;
+  for (const k in f) if (!f[k]) delete f[k]; return f;
+}
+const NEED = {quote: ['names', 'date', 'guests'], virtual: ['names', 'date', 'guests'], venue: ['weddings'], stay: ['hosts'], planner: ['date'], photo: ['insta']};
+const ASKFOR = {names: 'both your names', date: 'your date, or just the month', place: 'where it is', guests: 'about how many guests', weddings: 'about how many weddings you host a year', hosts: 'whether you host weddings too', insta: 'your Instagram'};
+const both = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1), slug = t => String(t || '').normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+
+// ---- deciding what to say. s is what we remember about this person: ask (we asked for details), n (we already asked for what was missing), f (what they told us so far), hand (Trey has them), off (they said stop)
 const pretty = n => /^501\d{7}$/.test(n) ? `+501 ${n.slice(3, 6)}-${n.slice(6)}` : '+' + n;
 export function think(c, m, s = {}, me = '') {
   const said = (m.text || '').trim().slice(0, 600) || (m.odd ? `[${m.odd}]` : ''), same = me && me === c.human;
   const door = text => same ? null : {label: 'Message us', href: `https://wa.me/${c.human}${text ? '?text=' + encodeURIComponent(text.slice(0, 300)) : ''}`};
   const tap = m.id && c.rules.find(r => r.on && r.id === m.id), hit = tap ? {r: tap, whole: true} : m.text ? hear(c.rules, m.text) : null;
   if (m.text && flat(m.text) === 'stop') return {out: [{say: 'Okay, I’ll stay quiet. Send MENU any time to wake me up.', opts: []}], s: {off: 1}};
-  if (s.ask && said && !(hit && hit.whole)) return {out: [{say: `Got it 💍 We’ll message you${same ? ' right here' : ' from ' + pretty(c.human)}. Talk soon!` + (m.hidden && !same ? '\n\nYour number is hidden from us, so tap below to make sure we can reach you.' : ''), opts: [], url: m.hidden ? door(said) : null}], s: {hand: 1}, lead: {kind: s.ask, said}};
+  const answer = (kind, f, words, n) => {
+    const bride = kind === 'quote' || kind === 'virtual', gone = (NEED[kind] || []).filter(k => !f[k]), who = bride ? f.names : f.person ? f.person.split(' ')[0] : '', hi = `Got it${who ? ', ' + who : ''} 💍 `;
+    // one friendly nudge for what's missing, never two. A business with a question goes straight to a person.
+    if (gone.length && !n && m.text && (bride || !m.text.includes('?'))) {
+      const miss = bride && !f.place ? [...gone, 'place'].sort((a, b) => Object.keys(ASKFOR).indexOf(a) - Object.keys(ASKFOR).indexOf(b)) : gone, list = both(miss.map(k => kind === 'planner' && k === 'date' ? 'when your next wedding is' : ASKFOR[k]));
+      return {out: [{say: hi + (bride ? `Just missing ${list}. Send me that and we’ll get your price ready.` : `One more thing: ${list}?`), opts: []}], s: {ask: kind, n: 1, f}, lead: {kind, said: words, f}};
+    }
+    const facts = bride ? [f.date === 'Not set yet' ? '' : f.date, f.place, f.guests && (/^\d/.test(f.guests) ? f.guests + ' guests' : f.guests)].filter(Boolean).join(', ') : '', id = !bride && slug(f.biz || f.insta);
+    const text = hi + (facts ? facts + '.\n\n' : '') + `We’ll message you${same ? ' right here' : ' from ' + pretty(c.human)}${bride ? ' with your price. If any of that’s off, just tell us here.' : '. Talk soon!'}` + (id && id.length > 1 ? `\n\nThis one’s your own link for couples. When they use it, we know you sent them:\n${SITE}/weddings?from=${id}&c=1` : '') + (m.hidden && !same ? '\n\nYour number is hidden from us, so tap below to make sure we can reach you.' : '');
+    return {out: [{say: text, opts: [], url: m.hidden ? door(said) : null}], s: {hand: 1}, lead: {kind, said: words, f}};
+  };
+  if (s.ask && said && !(hit && hit.whole)) {
+    const old = s.f || {}, got = tidyUp(s.ask, m.text || '', 1), gone = (NEED[s.ask] || []).filter(k => !old[k] && !got[k]), t = (m.text || '').trim();
+    // we asked for one thing, so a short answer is that thing
+    if (s.n && gone.length === 1 && t && t.length < 70 && !t.includes('?')) { if (gone[0] !== 'insta') got[gone[0]] = t; else if (/^[\w.]{3,30}$/.test(t) && !/^(no|none|nope|nah|yes)$/i.test(t)) got.insta = t; }
+    if (s.n && old.person) delete got.person; return answer(s.ask, {...old, ...got}, said, s.n);
+  }
   // Trey is typing to them himself: only a tapped button or MENU brings the bot back
-  if (s.me && !tap && flat(m.text || '') !== 'menu') return {out: [], s: said ? {hand: 1, me: 1} : null, lead: said ? {kind: 'more', said} : null};
+  if (s.me && !tap && flat(m.text || '') !== 'menu') return {out: [], s: said ? {hand: 1, me: 1} : null, lead: said ? {kind: 'more', said, more: m.text || ''} : null};
   if (hit && (hit.whole || !s.off)) {
     const r = hit.r; if (r.hand) return {out: [{say: same ? 'You got it. We’ll answer you right here.' : r.say, opts: [], url: door('Hi!')}], s: {hand: 1}, lead: {kind: r.id, said: tap ? '' : said}, rule: r.id};
-    return {out: [{say: r.say, opts: r.go.map(id => c.rules.find(x => x.id === id && x.on)).filter(Boolean).map(x => ({id: x.id, name: x.name, hint: x.hint})), url: r.url}], s: r.ask ? (s.ask === r.id ? null : {ask: r.id}) : s.off ? {} : null, lead: r.tell ? {kind: r.id, said: tap ? '' : said} : null, rule: r.id};
+    // what came after the keyword: the business an email link typed in, or a form that's already filled in
+    let f = {}; if (r.ask && !tap && hit.whole) { const rest = /^[^,\n]{2,40},\s*([\s\S]*)$/.exec((m.text || '').trim())?.[1] || ''; if (rest && r.id !== 'quote' && r.id !== 'virtual' && !/[\n@?]|\b(i|im|my|name|is|we)\b/i.test(rest) && rest.split(' ').length < 9) f = {biz: rest.slice(0, 80)}; else if (rest) { f = tidyUp(r.id, rest.replace(/^I want a free quote!?/i, ''), 0); if (Object.keys(f).filter(k => k !== 'ref').length) return answer(r.id, f, said, 0); } }
+    const keep = Object.keys(f).length ? {f} : {};
+    return {out: [{say: r.say, opts: r.go.map(id => c.rules.find(x => x.id === id && x.on)).filter(Boolean).map(x => ({id: x.id, name: x.name, hint: x.hint})), url: r.url}], s: r.ask ? (s.ask === r.id && !keep.f ? null : {ask: r.id, ...keep}) : s.off ? {} : null, lead: r.tell ? {kind: r.id, said: tap ? '' : said, ...keep} : null, rule: r.id};
   }
   if (s.off || c.miss === 'quiet' || !said) return {out: [], s: null};
-  if (s.hand) return {out: [], s: null, lead: {kind: 'more', said}};
+  if (s.hand) return {out: [], s: null, lead: {kind: 'more', said, more: m.text || ''}};
   return {out: [{say: same ? 'That one needs a person. We’ll answer you right here.' : c.missSay, opts: [], url: door(m.text ? said : '')}], s: {hand: 1}, lead: {kind: 'miss', said}};
 }
 
@@ -162,14 +238,17 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
     got.hidden = !num;
     const who = {tel: num, id: uid}, c = await load(true), s = Object.hasOwn(c.st, uid) && Date.now() - c.st[uid].at < (c.st[uid].off ? 180 : .5) * DAY ? c.st[uid] : {};
     const a = think(c, got, s, me), sent = a.out.length ? await say(phone, who, a.out) : true;
-    const lead = sent ? a.lead : {kind: 'missed', said: got.text || `[${got.odd}]`}; if (!sent) a.s = null; if (!a.s && !lead) return;
+    const lead = sent ? a.lead : {kind: 'missed', said: got.text || `[${got.odd}]`, f: a.lead?.f}; if (!sent) a.s = null; if (!a.s && !lead) return;
     const name = line((v.contacts || []).find(x => (x.wa_id || '') === num || x.user_id === uid)?.profile?.name, 60) || 'Someone';
     const tell = await edit(d => {
       const now = Date.now(); for (const k in d.st) if (now - d.st[k].at > (d.st[k].off ? 180 : 1) * DAY) delete d.st[k];
       if (a.s) { if (Object.keys(a.s).length) d.st[uid] = {...a.s, at: now}; else delete d.st[uid]; }
       if (!lead) return null;
-      let L = d.leads.find(x => x.who === uid); if (!L) d.leads.push(L = {id: randomBytes(4).toString('hex'), who: uid, tel: num, name, kind: lead.kind, said: [], at: now});
-      if (lead.kind !== 'more') L.kind = lead.kind; if (lead.said && L.said.at(-1) !== lead.said) L.said = [...L.said, lead.said.slice(0, 600)].slice(-40); L.last = now; L.phone = phone; d.leads = d.leads.sort((x, y) => y.last - x.last).slice(0, 200);
+      let L = d.leads.find(x => x.who === uid); if (!L) d.leads.push(L = {id: randomBytes(4).toString('hex'), who: uid, tel: num, name, kind: lead.kind, said: [], f: {}, at: now});
+      if (lead.kind !== 'more') L.kind = lead.kind; if (lead.said && L.said.at(-1) !== lead.said) L.said = [...L.said, lead.said.slice(0, 600)].slice(-40); L.last = now; L.phone = phone; delete L.done;
+      // new facts fill the card. Anything Trey typed in himself is never changed, and chat after that only fills blanks.
+      const fact = lead.more ? tidyUp(L.kind, lead.more, 0) : lead.f || {}; L.f = L.f || {}; for (const k in fact) if (!(L.own || []).includes(k) && !(lead.more && L.f[k])) L.f[k] = String(fact[k]).slice(0, 120);
+      d.leads = d.leads.sort((x, y) => y.last - x.last).slice(0, 1500);
       const rule = d.rules.find(x => x.id === lead.kind); return {title: `${name}: ${rule ? rule.name : 'needs you'}`, body: lead.said || 'Wants to talk to you.'};
     });
     if (tell) await buzz(tell.title, tell.body.slice(0, 160), 'bot-' + createHmac('sha256', 'tag').update(uid).digest('hex').slice(0, 12));
@@ -181,7 +260,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       async wa(q, ip) {
         const c = await load(), p = new URL(q.url, SITE).searchParams, b = p.get('b') || '', from = /^[a-z0-9-]{2,40}$/.test(b) ? ', ' + b.split('-').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join(' ') : '', k = flat(p.get('k') || '').slice(0, 40), known = c.rules.some(r => r.on && r.words.some(w => flat(w) === k));
         if (known && !BOT.test(q.headers.get('user-agent') || 'bot')) try { slow('w' + ip, 20); const month = new Date().toISOString().slice(0, 7); if (!(c.m === month && c.n >= 500)) await edit(d => { if (d.m !== month) { d.m = month; d.n = 0; } d.n++; d.taps[k] = (d.taps[k] || 0) + 1; }); } catch (e) { if (!e.s) console.error(e); }
-        return new Response(null, {status: 302, headers: {location: `https://wa.me/${c.num}?text=${encodeURIComponent(known ? (k.toLowerCase() === 'yes' && !from ? ASK : k.toUpperCase() + from) : 'MENU')}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex'}});
+        return new Response(null, {status: 302, headers: {location: `https://wa.me/${c.num}?text=${encodeURIComponent(known ? (k.toLowerCase() === 'yes' ? ASK + (from ? '\nSent by: ' + from.slice(2) : '') : k.toUpperCase() + from) : 'MENU')}`, 'cache-control': 'no-store', 'x-robots-tag': 'noindex'}});
       },
       // Meta checks the address once, with the code from the bot page
       async hook(q) { const p = new URL(q.url, SITE).searchParams; if (p.get('hub.mode') !== 'subscribe' || !same(p.get('hub.verify_token') || '', await word())) throw new Oops('Not found', 404); return new Response(p.get('hub.challenge') || '', {headers: {'content-type': 'text/plain'}}); },
@@ -201,7 +280,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       },
       async botsave(q) { await admin(q); const b = await big(q), t = tidy(b); const rev = await edit(d => { if (d.rev !== b.rev) throw new Oops('You changed this somewhere else. Reload the page first.', 409); Object.assign(d, t); return ++d.rev; }); return J({ok: 1, rev, rules: t.rules, num: t.num, human: t.human, miss: t.miss, missSay: t.missSay}); },
       // the practice chat: same brain, nothing is sent or kept
-      async bottry(q) { await admin(q); const b = await big(q), c = tidy(b), s = b.s && typeof b.s === 'object' ? b.s : {}, a = think(c, {id: typeof b.id === 'string' ? b.id : '', text: str(b.text, 600)}, {ask: typeof s.ask === 'string' ? s.ask : '', hand: !!s.hand, off: !!s.off}); return J({out: a.out, s: a.s, lead: a.lead || null}); },
+      async bottry(q) { await admin(q); const b = await big(q), c = tidy(b), s = b.s && typeof b.s === 'object' ? b.s : {}, a = think(c, {id: typeof b.id === 'string' ? b.id : '', text: str(b.text, 600)}, {ask: typeof s.ask === 'string' ? s.ask : '', n: s.n ? 1 : 0, f: s.f && typeof s.f === 'object' ? Object.fromEntries(Object.entries(s.f).filter(([k, v]) => /^[a-z]{1,9}$/.test(k) && typeof v === 'string').map(([k, v]) => [k, v.slice(0, 120)])) : {}, hand: !!s.hand, off: !!s.off}); return J({out: a.out, s: a.s, lead: a.lead || null}); },
       // Both keys are tried with Meta before anything is kept, so a wrong or old one never replaces a working one.
       async botkeys(q) {
         await admin(q); slow('keys', 20); const b = await big(q), token = String(b.token || '').trim(), secret = String(b.secret || '').trim() || (await creds(true)).secret || ''; // a new key alone is enough once the app secret is saved
@@ -223,9 +302,21 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
         if (!L.phone || Date.now() - L.last > DAY) throw new Oops('It’s been over 24 hours, so WhatsApp won’t let this number write first. Message them from your own phone.');
         if (!await say(L.phone, {tel: L.tel, id: L.who}, [{say: text, opts: []}])) throw new Oops('WhatsApp didn’t take it. Try again in a minute.', 502);
         const said = '\u2192 ' + text.slice(0, 600);
-        await edit(d => { const l = d.leads.find(x => x.id === b.id); if (l) l.said = [...l.said, said].slice(-40); d.st[L.who] = {hand: 1, me: 1, at: Date.now()}; }); return J({ok: 1, said});
+        await edit(d => { const l = d.leads.find(x => x.id === b.id); if (l) l.said = [...l.said, said].slice(-40); d.st[L.who] = {hand: 1, me: 1, at: Date.now()}; if (l && (l.stage || 'new') === 'new') l.stage = 'talk'; }); return J({ok: 1, said});
       },
-      async botdone(q) { await admin(q); const {id} = await big(q); await edit(d => { d.leads = d.leads.filter(x => x.id !== id); }); return J({ok: 1}); }
+      async botdone(q) { await admin(q); const {id} = await big(q); await edit(d => { const l = d.leads.find(x => x.id === id); if (l) l.done = 1; }); return J({ok: 1}); },
+      // Trey fixes a lead by hand, moves it along, or deletes everything we hold on that person
+      async botlead(q) {
+        await admin(q); const b = await big(q), KEYS_ = ['biz', 'person', 'names', 'date', 'place', 'guests', 'insta', 'email', 'weddings', 'hosts', 'ref'];
+        const lead = await edit(d => {
+          const l = d.leads.find(x => x.id === b.id); if (!l) throw new Oops('They’re not in the list any more. Reload the page.', 404);
+          if (b.drop === true) { d.leads = d.leads.filter(x => x !== l); delete d.st[l.who]; return null; }
+          if (b.stage !== undefined) { if (!['new', 'talk', 'quote', 'won', 'no'].includes(b.stage)) throw new Oops('Bad request'); l.stage = b.stage; }
+          if (b.note !== undefined) l.note = str(b.note, 800);
+          if (b.f && typeof b.f === 'object') { l.f = l.f || {}; const own = new Set(l.own || []); for (const k of KEYS_) if (typeof b.f[k] === 'string') { const v = line(b.f[k], 120).replace(k === 'insta' ? /^@/ : /^$/, ''); if (v !== (l.f[k] || '')) { own.add(k); if (v) l.f[k] = v; else delete l.f[k]; } } l.own = [...own]; }
+          return l;
+        }); return J({ok: 1, lead});
+      }
     }
   };
 };
