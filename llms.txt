@@ -1,0 +1,28 @@
+# Say Yes Belize
+
+> Say Yes Belize makes digital wedding invitations with RSVP that open on WhatsApp, engraved aluminum photo cards, and wood gifts, in Belize. Prices are in Belize dollars (BZ$). Orders and quotes happen on WhatsApp at +501 630-8373. There is no online checkout.
+
+## Weddings
+
+- [Wedding invitations](https://say-yes-bz.vercel.app/weddings.md): packages from BZ$300, what each includes, common questions
+- [Wedding page](https://say-yes-bz.vercel.app/weddings): the same, with a demo
+- [Start an invitation](https://say-yes-bz.vercel.app/start): pick a look and add names, about five minutes
+- [Sample invitation](https://say-yes-bz.vercel.app/invite.html): what a guest sees
+
+## Cards and gifts
+
+- [Aluminum cards](https://say-yes-bz.vercel.app/aluminum): a photo engraved in metal with a heart that scans to any link. BZ$10 each
+- [Wood shop](https://say-yes-bz.vercel.app/wood): pet tags BZ$8 to BZ$10, keyrings BZ$5, custom pieces quoted
+- [Track an order](https://say-yes-bz.vercel.app/track): needs an order code
+
+## Contact
+
+- WhatsApp: +501 630-8373 (text YES for a free wedding quote)
+- Email: sayyes.bz@gmail.com
+- Instagram: https://www.instagram.com/say.yes.bz/
+- Area served: all of Belize. Cards and wood gifts are delivered free in San Ignacio and Santa Elena. Elsewhere in Belize the customer picks the carrier and pays them on arrival.
+
+## Optional
+
+- [Everything in one file](https://say-yes-bz.vercel.app/llms-full.txt)
+- [Privacy](https://say-yes-bz.vercel.app/privacy.html)

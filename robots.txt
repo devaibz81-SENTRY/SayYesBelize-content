@@ -1,4 +1,6 @@
+# Search engines and AI assistants are welcome on the public pages.
 User-agent: *
+Allow: /
 Disallow: /api/
 Disallow: /m/
 Disallow: /hi.html

@@ -1,0 +1,51 @@
+# Say Yes Belize
+
+> Say Yes Belize makes digital wedding invitations with RSVP that open on WhatsApp, engraved aluminum photo cards, and wood gifts, in Belize. Prices are in Belize dollars (BZ$). Orders and quotes happen on WhatsApp at +501 630-8373. There is no online checkout.
+
+## Weddings
+
+- [Wedding invitations](https://say-yes-bz.vercel.app/weddings.md): packages from BZ$300, what each includes, common questions
+- [Wedding page](https://say-yes-bz.vercel.app/weddings): the same, with a demo
+- [Start an invitation](https://say-yes-bz.vercel.app/start): pick a look and add names, about five minutes
+- [Sample invitation](https://say-yes-bz.vercel.app/invite.html): what a guest sees
+
+## Cards and gifts
+
+- [Aluminum cards](https://say-yes-bz.vercel.app/aluminum): a photo engraved in metal with a heart that scans to any link. BZ$10 each
+- [Wood shop](https://say-yes-bz.vercel.app/wood): pet tags BZ$8 to BZ$10, keyrings BZ$5, custom pieces quoted
+- [Track an order](https://say-yes-bz.vercel.app/track): needs an order code
+
+## Contact
+
+- WhatsApp: +501 630-8373 (text YES for a free wedding quote)
+- Email: sayyes.bz@gmail.com
+- Instagram: https://www.instagram.com/say.yes.bz/
+- Area served: all of Belize. Cards and wood gifts are delivered free in San Ignacio and Santa Elena. Elsewhere in Belize the customer picks the carrier and pays them on arrival.
+
+---
+
+# Wedding invitations by Say Yes Belize
+
+Digital wedding invitations made in Belize. Each guest gets their own link on WhatsApp. It opens in their browser like a sealed letter, with no app and no login, and they reply for each person by name with meals and allergies. The couple sees every reply on a live guest list.
+
+## Packages (Belize dollars)
+
+- **Essential, from BZ$300:** invitation website with an opening envelope, a choice of looks, a private link for every guest, couple or family, replies per person with meals and allergies, live guest list, WhatsApp send list, add to calendar.
+- **Signature, custom quote:** everything in Essential, plus a look designed for the couple, their story with swipeable photos, song requests and messages, an admin app with live alerts, stats on who opened it, guest list export.
+- **Luxe, custom quote:** everything in Signature, plus QR check-in at the door, a seating chart with a 3D room, a shared photo drive for guests.
+
+## Common questions
+
+- **How much do wedding invitations cost in Belize?** Ours start at BZ$300.
+- **Can guests RSVP from WhatsApp?** The invitation reaches them on WhatsApp. They tap it and answer in the browser.
+- **Do guests need an app?** No.
+- **Who sends the invitations?** The couple, from their own WhatsApp. The app writes each message with that guest's link in it.
+- **Does it work anywhere in Belize?** Yes. It is online, so it works for San Pedro, Placencia, Hopkins, San Ignacio, Belize City and guests abroad.
+- **Can we get a printed or engraved one?** We engrave aluminum cards with a heart that opens the invitation when scanned.
+
+## Get one
+
+- Free quote: text YES on WhatsApp to +501 630-8373, or open https://say-yes-bz.vercel.app/wa/yes
+- Design it now, about five minutes, nothing to pay there: https://say-yes-bz.vercel.app/start
+- See a sample: https://say-yes-bz.vercel.app/invite.html
+- Page: https://say-yes-bz.vercel.app/weddings
