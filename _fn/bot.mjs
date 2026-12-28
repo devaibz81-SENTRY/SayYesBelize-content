@@ -2,7 +2,7 @@
 // Meta calls /hook with each message. Replies go out from whichever number was messaged, so an old and a new number can run side by side.
 // Two secrets live in this project's settings, never in a file: WA_TOKEN (lets it reply) and WA_SECRET (proves a message came from Meta).
 import {createHmac, randomBytes} from 'node:crypto';
-const SITE = 'https://say-yes-bz.vercel.app', GRAPH = 'https://graph.facebook.com/v25.0/', FILE = 'bot.json', TREY = '5016332821', DAY = 864e5;
+const SITE = 'https://say-yes-bz.vercel.app', GRAPH = 'https://graph.facebook.com/v25.0/', FILE = 'bot.json', TREY = '5016308373', DAY = 864e5;
 
 const START = [
   // what each email and post tells people to send
@@ -32,7 +32,7 @@ const START = [
 // Keywords added after the bot page was first saved. Each joins an older saved list once, unless its words are already in use there.
 // what a bride's YES opens with, so she says who she is
 const ASK = 'YES, I want a free quote!\n\nOur names: \nWedding date: \nWhere: \nGuests: ';
-const NOW = 2, NEW = {2: ['quote', 'venue', 'stay', 'planner', 'photo', 'partner', 'referral', 'features', 'sample']};
+const NOW = 3, NEW = {3: [], 2: ['quote', 'venue', 'stay', 'planner', 'photo', 'partner', 'referral', 'features', 'sample']};
 const grow = d => {
   for (let v = d.v || 1; v < NOW; v++) {
     // YES used to open the packages. Now it asks for what a quote needs.
@@ -42,6 +42,8 @@ const grow = d => {
   }
   // an opening line Trey dropped, in case it was saved in an older list
   for (const r of d.rules) if (r.say) r.say = r.say.replace('You answered faster than Auntie Bev', 'Good to hear from you');
+  // Dec 28: Say Yes moved to its own number. A number set by hand on the bot page stays.
+  if ((d.v || 1) < 3) for (const k of ['num', 'human']) if (d[k] === '5016332' + '821') d[k] = TREY;
   d.v = NOW; return d;
 };
 const fresh = () => ({v: NOW, rev: 0, num: TREY, human: TREY, miss: 'trey', missSay: 'That one’s for Trey. Tap below to ask him, your message is already typed in.', rules: START, leads: [], st: {}, taps: {}});
@@ -99,7 +101,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
 
   // checks everything typed on the bot page before it's kept
   const str = (x, n) => (typeof x === 'string' ? x : '').replace(/\r/g, '').trim().slice(0, n), line = (x, n) => str(x, 999).replace(/\s+/g, ' ').slice(0, n).trim();
-  const tel = (x, what) => { let n = String(x || '').replace(/\D/g, ''); if (n.length === 7) n = '501' + n; if (n.length < 10 || n.length > 15) throw new Oops(`Check the ${what} number. Use the country code, like 501 633 2821.`); return n; };
+  const tel = (x, what) => { let n = String(x || '').replace(/\D/g, ''); if (n.length === 7) n = '501' + n; if (n.length < 10 || n.length > 15) throw new Oops(`Check the ${what} number. Use the country code, like 501 630 8373.`); return n; };
   function tidy(b) {
     if (!Array.isArray(b.rules) || b.rules.length > 40) throw new Oops('That’s too many keywords. 40 is the most.');
     const ids = new Set(), used = new Map(), rules = b.rules.map(x => {

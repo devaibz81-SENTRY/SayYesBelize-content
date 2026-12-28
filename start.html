@@ -172,7 +172,7 @@ async function send() {
       if (r.ok) break; if (r.status === 409 && i < 3) { sent = ''; continue; } throw new Error(o.error || 'That didn’t send. Try again.');
     }
     $('code').textContent = sent; $('dh').textContent = `We’ve got it, ${A.a.trim()} and ${A.b.trim()}.`; $('tr').href = '/track#track-' + sent;
-    $('wa').href = 'https://wa.me/5016332821?text=' + encodeURIComponent(`Hi Say Yes Belize! We just sent our wedding order ${sent}.\n${B.names(A)}, ${A.date ? B.day(A.date) : 'date not set yet'}, ${A.town}.\nLook: ${A.look === 'new' ? 'a new one' : B.LOOKS[A.look]}. Package: ${B.pack(A)}.`);
+    $('wa').href = 'https://wa.me/5016308373?text=' + encodeURIComponent(`Hi Say Yes Belize! We just sent our wedding order ${sent}.\n${B.names(A)}, ${A.date ? B.day(A.date) : 'date not set yet'}, ${A.town}.\nLook: ${A.look === 'new' ? 'a new one' : B.LOOKS[A.look]}. Package: ${B.pack(A)}.`);
     for (const s of document.querySelectorAll('.q')) s.hidden = s.dataset.q !== 'done'; el('done').classList.add('on'); $('nav').hidden = true; $('pg').style.width = '100%'; $('ct').textContent = 'Done'; $('app').classList.add('peek'); scrollTo(0, 0); try { localStorage.removeItem(KEY); } catch (e) {}
   } catch (e) { $('err').textContent = e.name === 'TimeoutError' || e.name === 'TypeError' ? 'That didn’t send. Check your signal and tap again. Your answers are saved.' : e.message; $('nx').textContent = 'Send my order'; }
   $('nx').disabled = false;

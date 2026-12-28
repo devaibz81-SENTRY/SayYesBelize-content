@@ -1,7 +1,7 @@
 // Say Yes Belize — settings shared by every page. Edit here, not in the HTML.
 {
   // WhatsApp: country code + number, digits only.
-  const WHATSAPP = '5016332821';
+  const WHATSAPP = '5016308373';
 
   // Social handles (without @). Leave one empty and its link hides itself.
   const SOCIAL = {
