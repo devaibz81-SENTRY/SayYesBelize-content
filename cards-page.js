@@ -19,7 +19,7 @@ const color = () => document.querySelector('[name=color]:checked').value, heartO
 function target() {
   if (S.o === 'chat') { let d = S.to.chat.replace(/\D/g, ''); if (d.length === 7) d = '501' + d; return d.length >= 9 ? 'https://wa.me/' + d : ''; }
   if (S.o === 'link') { const t = S.to.link.trim().replace(/\s+/g, ''); return /^(https?:\/\/)?[^\/.]+\.[^\/.]{2,}/i.test(t) ? (/^https?:/i.test(t) ? t : 'https://' + t) : ''; }
-  if (S.o === 'days' && /^\d{4}-\d\d-\d\d$/.test(S.to.days)) return SITE + '/days?d=' + S.to.days + (S.a.trim() ? '&n=' + encodeURIComponent(S.a.trim().slice(0, 20)) : '');
+  if (S.o === 'days' && /^\d{4}-\d\d-\d\d$/.test(S.to.days)) return SITE + '/days.html?d=' + S.to.days + (S.a.trim() ? '&n=' + encodeURIComponent(S.a.trim().slice(0, 20)) : '');
   return '';
 }
 // what goes on the card. Until the big line is typed it shows sample words; after that, only what they typed.
