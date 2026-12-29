@@ -45,6 +45,7 @@
 .who2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.who2>.w{grid-column:1/-1}
 .extra{background:var(--blush);border-radius:18px;padding:14px 18px;font-weight:500;line-height:1.4}
 .files{background:var(--blush);border-radius:18px;padding:18px}.files .row{margin-top:12px}.files h2{border:0;padding:0}
+.says{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.says blockquote{margin:0;border:1.5px solid var(--line);border-radius:18px;padding:16px;font:400 28px/1.15 var(--show);text-align:center}.says cite{display:block;font:500 15px/1.4 var(--sans);font-style:normal;color:var(--muted);margin-top:6px}
 .quick{display:grid;gap:8px}.quick .note{margin:0;text-align:center}
 .done{padding:clamp(28px,4vw,64px) max(3vw,16px);max-width:620px}.done h2{font-size:clamp(36px,4vw,56px)}.done .code1{font:400 clamp(64px,7vw,104px)/1 var(--show);letter-spacing:.05em;margin:16px 0 4px}.done p{font-size:18px;color:var(--muted);margin-top:10px}
 /* look closer */
@@ -65,7 +66,7 @@
 <meta property="og:url" content="https://say-yes-bz.vercel.app/aluminum">
 <meta property="og:site_name" content="Say Yes Belize">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Engraved aluminum photo card", "image": "https://say-yes-bz.vercel.app/img/card-front.webp", "description": "Your photo engraved on an aluminum card, with a heart that scans. For weddings, anniversaries, business, pets and memorials. BZ$10 each, made in Belize.", "brand": {"@type": "Brand", "name": "Say Yes Belize"}, "offers": {"@type": "Offer", "price": "10", "priceCurrency": "BZD", "availability": "https://schema.org/InStock", "url": "https://say-yes-bz.vercel.app/aluminum"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Engraved aluminum photo card", "image": "https://say-yes-bz.vercel.app/img/card-front.webp", "description": "Your photo engraved on an aluminum card, with a heart that scans. For weddings, anniversaries, business, pets and memorials. BZ$10 each, made in Belize.", "brand": {"@type": "Brand", "name": "Say Yes Belize"}, "offers": {"@type": "Offer", "price": "10", "priceCurrency": "BZD", "availability": "https://schema.org/InStock", "url": "https://say-yes-bz.vercel.app/aluminum", "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": 20, "currency": "BZD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "BZ"}}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "BZ", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}]}</script>
 </head>
 <body>
 <header class="top wrap"><div class="in">
@@ -104,12 +105,14 @@
     <p class="note" id="cn" hidden>We’ll send you a photo of the colors in stock on WhatsApp so you can pick.</p>
     <div class="f"><span id="ql">How many?</span><div class="qty" role="group" aria-labelledby="ql" style="margin-top:7px"><button type="button" id="less" aria-label="One less">−</button><output id="q" aria-live="polite">1</output><button type="button" id="more" aria-label="One more">+</button></div></div>
     <div class="who2 buy"><label class="f" for="nm">Your name<input id="nm" maxlength="40" autocomplete="name"></label><label class="f" for="ph">WhatsApp number<input id="ph" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="600-0000"></label>
-      <fieldset class="w"><legend>Where should it go?</legend><div class="opts"><label><input type="radio" name="ship" value="twin"><span>San Ignacio or Santa Elena, free</span></label><label><input type="radio" name="ship" value="out"><span>Anywhere else in Belize</span></label></div></fieldset>
+      <fieldset class="w"><legend>Where should it go?</legend><div class="opts"><label><input type="radio" name="ship" value="twin"><span>San Ignacio or Santa Elena, free</span></label><label><input type="radio" name="ship" value="out"><span>Anywhere else in Belize, BZ$20</span></label></div></fieldset>
       <label class="f w" for="wh"><span id="whl">Street or place</span><input id="wh" maxlength="120" autocomplete="street-address"></label></div>
     <p class="extra" id="extra" hidden></p>
     <div class="pay buy"><b id="sum"></b><button class="btn" id="send" type="button">Place my order</button></div>
     <p class="err" id="err" role="alert"></p>
     <p class="note buy">Each card is 86 × 54 mm, the size of a bank card. Your photo reaches us only when you order. We confirm everything with you before engraving. Nothing is charged here.</p>
+    <p class="note buy" id="policy"><b>Delivery:</b> free in San Ignacio and Santa Elena. BZ$20 flat anywhere else in Belize, sent with EZY. <b>Returns:</b> each card is made for you, so we don’t take returns. If we misprint it, we reprint it. If it arrives damaged, we remake it.</p>
+    <div class="says buy"><blockquote>“Perfect”<cite>Kimberly</cite></blockquote><blockquote>“Sick!!!”<cite>Damian</cite></blockquote></div>
   </form>
   <section class="done" id="done" hidden aria-live="polite"><h2 id="dh"></h2><p>This is your order code. Keep it to follow along.</p><p class="code1" id="code" style="color:var(--ink)"></p><div class="row"><a class="btn pink" id="wa" target="_blank" rel="noopener">Say hi on WhatsApp</a><a class="btn line" id="tr">Follow my order</a></div><p id="nxt"></p><p><button class="btn line" type="button" id="again">Design another card</button></p></section>
 </main>
