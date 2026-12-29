@@ -226,6 +226,8 @@ async function load() {
   try { localStorage.syMine = 1; } catch (e) {} D = await r.json(); $('gate').hidden = true; $('app').hidden = false;
   badge(); bell(); inbox(); keys(); wipe();
   const h = location.hash.slice(1); go({people: 'in', clicks: 'clicks', leads: 'leads', keys: 'keys', try: 'try'}[h] || page || (D.leads.some(x => !x.done) ? 'in' : 'leads'));
+  // say-yes-bz.vercel.app/bot#code opens straight on the box for WhatsApp's 6 digits
+  if (h === 'code' && D.live && !$('set').open) { $('gear').onclick(); $('numb').open = true; const b = document.querySelector('[data-n=see]'); await number(b); $('numb').scrollIntoView(); }
 }
 $('lf').onsubmit = async e => { e.preventDefault(); $('le').textContent = ''; try { await SYNews.post('login', {pass: $('pw').value}); $('pw').value = ''; await load(); } catch (x) { $('le').textContent = x.message; } };
 // new people show up by themselves
