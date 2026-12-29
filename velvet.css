@@ -22,3 +22,4 @@ input::placeholder,textarea::placeholder{color:#938890;opacity:1}
 .files{background:#232126}
 .quick .note,.see+form .note{background:none}
 .note{background:none}
+.top nav a[aria-current]{background:#ffffff24;color:#fff}

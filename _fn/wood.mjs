@@ -19,7 +19,7 @@ html.love .syn .syb{position:relative}html.love .syn .syb::after{content:"";posi
 
 const VELVET = `<style>
 /* black charcoal velvet, the same as the rest of the site */
-html body{background:#141316}header.syn{background:#141316;color:#fff;border-color:transparent}.syn #spot{color:#c1b6ba}.syn nav a:hover{background:#ffffff1f}.syn img{filter:brightness(1.5)}
+html body{background:#141316}header.syn{background:#141316;color:#fff;border-color:transparent}.syn #spot{color:#c1b6ba}.syn nav a:hover{background:#ffffff1f}.syn img{filter:brightness(1.5)}.syn nav a[aria-current]{background:#ffffff24}
 @media(max-width:760px){.syn nav a[aria-current]{border-color:#fff}}
 #app #stage{background:radial-gradient(circle at 50% 45%,#c48a4a66,#0000 62%),#18171a url(/img/velvet.webp) 50% 30%/cover}
 #app #panel{--ink:#f5eee9;--soft:#2e2925;--line:#534a40;--hot:#e8b472;color:var(--ink);background:#1d1a18}
