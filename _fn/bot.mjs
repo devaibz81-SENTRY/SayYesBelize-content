@@ -2,7 +2,7 @@
 // Meta calls /hook with each message. Replies go out from whichever number was messaged, so an old and a new number can run side by side.
 // Two keys from Meta make it work: one lets it reply, the other proves a message came from Meta.
 // They're either in this project's settings (WA_TOKEN, WA_SECRET) or pasted on the bot page, which keeps them encrypted in a private file. They're never sent back out.
-import {createCipheriv, createDecipheriv, createHash, createHmac, randomBytes} from 'node:crypto';
+import {createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, randomInt} from 'node:crypto';
 const SITE = 'https://say-yes-bz.vercel.app', GRAPH = 'https://graph.facebook.com/v25.0/', FILE = 'bot.json', TREY = '5016308373', DAY = 864e5;
 
 const START = [
@@ -202,6 +202,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
     if (now || !pair || Date.now() - pairAt > 6e4) { pair = {about: {}}; pairAt = Date.now(); const r = await read(KEYS); if (r && r.d.box) try { const b = Buffer.from(r.d.box, 'base64'), c = createDecipheriv('aes-256-gcm', await lock(), b.subarray(0, 12)); c.setAuthTag(b.subarray(12, 28)); pair = {...JSON.parse(c.update(b.subarray(28), null, 'utf8') + c.final('utf8')), about: r.d.about || {}}; } catch (e) { console.error('bot keys could not be opened'); } }
     return pair;
   }
+  const keep = async ({token, secret, pins}, about) => { const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', await lock(), iv), x = Buffer.concat([c.update(JSON.stringify({token, secret, ...(pins ? {pins} : {})}), 'utf8'), c.final()]); await change(d => { d.box = Buffer.concat([iv, c.getAuthTag(), x]).toString('base64'); d.about = about; }, KEYS, () => ({})); pair = null; };
   const meta = async (path, key, o = {}) => { const r = await fetch(GRAPH + path, {...o, headers: {authorization: 'Bearer ' + key, 'content-type': 'application/json'}, signal: AbortSignal.timeout(9000)}).catch(() => null); if (!r) throw new Oops('Meta isn’t answering. Try again in a minute.', 502); return {ok: r.ok, d: await r.json().catch(() => ({}))}; };
   const buzz = async (title, body, tag) => { const r = await read(), L = r ? r.d.subs.filter(s => s.boss) : []; if (!L.length) return; const {dead} = await push(r.d, L, {title, body, url: '/bot.html#people', tag}); if (dead.length) await change(d => { d.subs = d.subs.filter(s => !dead.includes(s.endpoint)); }); };
 
@@ -286,17 +287,33 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
       async bottry(q) { await admin(q); const b = await big(q), c = tidy(b), s = b.s && typeof b.s === 'object' ? b.s : {}, a = think(c, {id: typeof b.id === 'string' ? b.id : '', text: str(b.text, 600)}, {ask: typeof s.ask === 'string' ? s.ask : '', n: s.n ? 1 : 0, f: s.f && typeof s.f === 'object' ? Object.fromEntries(Object.entries(s.f).filter(([k, v]) => /^[a-z]{1,9}$/.test(k) && typeof v === 'string').map(([k, v]) => [k, v.slice(0, 120)])) : {}, hand: !!s.hand, off: !!s.off}); return J({out: a.out, s: a.s, lead: a.lead || null}); },
       // Both keys are tried with Meta before anything is kept, so a wrong or old one never replaces a working one.
       async botkeys(q) {
-        await admin(q); slow('keys', 20); const b = await big(q), token = String(b.token || '').trim(), secret = String(b.secret || '').trim() || (await creds(true)).secret || ''; // a new key alone is enough once the app secret is saved
+        await admin(q); slow('keys', 20); const b = await big(q), old = await creds(true), token = String(b.token || '').trim(), secret = String(b.secret || '').trim() || old.secret || ''; // a new key alone is enough once the app secret is saved
         if (!/^[0-9a-f]{32}$/i.test(secret)) throw new Oops('That app secret doesn’t look right. It’s 32 letters and numbers.'); if (!/^EA[\w-]{40,600}$/.test(token)) throw new Oops('That access token doesn’t look right. It starts with EAA.');
         const app = await meta('app?fields=id', token); if (!app.ok) throw new Oops('Meta says that access token is wrong or has run out. Make a new one.');
         const look = await meta('debug_token?input_token=' + encodeURIComponent(token), app.d.id + '|' + secret), i = look.d.data || {}; if (!look.ok || !i.is_valid) throw new Oops('Those two don’t go together. Copy the app secret from the same app.');
         if (!(i.scopes || []).includes('whatsapp_business_messaging')) throw new Oops('That token can’t send WhatsApp messages. Make one with whatsapp_business_messaging ticked.');
-        const ids = [...new Set((i.granular_scopes || []).filter(g => /^whatsapp_business/.test(g.scope)).flatMap(g => g.target_ids || []))].slice(0, 5), nums = []; let heard = 0;
+        const ids = [...new Set([...(i.granular_scopes || []).filter(g => /^whatsapp_business/.test(g.scope)).flatMap(g => g.target_ids || []), ...(old.about.wabas || [])])].slice(0, 5), nums = []; let heard = 0; // a key that covers everything doesn't list its accounts, so the known ones are kept
         for (const id of ids) { const s = await meta(id + '/subscribed_apps', token, {method: 'POST'}); if (s.ok) heard++; const p = await meta(id + '/phone_numbers?fields=display_phone_number', token); for (const n of p.d.data || []) nums.push(String(n.display_phone_number).slice(0, 25)); }
         // tells Meta where to send messages, so nobody has to type the address and code into Meta by hand
         const hook = await meta(app.d.id + '/subscriptions', app.d.id + '|' + secret, {method: 'POST', body: JSON.stringify({object: 'whatsapp_business_account', callback_url: SITE + '/hook', verify_token: await word(), fields: 'messages', include_values: true})}); if (!hook.ok) console.error('hook link', hook.d.error && hook.d.error.code, hook.d.error && hook.d.error.message);
-        const about = {link: hook.ok, nums, heard, until: i.expires_at ? i.expires_at * 1000 : 0, at: Date.now()}, iv = randomBytes(12), c = createCipheriv('aes-256-gcm', await lock(), iv), x = Buffer.concat([c.update(JSON.stringify({token, secret}), 'utf8'), c.final()]);
-        await change(d => { d.box = Buffer.concat([iv, c.getAuthTag(), x]).toString('base64'); d.about = about; }, KEYS, () => ({})); pair = null; return J({ok: 1, conn: about});
+        const about = {link: hook.ok, nums, heard, wabas: ids, until: i.expires_at ? i.expires_at * 1000 : 0, at: Date.now()}; await keep({token, secret, pins: old.pins}, about); return J({ok: 1, conn: about});
+      },
+      // The business number itself: see what's in the account, add one, confirm it with the code Meta texts to its SIM, and switch it on for the bot.
+      async botnum(q) {
+        await admin(q); slow('num', 40); const b = await big(q), K = await creds(true), id = String(b.waba || '').replace(/\D/g, ''), post = o => ({method: 'POST', body: JSON.stringify(o)}); if (!K.token) throw new Oops('Connect the access token first.');
+        const no = (r, t) => { const e = r.d.error || {}; console.error('number', e.code, e.error_subcode, e.message); throw new Oops(`${t} Meta says: ${line(e.error_user_msg || e.message || 'no reason given', 260)}`); };
+        if (b.waba && !/^\d{8,25}$/.test(id)) throw new Oops('That account ID doesn’t look right. It’s a long number.');
+        const all = async () => { const A = [...new Set([id, ...(K.about.wabas || [])].filter(Boolean))].slice(0, 5), out = []; if (!A.length) throw new Oops('Type the messaging account ID first.');
+          for (const w of A) { const p = await meta(w + '/phone_numbers?fields=id,display_phone_number,verified_name,code_verification_status,status', K.token); if (!p.ok) { if (w === id) no(p, 'I can’t open that account.'); continue; } out.push({waba: w, nums: (p.d.data || []).map(n => ({id: String(n.id), show: line(n.display_phone_number, 25), name: line(n.verified_name, 60), sure: n.code_verification_status === 'VERIFIED', on: n.status === 'CONNECTED'}))}); }
+          return out; };
+        let A = await all(); const mine = A.flatMap(a => a.nums.map(n => ({...n, waba: a.waba}))).find(n => n.id === String(b.phone));
+        if (b.do === 'add') { const n = tel(b.number, 'new'), r = await meta(A[0].waba + '/phone_numbers', K.token, post({cc: n.startsWith('501') ? '501' : n.slice(0, -10), phone_number: n.startsWith('501') ? n.slice(3) : n.slice(-10), verified_name: line(b.name, 60) || 'Say Yes Belize', ...(b.move ? {migrate_phone_number: true} : {})})); if (!r.ok) no(r, 'That number wasn’t added.'); }
+        else if (b.do !== 'see' && !mine) throw new Oops('That number isn’t in the account.', 404);
+        else if (b.do === 'code') { const r = await meta(mine.id + '/request_code', K.token, post({code_method: b.call ? 'VOICE' : 'SMS', language: 'en_US'})); if (!r.ok) no(r, 'The code wasn’t sent.'); }
+        else if (b.do === 'sure') { const code = String(b.code || '').replace(/\D/g, ''); if (code.length !== 6) throw new Oops('The code has 6 digits.'); const r = await meta(mine.id + '/verify_code', K.token, post({code})); if (!r.ok) no(r, 'That code didn’t work.'); }
+        else if (b.do === 'on') { const pins = {...K.pins}, pin = pins[mine.id] ||= String(randomInt(0, 1e6)).padStart(6, '0'), r = await meta(mine.id + '/register', K.token, post({messaging_product: 'whatsapp', pin})); if (!r.ok) no(r, 'It didn’t switch on.'); const h = await meta(mine.waba + '/subscribed_apps', K.token, {method: 'POST'}); K.pins = pins; if (!h.ok) { await keep(K, K.about); no(h, 'It’s on, but messages aren’t reaching the bot yet.'); } }
+        if (b.do !== 'see') A = await all();
+        const about = {...K.about, wabas: A.map(a => a.waba), nums: A.flatMap(a => a.nums.filter(n => n.on).map(n => n.show))}; await keep(K, about); return J({ok: 1, list: A, conn: about});
       },
       // Trey's own answer, sent from the bot's number. WhatsApp allows it for 24 hours after their last message.
       async botsay(q) {
