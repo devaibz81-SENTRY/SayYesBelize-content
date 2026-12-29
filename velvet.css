@@ -1,0 +1,24 @@
+/* Black charcoal velvet for the card builder and the invitation questions. Loads after each page's own styles. */
+:root{--ink:#f5eee9;--muted:#c1b6ba;--line:#3a363f;--shell:#18171a;--blush:#2b2730;--blush-l:#312630;--rose:#ff8fb0;--plum:#0f0e11;color-scheme:dark}
+html,body{background:#18171a url(img/velvet.webp) 50% 0/900px auto}
+body{color:var(--ink)}
+.btn{background:#fff6ef;border-color:#fff6ef;color:#1a181d}
+.btn.line{background:transparent;border-color:#fff6efb3;color:#fff6ef}
+.btn.light{background:#fff6ef;border-color:#fff6ef;color:#1a181d}
+.btn.pink,.btn.pink svg{color:#1a181d}
+.top{background:#141316;color:#fff;border-color:transparent}.top nav a[aria-current]{border-color:#fff}.top .brand img{filter:brightness(1.5)}
+footer{background:none;border:0;color:#b8adb2}
+.f input,.f select,.f textarea,.rows input,.more{background:#232126;border-color:#4a454f;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#938890;opacity:1}
+.opts span,.want label,.drop,.quick>*{background:#232126;border-color:#4a454f}
+.opts input:checked+span{background:#fff6ef;border-color:#fff6ef;color:#1a181d}
+.quick a{border-color:var(--rose)}
+.want label:has(:checked){background:var(--blush-l);border-color:var(--rose)}
+.tot{background:#2b2830}.prog{background:#2f2b34}
+.err{color:#ff9c8f}
+.see{background:transparent}
+.app .see{background:#1b1a1d url(img/velvet.webp) 50% 0/cover}.app .see::before{background:linear-gradient(#0006,#0000 40%,#0007)}
+.nav1{background:linear-gradient(#18171a00,#18171a 26%)}
+.files{background:#232126}
+.quick .note,.see+form .note{background:none}
+.note{background:none}

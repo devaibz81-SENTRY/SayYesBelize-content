@@ -1,0 +1,174 @@
+/* Home page in black charcoal velvet, like the wedding page. Loads after sy.css and app.css, and only index.html uses it.
+   Each lane has its own look: weddings are cream paper, aluminum is black metal, wood sits on rose. */
+:root{--wine:#18171a;--wax:#232126;--cream:#fff8f3;--soft:#fbe6e4;--dim:#e6cdd4;--rose:#8a2747;--ink:#1a181d;--muted:#674f58;--plum:#18171a;--night:#0b0a0c;--line:#ecdcd6;--blush:#f3dcd8;--blush-l:#fff1ec;--shell:#fff8f3;--r:clamp(28px,3.4vw,48px);--sheet:url(img/velvet.webp)}
+html,body{background:var(--wine)}
+:focus-visible{outline-color:#ffc4cf}.inside :focus-visible,.wedge :focus-visible,.t.wed :focus-visible,.hello :focus-visible{outline-color:#8a2747}
+
+/* buttons: cream on wine, wine on cream */
+.btn{min-height:52px;background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.btn.line{background:transparent;border-color:#fff8f3cc;color:#fff}
+.btn.light{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.btn.pink{background:var(--wax);border-color:var(--wax);color:#fff}
+.wedge .btn.line,.hello .btn.line{border-color:var(--wax);color:var(--wax)}
+
+/* header and footer sit on the same wine, with no line under or over them */
+.top{background:#141316;color:#fff;border-color:transparent}
+.top nav a{min-height:48px}.top nav a:hover{background:#ffffff1f}
+.top .btn{min-height:48px;background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.brand img{filter:brightness(1.6) saturate(.9)}
+.love .brand::after{background:#f0b9c6}
+footer{background:none;border:0;color:var(--dim)}footer a{min-height:48px}footer span{display:inline-flex;align-items:center}
+.latest{background:var(--blush);color:var(--ink)}.latest b{background:var(--wax)}
+
+/* satin that fades into the wine at both ends, so no section starts or stops with an edge */
+.board,.getapp,.ask{position:relative;isolation:isolate;background:none;color:#fff}
+.board::before,.getapp::before,.ask::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--wine),#18171a59 26%,#18171a59 66%,var(--wine)),var(--sheet) 50% 30%/cover}
+.ask::before{background-size:auto,max(104%,700px) auto}
+.board::before{background:linear-gradient(var(--wine),#18171a4d 90px,#18171a80 420px,var(--wine) 92%),var(--sheet) 50% 0/max(104%,760px) auto no-repeat}
+
+/* the order board: everything we sell, first thing on the page */
+.board{padding-block:clamp(16px,2vw,26px) clamp(30px,4vw,56px)}
+.btop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-bottom:20px}
+.btop h1{font-size:clamp(31px,3.6vw,54px)}
+.btop .made{margin-top:4px;color:var(--soft);font-size:18px;font-weight:500}
+.find{display:flex;gap:6px}
+.find input{width:220px;min-height:50px;border:1.5px solid #e6cdd4;border-radius:999px;padding:0 18px;font-size:16px;background:var(--cream);color:var(--ink)}
+.find input::placeholder{color:#745c65;opacity:1}
+.find button{min-height:50px;border-radius:999px;border:0;background:var(--wax);color:#fff;padding:0 22px;font-weight:500;box-shadow:inset 0 0 0 1.5px #e6cdd480}
+.tiles6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.t{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;color:#fff;padding:18px;display:flex;flex-direction:column;min-height:290px;background:radial-gradient(75% 52% at 50% 70%,#6a6370,#6a637000),linear-gradient(165deg,#37333c,#232126);box-shadow:0 26px 40px -26px #000000,inset 0 0 0 1px #ffffff1f}
+.t h2{font-size:23px;line-height:1.08}
+.t h2 a{text-decoration:none}.t h2 a::after{content:"";position:absolute;inset:0;border-radius:28px;z-index:1}
+.t h2 a:focus-visible{outline:0}.t:has(h2 a:focus-visible){outline:3px solid #ffc4cf;outline-offset:3px}
+.t .cost{font-size:17px;font-weight:500;margin-top:4px}
+.t .im{flex:1;display:grid;place-items:center;min-height:0;margin-top:12px}
+.t .im img{max-height:178px;width:auto;max-width:108%;object-fit:contain;filter:drop-shadow(5px 16px 9px #0b0a0c99);transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.t:hover .im img{animation:swing 1.5s ease-in-out}
+@keyframes swing{0%,100%{transform:none}18%{transform:rotate(7deg)}40%{transform:rotate(-5deg)}62%{transform:rotate(3deg)}82%{transform:rotate(-1.5deg)}}
+.t.wed,.t.alu{grid-column:span 3;min-height:400px;padding:clamp(20px,2.3vw,32px)}
+.t.wed h2,.t.alu h2{font-size:clamp(29px,3.1vw,46px);max-width:7em}
+.t.wed .cost,.t.alu .cost{font-size:21px;margin-top:8px}
+.t.wed p.d,.t.alu p.d{max-width:15em;margin-top:8px;line-height:1.4;font-size:18px}
+/* weddings: cream paper */
+.t.wed{color:var(--ink);background:radial-gradient(60% 80% at 82% 60%,#eab9b8,#eab9b800),linear-gradient(120deg,#fff8f3 40%,#f8e2db);box-shadow:0 26px 40px -26px #000000}
+.t.wed p.d{color:var(--muted)}
+/* aluminum: black metal */
+.t.alu{background:radial-gradient(90% 90% at 74% 38%,#48444d,#0c0b0d 72%)}.t.alu p.d{color:#ddcfd4;max-width:9.5em}.t.alu h2{max-width:5em}
+.t .acts2{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:3;align-items:center}
+.t .acts2 a.q{font-weight:500;min-height:48px;display:inline-flex;align-items:center;padding:0 8px;text-underline-offset:4px}
+.t .kinds{max-width:370px}
+.t .kinds a{background:#0c0b0de6;min-height:48px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid #a08d95;text-decoration:none;font-size:16px;font-weight:500}
+.t .kinds a:hover{background:var(--cream);color:var(--ink)}
+.wed .phone{--k:.405;position:absolute;right:7%;top:17px;transform:rotate(4deg);transition:transform .5s cubic-bezier(.3,1.5,.4,1)}
+.t:hover .phone{transform:rotate(1deg) translateY(-3px)}
+.wed .ping{left:auto;right:3%;top:auto;bottom:90px;width:min(56%,268px);z-index:2;transform:rotate(-3deg);box-shadow:0 18px 30px -10px #0b0a0ca6;animation:pingin 6s infinite}.wed .ping i{background:var(--wax);color:#f6dcae}
+@keyframes pingin{0%,30%{opacity:0;transform:translateY(30px) scale(.5)}34%{opacity:1;transform:translateY(-5px) scale(1.06) rotate(-4deg)}38%,94%{opacity:1;transform:rotate(-3deg)}100%{opacity:0;transform:rotate(-3deg)}}
+.alu .show{position:absolute;right:-26px;top:34%;width:min(53%,372px);transform:translateY(-50%) rotate(-8deg);border-radius:18px;overflow:hidden;filter:drop-shadow(0 30px 24px #000c);transition:transform .5s cubic-bezier(.3,1.5,.4,1)}
+.alu .show img{display:block}
+.alu .show::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,#fff0 42%,#ffffff59 50%,#fff0 58%);transform:translateX(-70%);animation:shine 5.5s ease-in-out infinite}
+@keyframes shine{0%,45%{transform:translateX(-70%)}80%,100%{transform:translateX(70%)}}
+.t.alu:hover .show{transform:translateY(-52%) rotate(-5deg) scale(1.03)}
+/* anything else: clear glass over the satin */
+.t.any{background:linear-gradient(150deg,#ffffff26,#ffffff0d);box-shadow:inset 0 0 0 1.5px #ffe3e066}
+.t.any .im{place-items:end start;font:400 27px/1.15 var(--show)}
+
+/* seasons (dates are in season.js) */
+.lv{display:none!important}
+.lim{position:relative;z-index:2;align-self:flex-start;margin-top:10px;background:var(--cream);color:#8a1838;border-radius:999px;padding:5px 13px;font-size:14.5px;font-weight:600;line-height:1.3;white-space:nowrap}
+.no-xmas .t.orn,.no-xmas .t.fire{display:none}.no-xmas .t.any,.no-xmas:not(.love) .t.val{grid-column:span 2}
+@media(min-width:561px) and (max-width:1000px){.no-xmas:not(.love) .t.val,.no-xmas.love .t.any{grid-column:span 1}.no-xmas:not(.love) .t.any{grid-column:1/-1;min-height:150px}}
+@media(max-width:560px){.no-xmas:not(.love) .t.val,.no-xmas:not(.love) .t.any{grid-column:span 1}}
+/* Valentine's: its own brighter satin, first in line */
+.love .t.val{order:-2;grid-column:span 3;min-height:400px;padding:clamp(20px,2.3vw,32px);background:linear-gradient(98deg,#8f1236 28%,#a3173fcc 52%,#c5305e66),var(--sheet) 60% 46%/170% auto #a3173f}.love .t.wed{order:-1}
+.love .t.val h2{font-size:clamp(32px,3.6vw,56px);max-width:5.2em}.love .t.val .cost{font-size:21px;margin-top:8px}.love .t.val .im{display:none}
+.love .t.val p.lv{display:block!important;font-size:18px;margin-top:8px;max-width:11em;line-height:1.4}.love .t.val .acts2.lv{display:flex!important}
+.love .trio{display:block!important;position:absolute;inset:0;pointer-events:none}.trio img{position:absolute;height:auto;filter:drop-shadow(8px 22px 14px #3d071cb3)}
+.trio img:nth-child(1){width:24%;right:18.5%;top:6%;transform:rotate(-6deg)}.trio img:nth-child(2){width:33%;right:3.5%;bottom:6%;z-index:1;transform:rotate(2deg)}
+.love .up{display:block!important;position:absolute;inset:0;pointer-events:none;z-index:-1}.up i{position:absolute;bottom:-40px;width:22px;height:20px;background:#ffc4cf;opacity:0;-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat;animation:floatup 9s linear infinite}
+.up i:nth-child(1){left:50%}.up i:nth-child(2){left:58%;animation-delay:-2s;scale:1.5}.up i:nth-child(3){left:70%;animation-delay:-4.500s}.up i:nth-child(4){left:82%;animation-delay:-6s;scale:1.8}.up i:nth-child(5){left:92%;animation-delay:-1s}.up i:nth-child(6){left:54%;animation-delay:-7.500s;scale:.8}.up i:nth-child(7){left:64%;animation-delay:-3.300s;scale:.7}
+@keyframes floatup{0%{opacity:0;transform:translateY(0) rotate(-12deg)}12%{opacity:.6}80%{opacity:.4}100%{opacity:0;transform:translateY(-460px) rotate(16deg)}}
+@media(min-width:1001px){.love .t.alu{grid-column:span 2;min-height:290px;padding:20px}.love .t.alu h2{font-size:27px;max-width:none}.love .t.alu .kinds,.love .t.alu p.d{display:none}.love .alu .show{top:auto;bottom:-6px;transform:rotate(-7deg);width:72%;right:-14px}.love .t.alu:hover .show{transform:rotate(-4deg) scale(1.03)}}
+@media(min-width:1001px) and (max-width:1200px){.t.wed .acts2 a.q{display:none}.t.wed p.d{max-width:10.5em}}
+
+/* the tech in each product: one cream card */
+.inside{background:var(--cream);margin-inline:clamp(10px,1.6vw,26px);border-radius:var(--r);padding-inline:max(calc(5vw - 26px),18px)}
+.cells{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,34px);margin-top:28px}
+.c h3{font:400 27px/1.1 var(--show);margin-top:18px}.c p{margin-top:6px;color:var(--muted)}.c>a{display:inline-flex;align-items:center;min-height:48px;font-weight:600;color:var(--wax);text-underline-offset:5px;text-decoration-thickness:2px}
+.obj{height:clamp(240px,27vw,330px);border-radius:28px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(80% 80% at 60% 36%,#48444d,#0c0b0d 78%)}
+.scan .obj img{width:min(74%,440px);transform:rotate(-6deg) translateY(-14px);filter:drop-shadow(0 22px 20px #000b)}
+.beam{position:absolute;left:47%;width:30%;top:20%;height:5px;border-radius:3px;background:#ffb3c4;box-shadow:0 0 26px 9px #ff8fa9aa;opacity:0}
+.go .beam{animation:beam 1.25s ease-in-out}
+@keyframes beam{0%{opacity:0;top:16%}15%{opacity:1}50%{top:72%}85%{opacity:1}100%{opacity:0;top:16%}}
+.c .res{position:absolute;left:16px;bottom:16px;background:var(--cream);color:var(--ink);border-radius:18px;padding:11px 18px;font-weight:600;font-size:18px;transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.c .res.off{transform:translateY(90px)}
+.cut .obj{background:radial-gradient(75% 60% at 50% 66%,#6a6370,#6a637000),linear-gradient(165deg,#37333c,#232126);align-content:center;gap:26px;padding:0 9%}
+.cut .obj img{width:min(100%,300px);filter:drop-shadow(0 14px 12px #0b0a0ca6);transition:clip-path .9s linear}
+.cut .obj img.off{clip-path:inset(-20% 100% -40% -10%);transition:none}.cut .obj img:not(.off){clip-path:inset(-20% -10% -40% -10%)}
+.c .type{background:var(--cream);color:var(--ink);border-radius:16px;min-height:50px;width:min(100%,240px);padding:11px 16px;font-size:20px;line-height:28px;font-weight:500}
+.type::after{content:"";display:inline-block;width:2px;height:22px;background:var(--rose);vertical-align:-4px;margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.follow .obj{background:linear-gradient(160deg,#f8e6e0,#f0d3cf)}
+.follow li{display:flex;align-items:center;gap:13px;min-height:50px;font-size:19px;color:#745c65;transition:color .3s}
+.follow li::before{content:"";width:24px;height:24px;border-radius:50%;background:#dcbdbb;transition:background .3s,transform .4s cubic-bezier(.2,1.7,.4,1)}
+.follow li.ok{color:var(--ink)}.follow li.ok::before{background:#1f7a4d}.follow li.now{font-weight:600}.follow li.now::before{background:var(--wax);transform:scale(1.3)}
+
+/* the app */
+.getapp{overflow:clip}
+.getapp .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,7vw,120px);align-items:center;padding-block:clamp(64px,8vw,116px);perspective:1500px}
+.getapp .lead{color:var(--soft)}
+.getapp .phone{--k:.68;transform:rotateY(-13deg) rotateX(4deg) rotate(2deg)}
+.getapp .lockscr{background-image:url(img/sunset-tall.webp);background-position:60% 50%}
+.getapp .not{color:#1a181d}.getapp .not img{width:44px;height:44px;border-radius:11px;flex:none}
+.getapp .say{min-height:1.6em;margin-top:12px;font-weight:500}
+
+/* the door to the wedding site: words on the cream, the photo beside them */
+.wedge{position:relative;isolation:isolate;overflow:hidden;color:var(--ink);background:var(--cream);margin-inline:clamp(10px,1.6vw,26px);border-radius:var(--r)}
+.wedge>.wrap{padding-inline:max(calc(5vw - 26px),18px)}
+.wedge::before{content:"";position:absolute;z-index:-1;inset:0 0 0 44%;background:url(img/ceremony.webp) 78% 46%/cover;-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+.wedge .in{min-height:min(540px,74vh);display:grid;align-content:center;padding-block:clamp(48px,6vw,88px)}
+.wedge .in>div{max-width:min(47%,560px)}
+.wedge h2{font-size:clamp(34px,4.2vw,62px);max-width:9em}.wedge .lead{font-size:20px;max-width:23em}
+
+.ask .in{padding-block:clamp(10px,2vw,30px)}
+
+/* things tilt up to face you as they arrive. Phones without scroll animations just show them flat. */
+@media(prefers-reduced-motion:no-preference){
+ .wed .phone{animation:phonein 1s .1s cubic-bezier(.16,1,.3,1) backwards}
+ .alu .show{animation:cardin 1s .2s cubic-bezier(.16,1,.3,1) backwards}
+ @supports(animation-timeline:view()){
+  .t{animation:rise3 linear backwards}.c .obj,.wedge{animation:lean3 linear backwards;transform-origin:50% 100%}
+  .t,.c .obj,.wedge{animation-timeline:view();animation-range:entry 0% entry 85%}
+  .getapp .phone{animation:turnin linear backwards;animation-timeline:view();animation-range:entry 0% entry 80%}
+ }
+}
+@keyframes rise3{from{transform:perspective(1100px) translateY(34px) rotateX(-13deg) scale(.95)}}
+@keyframes lean3{from{transform:perspective(1600px) rotateX(-9deg) scale(.96)}}
+@keyframes turnin{from{transform:rotateY(-46deg) rotateX(9deg) rotate(6deg) scale(.92)}}
+@keyframes phonein{from{transform:perspective(1200px) translateX(60px) rotateY(-55deg) rotate(12deg)}}
+@keyframes cardin{from{transform:perspective(1000px) translate(70px,-50%) rotateY(-60deg) rotate(-16deg)}}
+
+@media(max-width:1000px){.tiles6{grid-template-columns:repeat(3,minmax(0,1fr))}.cells{grid-template-columns:repeat(2,minmax(0,1fr))}.scan{grid-column:1/-1}}
+@media(max-width:820px){.getapp .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.getapp .row{justify-content:center}}
+@media(min-width:561px) and (max-width:1000px){.t.wed .ping{bottom:96px}.t{min-height:260px}}
+@media(max-width:760px){
+ .t.wed,.t.alu,.love .t.val{grid-column:1/-1}
+ .top nav a[aria-current]{color:#fff;border-color:#fff}
+ .wedge::before{inset:0 0 auto;height:330px;background-position:50% 30%;-webkit-mask:linear-gradient(#000 48%,transparent);mask:linear-gradient(#000 48%,transparent)}
+ .wedge .in{min-height:0;padding-block:290px 34px}.wedge .in>div{max-width:none}
+}
+@media(max-width:560px){
+ .find{display:none}.btop{margin-bottom:14px}.btop h1{font-size:32px}.btop .made{font-size:16.5px;margin-top:2px}.board{padding-top:12px}
+ .tiles6{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .t{min-height:212px;padding:16px;border-radius:24px}.t h2{font-size:21px}.t h2 a::after{border-radius:24px}.t .cost{font-size:16px}.t .im{margin-top:8px}.t .im img{max-height:122px}
+ .t.wed,.t.alu{padding:18px;min-height:292px}
+ .t.wed h2,.t.alu h2{font-size:29px;max-width:6em}.t.wed .cost,.t.alu .cost{font-size:18px;margin-top:6px}
+ .t.wed p.d,.t.alu p.d,.t .acts2 a.q{display:none}
+ .wed .phone{--k:.285;right:18px;top:15px}.wed .ping{bottom:80px;right:10px;width:226px}.wed .ping b{font-size:16px}
+ .alu .show{width:55%;right:-16px;top:29%}.t .acts2{gap:8px}.t .kinds{max-width:none}.t .kinds a{padding:0 14px}
+ .t.any .im{font-size:21px}.no-xmas.love .t.any{min-height:136px}
+ .love .t.val{min-height:336px;padding:18px}.love .t.val h2{font-size:33px}.love .t.val .cost{font-size:18px}.love .t.val p.lv{font-size:16.5px;max-width:10em}.trio img:nth-child(1){width:30%;right:4%;top:15%}.trio img:nth-child(2){width:39%;right:3%;bottom:5%}
+ .love .t.val{background-size:auto,190% auto}
+ .inside{padding-block:40px 34px}.cells{grid-template-columns:minmax(0,1fr);gap:34px}.obj{height:246px}.scan .obj img{width:80%}
+ .getapp .phone{--k:.58}.getapp .row{width:100%}.getapp .row .btn,.wedge .row .btn,.ask .btn{width:100%}.getapp .row .btn,.wedge .row .btn,.ask .btn{min-height:54px}.getapp .row{gap:12px;margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce){.wed .ping{animation:none}}

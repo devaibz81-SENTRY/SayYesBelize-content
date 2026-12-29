@@ -4,7 +4,7 @@
 const SHOP = 'https://custom-wood-gifts.vercel.app/';
 const START = {pets: 'tag', keyrings: 'key', ornaments: 'orn', valentines: 'val', fireplace: 'fire'};
 const HEADER = `<header class="syn"><a class="syb" href="/"><img src="/img/mark.png" alt="" width="44" height="41">Say Yes Belize</a><nav aria-label="Main"><a href="/cards">Aluminum</a><a href="/wood" aria-current="page">Wood</a><a href="/weddings">Weddings</a><a href="/track">Track</a></nav><small id="spot"></small><button class="pill" id="cart">Cart (0)</button></header><h1 class="sys">Wood gifts</h1>`;
-const LOOK = `<meta name="description" content="Custom wood pet tags, keyrings and gifts. Type a name and see it in 3D."><meta name="theme-color" content="#ffffff"><link rel="icon" href="/img/mark.jpg"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/img/app-180.png"><script src="/news.js" defer></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet"><style>
+const LOOK = `<meta name="description" content="Custom wood pet tags, keyrings and gifts. Type a name and see it in 3D."><meta name="theme-color" content="#141316"><link rel="icon" href="/img/mark.jpg"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/img/app-180.png"><script src="/news.js" defer></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Yeseva+One&display=swap" rel="stylesheet"><style>
 @view-transition{navigation:auto}
 body{font-family:"Jost",system-ui,sans-serif}h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;letter-spacing:-.01em}
 .sys{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -17,12 +17,25 @@ html.love .syn .syb{position:relative}html.love .syn .syb::after{content:"";posi
 @media(max-width:760px){header.syn{flex-wrap:wrap;height:auto;gap:0 12px;padding:8px max(5vw,16px) 0}.syn #cart{margin-left:auto}.syn nav{order:3;flex:1 0 100%;margin:6px 0 0;gap:0}.syn nav a{flex:1;justify-content:center;border-radius:0;padding:0 4px;border-bottom:3px solid transparent}.syn nav a:hover{background:none}.syn nav a[aria-current]{background:none;border-color:#24122b}}
 </style>`;
 
+const VELVET = `<style>
+/* black charcoal velvet, the same as the rest of the site */
+html body{background:#141316}header.syn{background:#141316;color:#fff;border-color:transparent}.syn #spot{color:#c1b6ba}.syn nav a:hover{background:#ffffff1f}.syn img{filter:brightness(1.5)}
+@media(max-width:760px){.syn nav a[aria-current]{border-color:#fff}}
+#app #stage{background:radial-gradient(circle at 50% 45%,#8a838f66,#0000 55%),#18171a url(/img/velvet.webp) 50% 30%/cover}
+#app #panel{--ink:#f5eee9;--soft:#2c2931;--line:#4a454f;--hot:#ff6f8e;color:var(--ink);background:#1b1a1e}
+#panel #tabs,#panel #bar{border-color:#35313a}#panel #tabs button{color:#b9adb3}#panel #tabs button[aria-selected=true]{color:var(--ink)}
+#panel input:not([type=range]),#panel textarea{background:#242227}
+#panel .g button[aria-pressed=true],#panel .pickr:has(:checked){background:#3d2834}
+#panel .hot{color:#1a181d}#panel #sv.ok{background:#d9f2e0}#panel #sv.no{background:#ffe1dc}
+#panel .sw{box-shadow:0 0 0 1px #8d8592,inset 0 0 0 2px #fff}
+</style>`;
+
 export const inside = (html, page) => {
   const swap = (from, to) => { const n = html.split(from).length - 1; if (n !== 1) throw new Error('shop page changed'); html = html.replace(from, () => to); };
   const head = /<header><h1>Put a name on it<small id="spot"><\/small><\/h1><button class="pill" id="cart">Cart \(0\)<\/button><\/header>/.exec(html);
   if (!head) throw new Error('shop header changed');
   swap(head[0], HEADER);
-  swap('</head>', LOOK + '</head>');
+  swap('</head>', LOOK + VELVET + '</head>');
   // the shop writes plain $; here it says BZ$ so visitors from abroad don't have to guess
   const cash = "const money=n=>'$'+"; if (html.split(cash).length === 2) html = html.replace(cash, () => "const money=n=>'BZ$'+");
   const go = '{const m=/^\\/go\\/([a-z0-9-]{2,30})\\/?$/i.exec(location.pathname);if(m)';
