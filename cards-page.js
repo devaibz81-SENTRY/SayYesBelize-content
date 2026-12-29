@@ -6,11 +6,12 @@ const OPENS = {
   link: ['My own link', 'Paste your link', 'instagram.com/yourname', 'A song, a photo album, your Instagram, menu or website.'],
   chat: ['A WhatsApp chat', 'WhatsApp number', '600-0000', 'Anyone who scans it lands in a chat with this number.'],
   invite: ['Our wedding invitation', '', '', 'If we’re making your invitation, the heart opens it. This sample heart opens our website.'],
+  days: ['A date counter', 'Which date?', '', 'A day coming up counts down. A day that passed counts how long it’s been.'],
   page: ['A page we make', '', '', 'Photos, a story, a menu, a memorial. We build it with you. This sample heart opens our website.']
 };
 const BACKS = {qr: ['A heart that scans'], words: ['Just words'], blank: ['Nothing']};
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const S = {kind: 'couple', design: 'fade', a: '', b: '', c: '', d: '', f: 'script', back: 'qr', msg: '', mine: false, o: 'link', to: {chat: '', link: ''}, photo: null, px: 0, py: 0, pz: 1, pl: 0, two: {photo: null, px: 0, py: 0, pz: 1, pl: 0}, at: 0, later: false, q: 1, name: '', phone: '', ship: '', where: ''};
+const S = {kind: 'couple', design: 'fade', a: '', b: '', c: '', d: '', f: 'script', back: 'qr', msg: '', mine: false, o: 'link', to: {chat: '', link: '', days: ''}, photo: null, px: 0, py: 0, pz: 1, pl: 0, two: {photo: null, px: 0, py: 0, pz: 1, pl: 0}, at: 0, later: false, q: 1, name: '', phone: '', ship: '', where: ''};
 const radios = (id, set, cur) => $(id).innerHTML = Object.entries(set).map(([k, v]) => `<label><input type="radio" name="${id}" value="${k}"${k === cur ? ' checked' : ''}><span>${v.n || v[0]}</span></label>`).join('');
 const slot = n => n ? S.two : S, set1 = (o, v) => { for (const k of ['px', 'py', 'pz', 'pl']) o[k] = v ? v[k] : k === 'pz' ? 1 : 0; };
 const color = () => document.querySelector('[name=color]:checked').value, heartOn = () => S.back === 'qr' || !!D[S.design].qr, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -18,6 +19,7 @@ const color = () => document.querySelector('[name=color]:checked').value, heartO
 function target() {
   if (S.o === 'chat') { let d = S.to.chat.replace(/\D/g, ''); if (d.length === 7) d = '501' + d; return d.length >= 9 ? 'https://wa.me/' + d : ''; }
   if (S.o === 'link') { const t = S.to.link.trim().replace(/\s+/g, ''); return /^(https?:\/\/)?[^\/.]+\.[^\/.]{2,}/i.test(t) ? (/^https?:/i.test(t) ? t : 'https://' + t) : ''; }
+  if (S.o === 'days' && /^\d{4}-\d\d-\d\d$/.test(S.to.days)) return SITE + '/days?d=' + S.to.days + (S.a.trim() ? '&n=' + encodeURIComponent(S.a.trim().slice(0, 20)) : '');
   return '';
 }
 // what goes on the card. Until the big line is typed it shows sample words; after that, only what they typed.
@@ -45,11 +47,13 @@ function draw() {
   $('biz').hidden = !dz.more; $('cl').textContent = dz.more ? dz.more[0] : ''; $('dl').textContent = dz.more ? dz.more[1] : ''; $('ml').hidden = S.back === 'blank'; $('mt').textContent = S.back === 'qr' ? 'Words beside the heart' : 'Your words'; $('hbox').hidden = !heart;
   $('a').placeholder = K.a; $('b').placeholder = K.b; $('c').placeholder = K.c || ''; $('d').placeholder = K.d2 || ''; $('msg').placeholder = S.back === 'qr' ? '' : K.back;
   const c = card(), host = (url || 'yourlink.com').replace(/^https?:\/\//, '').replace(/\/$/, ''), num = S.to.chat.trim() || '600-0000', hi = {business: 'Hi! Are you open today?', pet: `Hi! I think I found ${c.a}.`}[S.kind] || 'Hi! I just scanned your card.';
-  const html = S.o === 'invite' ? '<img src="img/film-boho.webp" alt="">' : S.o === 'page' ? `<div class="o1"><div class="ph1"></div><b>${esc(c.a)}</b><span>${esc(c.b)}</span><div><i></i><i></i><i></i></div></div>` : S.o === 'chat' ? `<div class="o2"><header><i>${esc(c.a[0] || 'S')}</i>${esc(num)}</header><p>${esc(hi)}</p></div>` : `<div class="o3"><p>${esc(host)}</p><b>${esc(c.a)}</b><i></i><i></i></div>`;
+  const html = S.o === 'invite' ? '<img src="img/film-boho.webp" alt="">' : S.o === 'page' ? `<div class="o1"><div class="ph1"></div><b>${esc(c.a)}</b><span>${esc(c.b)}</span><div><i></i><i></i><i></i></div></div>` : S.o === 'days' ? `<div class="o3"><p>${/^\d{4}-/.test(S.to.days) ? Math.abs(Math.round((Date.parse(S.to.days) - Date.parse(new Date().toLocaleDateString('en-CA'))) / 864e5)).toLocaleString('en-US') + ' days' : 'Pick a date'}</p><b>${esc(c.a)}</b><i></i><i></i></div>` : S.o === 'chat' ? `<div class="o2"><header><i>${esc(c.a[0] || 'S')}</i>${esc(num)}</header><p>${esc(hi)}</p></div>` : `<div class="o3"><p>${esc(host)}</p><b>${esc(c.a)}</b><i></i><i></i></div>`;
   if ($('shows').dataset.is !== html) { $('shows').dataset.is = html; $('shows').innerHTML = html; } $('shows').classList.toggle('lt', S.o === 'chat' || S.o === 'page');
   $('sum').textContent = quote ? 'Quote' : MONEY + PRICE * S.q; $('send').textContent = quote ? 'Get a quote' : 'Place my order'; $('q').textContent = S.q;
   $('extra').hidden = !heart || !quote && S.o !== 'invite'; $('extra').innerHTML = quote ? `Cards are ${MONEY}${PRICE} each. The page is extra. We’ll send you the price on WhatsApp before you decide.` : 'Don’t have an invitation with us yet? <a href="/start">Start one here</a>.';
-  const O = OPENS[S.o]; $('tol').hidden = !O[1]; $('tot').textContent = O[1]; $('to').placeholder = O[2]; $('ton').textContent = S.o === 'link' && url.length > 60 ? 'That’s a long link. We’ll shorten it so the heart stays easy to scan.' : O[3]; $('cn').hidden = color() === 'Black';
+  const O = OPENS[S.o], type = S.o === 'days' ? 'date' : 'text'; if ($('to').type !== type) { $('to').type = type; $('to').value = S.to[S.o] || ''; }
+  $('chat').href = 'https://wa.me/5016308373?text=' + encodeURIComponent([`Hi Say Yes Belize! No form, just a chat. I want a metal card (${KINDS[S.kind].n}). I’m sending my photo here.`, S.a.trim() && 'Big line: ' + S.a.trim(), S.b.trim() && 'Small line: ' + S.b.trim()].filter(Boolean).join('\n'));
+  $('tol').hidden = !O[1]; $('tot').textContent = O[1]; $('to').placeholder = O[2]; $('ton').textContent = S.o === 'link' && url.length > 60 ? 'That’s a long link. We’ll shorten it so the heart stays easy to scan.' : O[3]; $('cn').hidden = color() === 'Black';
   paint();
 }
 
@@ -131,11 +135,11 @@ const makeId = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 
 let sent = '';
 // the order goes to the same order board as everything else
 $('send').addEventListener('click', async () => {
-  const dz = D[S.design], bad = lacks() && !S.later ? S.photo ? ['pf2', 'Add the second photo too, or tick the box to send it on WhatsApp.'] : ['pf', `Add your photo${dz.two ? 's' : ''} first, or tick the box to send ${dz.two ? 'them' : 'it'} on WhatsApp.`] : !S.a.trim() ? ['a', 'Type the big line, so we know what to engrave.'] : heartOn() && OPENS[S.o][1] && !target() ? ['to', S.o === 'chat' ? 'Add the WhatsApp number the heart should open.' : 'Paste the link the heart should open.'] : S.back === 'words' && !S.msg.trim() ? ['msg', 'Type the words for the back, or choose Nothing.'] : !S.name.trim() ? ['nm', 'Add your name.'] : S.phone.replace(/\D/g, '').length < 7 ? ['ph', 'Add your WhatsApp number so we can reply.'] : !S.ship ? ['wh', 'Pick where it should go.'] : S.ship === 'out' && !S.where.trim() ? ['wh', 'Which town should it go to?'] : null;
+  const dz = D[S.design], bad = lacks() && !S.later ? S.photo ? ['pf2', 'Add the second photo too, or tick the box to send it on WhatsApp.'] : ['pf', `Add your photo${dz.two ? 's' : ''} first, or tick the box to send ${dz.two ? 'them' : 'it'} on WhatsApp.`] : !S.a.trim() ? ['a', 'Type the big line, so we know what to engrave.'] : heartOn() && OPENS[S.o][1] && !target() ? ['to', S.o === 'chat' ? 'Add the WhatsApp number the heart should open.' : S.o === 'days' ? 'Pick the date to count.' : 'Paste the link the heart should open.'] : S.back === 'words' && !S.msg.trim() ? ['msg', 'Type the words for the back, or choose Nothing.'] : !S.name.trim() ? ['nm', 'Add your name.'] : S.phone.replace(/\D/g, '').length < 7 ? ['ph', 'Add your WhatsApp number so we can reply.'] : !S.ship ? ['wh', 'Pick where it should go.'] : S.ship === 'out' && !S.where.trim() ? ['wh', 'Which town should it go to?'] : null;
   if (bad) { $('err').textContent = bad[1]; $(bad[0]).focus(); return; }
   const btn = $('send'), was = btn.textContent, quote = quoted(); btn.disabled = true; $('err').textContent = '';
   try {
-    const w = {kind: S.kind, design: S.design, a: S.a.trim(), b: S.b.trim(), face: S.f, back: S.back, msg: S.back === 'blank' ? '' : S.msg.trim(), open: heartOn() ? S.o : '', to: heartOn() ? S.to[S.o] || '' : '', color: color() === 'Black' ? 'Black' : 'Another color, send the choices'};
+    const w = {kind: S.kind, design: S.design, a: S.a.trim(), b: S.b.trim(), face: S.f, back: S.back, msg: S.back === 'blank' ? '' : S.msg.trim(), open: heartOn() ? S.o === 'days' ? 'link' : S.o : '', to: heartOn() ? S.o === 'days' ? target() : S.to[S.o] || '' : '', color: color() === 'Black' ? 'Black' : 'Another color, send the choices'};
     if (dz.more) { w.c = S.c.trim(); w.d = S.d.trim(); }
     if (dz.ph && S.photo) { btn.textContent = 'Sending your photo'; w.photo = await sendPhoto(S.photo); set1(w, S); } else if (dz.ph === 1) w.photo = 'later';
     if (dz.two) { const o = S.two; w.second = {photo: 'later'}; if (o.photo) { btn.textContent = 'Sending your photos'; w.second.photo = await sendPhoto(o.photo); set1(w.second, o); } }

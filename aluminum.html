@@ -45,6 +45,7 @@
 .who2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.who2>.w{grid-column:1/-1}
 .extra{background:var(--blush);border-radius:18px;padding:14px 18px;font-weight:500;line-height:1.4}
 .files{background:var(--blush);border-radius:18px;padding:18px}.files .row{margin-top:12px}.files h2{border:0;padding:0}
+.quick{display:grid;gap:8px}.quick .note{margin:0;text-align:center}
 .done{padding:clamp(28px,4vw,64px) max(3vw,16px);max-width:620px}.done h2{font-size:clamp(36px,4vw,56px)}.done .code1{font:400 clamp(64px,7vw,104px)/1 var(--show);letter-spacing:.05em;margin:16px 0 4px}.done p{font-size:18px;color:var(--muted);margin-top:10px}
 /* look closer */
 #near{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:radial-gradient(90% 70% at 50% 45%,#4b4452,#120e15);color:#fff;overflow:hidden}#near::backdrop{background:#120e15}
@@ -79,6 +80,7 @@
   </div></section>
   <form class="set" id="set" novalidate>
     <section class="files" id="files" hidden><h2 id="fh"></h2><p>Black is what the laser marks. Each file is 86 × 54 mm at 508 dots per inch. In LightBurn, turn on Pass-Through so every dot stays as it is.</p><div class="row"><button class="btn" type="button" data-file="front">Front, for the laser</button><button class="btn" type="button" data-file="back">Back, for the laser</button><a class="btn line" id="fp" target="_blank" rel="noopener">Their photo</a><a class="btn line" id="fp2" target="_blank" rel="noopener" hidden>Their second photo</a></div></section>
+    <div class="quick buy"><a class="btn line" id="chat" target="_blank" rel="noopener" href="https://wa.me/5016308373">Just send us a photo on WhatsApp</a><p class="note">No form. Attach your photo in the chat and we’ll answer with your price. Or build it below and watch it change.</p></div>
     <h2>The front</h2>
     <fieldset><legend>What’s it for?</legend><div class="opts" id="kinds"></div></fieldset>
     <fieldset><legend>Pick a design</legend><div class="pick" id="designs"></div><button class="btn line" type="button" id="allb" style="margin-top:14px"></button></fieldset>

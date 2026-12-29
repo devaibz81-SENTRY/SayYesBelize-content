@@ -60,6 +60,10 @@
       "destination": "/aluminum.html"
     },
     {
+      "source": "/days",
+      "destination": "/days.html"
+    },
+    {
       "source": "/track",
       "destination": "/track.html"
     }

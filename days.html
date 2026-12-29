@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Counting the days | Say Yes Belize</title><link rel="icon" href="img/mark.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;align-content:center;gap:6px;padding:24px;box-sizing:border-box;text-align:center;background:linear-gradient(160deg,#4a0f24,#7a1f3d 60%,#b4516b);color:#fff6f0;font:400 20px/1.4 Jost,sans-serif}
+h1{font:400 34px/1.2 "Yeseva One",serif;margin:0;overflow-wrap:anywhere}b{font:400 clamp(96px,32vw,220px)/1 "Yeseva One",serif}p{margin:0}a{color:inherit;margin-top:40px;font-size:16px}</style></head>
+<body><h1 id="n"></h1><b id="d"></b><p id="w"></p><p id="on"></p><a href="/cards">Made by Say Yes Belize</a>
+<script>
+{ const q = new URLSearchParams(location.search), d = q.get('d') || '', $ = i => document.getElementById(i);
+  const draw = () => { const t = /^\d{4}-\d\d-\d\d$/.test(d) ? Date.parse(d) : NaN; if (isNaN(t)) { $('n').textContent = 'No date to count yet'; return; }
+    const n = Math.round((t - Date.parse(new Date().toLocaleDateString('en-CA'))) / 864e5);
+    $('n').textContent = (q.get('n') || '').slice(0, 40); $('d').textContent = n ? Math.abs(n).toLocaleString('en-US') : '♥'; $('w').textContent = n > 0 ? (n === 1 ? 'day to go' : 'days to go') : n < 0 ? (n === -1 ? 'day and counting' : 'days and counting') : 'It’s today';
+    $('on').textContent = new Date(t).toLocaleDateString('en-GB', {timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric'}); };
+  draw(); setInterval(draw, 60000); }
+</script></body></html>

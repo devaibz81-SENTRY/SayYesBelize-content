@@ -146,6 +146,8 @@ export function think(c, m, s = {}, me = '') {
   const door = text => same ? null : {label: 'Message us', href: `https://wa.me/${c.human}${text ? '?text=' + encodeURIComponent(text.slice(0, 300)) : ''}`};
   const tap = m.id && c.rules.find(r => r.on && r.id === m.id), hit = tap ? {r: tap, whole: true} : m.text ? hear(c.rules, m.text) : null;
   if (m.text && flat(m.text) === 'stop') return {out: [{say: 'Okay, we’ll stay quiet. Send YES any time to start again.', opts: []}], s: {off: 1}};
+  // Sent from a "no form" button on the site: a person takes it from here
+  if (!s.me && /^hi say yes belize! no form, just a chat/i.test(said)) { const w = /wedding invitation/i.test(said); return {out: [{say: w ? 'Got it 💍 We’ll message you right here with your price. Got a photo you love? Send that too.' : 'Got it 👍 Send your photo right here and we’ll message you with your price.', opts: []}], s: {hand: 1}, lead: {kind: w ? 'quote' : 'cards', said}}; }
   const answer = (kind, f, words, n) => {
     const bride = kind === 'quote' || kind === 'virtual', gone = (NEED[kind] || []).filter(k => !f[k]), who = bride ? f.names : f.person ? f.person.split(' ')[0] : '', hi = `Got it${who ? ', ' + who : ''} 💍 `;
     // one friendly nudge for what's missing, never two. A business with a question goes straight to a person.
@@ -174,7 +176,7 @@ export function think(c, m, s = {}, me = '') {
   }
   if (s.off || c.miss === 'quiet' || !said) return {out: [], s: null};
   if (s.hand) return {out: [], s: null, lead: {kind: 'more', said, more: m.text || ''}};
-  return {out: [{say: same ? 'That one needs a person. We’ll answer you right here.' : c.missSay, opts: [], url: door(m.text ? said : '')}], s: {hand: 1}, lead: {kind: 'miss', said}};
+  return {out: [{say: same ? m.odd === 'photo' ? 'Got your photo 📸 Is it for a metal card or your invitation? We’ll answer you right here.' : 'That one needs a person. We’ll answer you right here.' : c.missSay, opts: [], url: door(m.text ? said : '')}], s: {hand: 1}, lead: {kind: 'miss', said}};
 }
 
 // ---- the shape WhatsApp wants: up to 3 choices are buttons, more become a list, one link becomes a button

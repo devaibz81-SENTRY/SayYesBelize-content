@@ -34,6 +34,9 @@ body{background:var(--shell)}
 .nav1{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;background:linear-gradient(#fff8f600,var(--shell) 26%);z-index:4}
 .nav1 .btn{min-height:58px;font-size:19px;padding:0 34px}.nav1 .bk{background:none;border:0;min-height:58px;padding:0 14px 0 0;font-weight:500}
 .nav1 .err{margin:0;flex:1;text-align:right}
+.quick[hidden]{display:none}.quick{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 12px}.quick>*{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid #c3b3c6;background:#fff;font:500 16px/1 'Jost',sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}.quick a{border-color:var(--rose);color:var(--rose)}
+@media(min-width:901px){#peek{display:none}}
+.dtg{grid-column:1/-1;margin:0;font:400 28px/1.2 var(--show);color:var(--rose)}.dtg:empty{display:none}
 /* the couple's own invitation, live */
 .see{position:sticky;top:0;height:100vh;height:100svh;background:#7b4b94 url(img/sunset.webp) 72% 60%/cover;display:grid;place-items:center;align-content:center;gap:16px;color:#fff;overflow:hidden}
 .see::before{content:"";position:absolute;inset:0;background:linear-gradient(#2a133380,#2a133320 40%,#2a1333a6)}
@@ -81,7 +84,7 @@ body{background:var(--shell)}
     <div class="bar1"><a class="brand" href="/weddings" aria-label="Say Yes Belize weddings"><img src="img/mark.png" alt="" width="249" height="231"><span>Say Yes Belize</span></a><div class="prog" aria-hidden="true"><i id="pg"></i></div><small id="ct" aria-live="polite"></small></div>
     <form id="form" novalidate>
       <section class="q" data-q="who" hidden><h1>Who’s getting married?</h1><p>First names are perfect. Watch the wax, those are your initials.</p><div class="g two"><label class="f">One of you<input data-k="a" maxlength="24" autocomplete="off" placeholder="Ana"></label><label class="f">The other one<input data-k="b" maxlength="24" autocomplete="off" placeholder="Marco"></label></div></section>
-      <section class="q" data-q="when" hidden><h2>When’s the big day?</h2><div class="g two"><label class="f">Date<input data-k="date" type="date"></label><label class="f">What time does it start?<input data-k="time" type="time"></label><label class="tick w"><input type="checkbox" data-k="nodate">We don’t have a date yet</label></div></section>
+      <section class="q" data-q="when" hidden><h2>When’s the big day?</h2><div class="g two"><label class="f">Date<input data-k="date" type="date"></label><label class="f">What time does it start?<input data-k="time" type="time"></label><p class="dtg" id="dtg" aria-live="polite"></p><label class="tick w"><input type="checkbox" data-k="nodate">We don’t have a date yet</label></div></section>
       <section class="q" data-q="where" hidden><h2>Where is it?</h2><div class="g"><div class="w f"><label for="town">Town or island</label><input id="town" data-k="town" maxlength="60" autocomplete="off" placeholder="Placencia"><div class="opts" id="towns"></div></div><label class="f w">Venue <small>if you know it</small><input data-k="venue" maxlength="90" autocomplete="off" placeholder="On the beach by the pier"></label><label class="f w">Is the party somewhere else? <small>leave it empty if it’s the same place</small><input data-k="party" maxlength="90" autocomplete="off"></label></div></section>
       <section class="q" data-q="guests" hidden><h2>Who’s coming?</h2><p>A guess is fine. You add the real list later.</p><div class="g"><label class="f">About how many guests?<input data-k="guests" type="number" inputmode="numeric" min="1" max="2000" placeholder="120"></label><label class="f">Reply by <small>if you know</small><input data-k="reply" type="date"></label><fieldset class="w"><legend>Are kids invited?</legend><div class="opts" data-r="kids"></div></fieldset><fieldset class="w"><legend>Can guests bring someone?</legend><div class="opts" data-r="plus"></div></fieldset></div></section>
       <section class="q" data-q="look" hidden><h2>Pick your look</h2><p>It’s already got your names on it. Break the seal and have a look around.</p><div class="looks" id="looks"></div><label class="f" id="ideaw" style="margin-top:20px" hidden>What do you have in mind?<textarea data-k="idea" maxlength="600" placeholder="Colors, flowers, a movie, a place, a link to something you love"></textarea></label></section>
@@ -91,6 +94,7 @@ body{background:var(--shell)}
       <section class="q" data-q="touch" hidden><h2>How do we reach you?</h2><div class="g"><label class="f">Your name<input data-k="who" maxlength="40" autocomplete="name"></label><label class="f">WhatsApp number<input data-k="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="600-0000"></label><label class="f w">When do you want the invitations to go out? <small>if you know</small><input data-k="out" type="date"></label><label class="f w">Anything else we should know?<textarea data-k="more" maxlength="600"></textarea></label></div></section>
       <section class="q" data-q="check" hidden><h2>Check it over</h2><p>Nothing to pay here. We confirm the price with you on WhatsApp before we build anything.</p><div class="sum" id="sum"></div></section>
       <section class="q" data-q="done" hidden><h2 id="dh">We’ve got it.</h2><p>This is your order code. Keep it to follow along.</p><p class="code1" id="code" style="color:var(--ink)"></p><div class="row"><a class="btn pink" id="wa" target="_blank" rel="noopener">Say hi on WhatsApp</a><a class="btn line" id="tr">Follow my order</a></div><p style="margin-top:26px">Next, we message you to confirm the package, the price and the date. Then we build it with you, and you see it before anyone else does.</p></section>
+      <div class="quick" id="quick"><button type="button" id="peek">See my invitation</button><a id="chat1" target="_blank" rel="noopener" href="https://wa.me/5016308373">Just message us</a></div>
     </form>
     <div class="nav1" id="nav"><button class="bk" type="button" id="bk">Back</button><p class="err" id="err" role="alert"></p><button class="btn" type="button" id="nx">Next</button></div>
   </main>
@@ -126,6 +130,13 @@ const rows = () => { $('rows').innerHTML = A.sched.map((x, i) => `<div data-i="$
 $('rows').addEventListener('input', e => { A.sched[e.target.parentNode.dataset.i][e.target.dataset.s] = e.target.value; save(); });
 $('rows').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { A.sched.splice(e.target.parentNode.dataset.i, 1); save(); rows(); } });
 $('addr').onclick = () => { A.sched.push({time: '', what: '', where: ''}); save(); rows(); $('rows').lastElementChild.querySelector('[data-s=what]').focus(); }; rows();
+
+// ---- how many days, and a way to chat instead of filling it all in
+const left = () => /^\d{4}-\d\d-\d\d$/.test(A.date || '') && !A.nodate ? Math.round((Date.parse(A.date) - Date.parse(new Date().toLocaleDateString('en-CA'))) / 864e5) : null;
+const quick = () => { const n = left(); $('dtg').textContent = n > 1 ? n.toLocaleString('en-US') + ' days to go 💍' : n === 1 ? 'Tomorrow! 💍' : n === 0 ? 'That’s today! 💍' : '';
+  $('chat1').href = 'https://wa.me/5016308373?text=' + encodeURIComponent(['Hi Say Yes Belize! No form, just a chat. It’s about our wedding invitation.', B.names(A) && 'Wedding: ' + B.names(A), n !== null && 'Date: ' + B.day(A.date), A.town && 'Town: ' + A.town, A.guests && 'Guests: ' + A.guests].filter(Boolean).join('\n')); };
+for (const t of ['input', 'change']) $('form').addEventListener(t, () => setTimeout(quick)); quick();
+$('peek').onclick = () => { $('app').classList.add('peek'); show(1); setTimeout(() => document.querySelector('.see').scrollIntoView({behavior: 'smooth'}), 60); };
 
 // ---- their own invitation, rebuilt a moment after they stop typing
 let wait1, last = '';
@@ -178,7 +189,7 @@ async function send() {
     }
     $('code').textContent = sent; $('dh').textContent = `We’ve got it, ${A.a.trim()} and ${A.b.trim()}.`; $('tr').href = '/track#track-' + sent;
     $('wa').href = 'https://wa.me/5016308373?text=' + encodeURIComponent(`Hi Say Yes Belize! We just sent our wedding order ${sent}.\n${B.names(A)}, ${A.date ? B.day(A.date) : 'date not set yet'}, ${A.town}.\nLook: ${A.look === 'new' ? 'a new one' : B.LOOKS[A.look]}. Package: ${B.pack(A)}.`);
-    for (const s of document.querySelectorAll('.q')) s.hidden = s.dataset.q !== 'done'; el('done').classList.add('on'); $('nav').hidden = true; $('pg').style.width = '100%'; $('ct').textContent = 'Done'; $('app').classList.add('peek'); scrollTo(0, 0); try { localStorage.removeItem(KEY); } catch (e) {}
+    for (const s of document.querySelectorAll('.q')) s.hidden = s.dataset.q !== 'done'; el('done').classList.add('on'); $('nav').hidden = true; $('quick').hidden = true; $('pg').style.width = '100%'; $('ct').textContent = 'Done'; $('app').classList.add('peek'); scrollTo(0, 0); try { localStorage.removeItem(KEY); } catch (e) {}
   } catch (e) { $('err').textContent = e.name === 'TimeoutError' || e.name === 'TypeError' ? 'That didn’t send. Check your signal and tap again. Your answers are saved.' : e.message; $('nx').textContent = 'Send my order'; }
   $('nx').disabled = false;
 }
