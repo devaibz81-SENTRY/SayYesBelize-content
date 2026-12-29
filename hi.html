@@ -42,9 +42,9 @@ a:focus-visible{outline:3px solid #ffb199;outline-offset:3px}
 const q = new URLSearchParams(location.search), $ = i => document.getElementById(i), f = /^[a-z0-9-]{2,40}$/.test(q.get('from') || '') ? q.get('from') : '', bride = f === 'bride-email';
 const SAY = {
   venue: ['Guests answer by name with meals and allergies, so your kitchen gets a real count.', 'The couple can seat the whole room in 3D before anyone arrives.', 'You pay nothing. The couple deals with us, from BZ$300.'],
-  stay: ['When a couple says yes at your place, hand them our link.', 'Their invitation opens on WhatsApp with your name on it.', 'You pay nothing. The couple deals with us, from BZ$300.'],
+  stay: ['Room keyrings laser engraved with your name, from BZ$5.', 'Metal cards your guests scan to open your menu or your booking page, BZ$10 each.', 'Wedding invitations for the couples who get engaged at your place, from BZ$300.'],
   planner: ['Yes or no by name, with meals and allergies, filled in by the guests.', 'Songs, messages and a 3D seating chart, all in one place.', 'The couple deals with us, from BZ$300.'],
-  photo: ['Your photos go inside the invitation, so every guest sees your work first.', 'Your name and your link go on it too.', 'You pay nothing. The couple deals with us.'],
+  photo: ['Your photo laser engraved on a metal card, BZ$10 each.', 'Scan the heart on the back and it opens your gallery.', 'Your photos full screen in our wedding invitations, signed with your name.'],
   package: ['RSVP by name on WhatsApp, with meals and allergies.', 'Songs, messages, 3D seating and an app that goes off when someone answers.', 'Three packages, from BZ$300.']
 };
 const k = Object.hasOwn(SAY, q.get('k') || '') ? q.get('k') : bride ? 'yes' : 'partner', wa = '/wa/' + k + (f && !bride ? '?b=' + f : ''), phone = matchMedia('(pointer:coarse)').matches;

@@ -242,13 +242,17 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
     got.hidden = !num;
     const who = {tel: num, id: uid}, c = await load(true), s = Object.hasOwn(c.st, uid) && Date.now() - c.st[uid].at < (c.st[uid].off ? 180 : .5) * DAY ? c.st[uid] : {};
     const a = think(c, got, s, me), sent = a.out.length ? await say(phone, who, a.out) : true;
-    const lead = sent ? a.lead : {kind: 'missed', said: got.text || `[${got.odd}]`, f: a.lead?.f}; if (!sent) a.s = null; if (!a.s && !lead) return;
+    const lead = sent ? a.lead : {kind: 'missed', said: got.text || `[${got.odd}]`, f: a.lead?.f}; if (!sent) a.s = null; const spoke = sent && a.out.length; if (!a.s && !lead && !spoke) return;
     const name = line((v.contacts || []).find(x => (x.wa_id || '') === num || x.user_id === uid)?.profile?.name, 60) || 'Someone';
     const tell = await edit(d => {
       const now = Date.now(); for (const k in d.st) if (now - d.st[k].at > (d.st[k].off ? 180 : 1) * DAY) delete d.st[k];
       if (a.s) { if (Object.keys(a.s).length) d.st[uid] = {...a.s, at: now}; else delete d.st[uid]; }
-      if (!lead) return null;
-      let L = d.leads.find(x => x.who === uid); if (!L) d.leads.push(L = {id: randomBytes(4).toString('hex'), who: uid, tel: num, name, kind: lead.kind, said: [], f: {}, at: now});
+      let L = d.leads.find(x => x.who === uid); if (!L && !lead && !spoke) return null;
+      // Every chat is kept, both sides. One the replies handled by themselves is quiet: it shows in the list, and nobody gets buzzed.
+      if (!L) d.leads.push(L = {id: randomBytes(4).toString('hex'), who: uid, tel: num, name, kind: lead ? lead.kind : a.rule || '', said: [], f: {}, at: now, ...(lead ? {} : {quiet: 1, done: 1})});
+      L.log = [...(L.log || []), {i: (got.text || `[${got.odd}]`).slice(0, 600), t: now}, ...(sent ? a.out.map(o => ({o: o.say.slice(0, 400), t: now})) : [])].slice(-60); L.last = now; L.phone = phone;
+      if (!lead) { if (L.quiet && a.rule) L.kind = a.rule; d.leads = d.leads.sort((x, y) => y.last - x.last).slice(0, 1500); return null; }
+      delete L.quiet;
       if (lead.kind !== 'more') L.kind = lead.kind; if (lead.said && L.said.at(-1) !== lead.said) L.said = [...L.said, lead.said.slice(0, 600)].slice(-40); L.last = now; L.phone = phone; delete L.done;
       // new facts fill the card. Anything Trey typed in himself is never changed, and chat after that only fills blanks.
       const fact = lead.more ? tidyUp(L.kind, lead.more, 0) : lead.f || {}; L.f = L.f || {}; for (const k in fact) if (!(L.own || []).includes(k) && !(lead.more && L.f[k])) L.f[k] = String(fact[k]).slice(0, 120);
@@ -331,7 +335,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
         if (!L.phone || Date.now() - L.last > DAY) throw new Oops('It’s been over 24 hours, so WhatsApp won’t let this number write first. Message them from your own phone.');
         if (!await say(L.phone, {tel: L.tel, id: L.who}, [{say: text, opts: []}])) throw new Oops('WhatsApp didn’t take it. Try again in a minute.', 502);
         const said = '\u2192 ' + text.slice(0, 600);
-        await edit(d => { const l = d.leads.find(x => x.id === b.id); if (l) l.said = [...l.said, said].slice(-40); d.st[L.who] = {hand: 1, me: 1, at: Date.now()}; if (l && (l.stage || 'new') === 'new') l.stage = 'talk'; }); return J({ok: 1, said});
+        await edit(d => { const l = d.leads.find(x => x.id === b.id); if (l) { l.said = [...l.said, said].slice(-40); l.log = [...(l.log || []), {o: text.slice(0, 600), me: 1, t: Date.now()}].slice(-60); delete l.quiet; } d.st[L.who] = {hand: 1, me: 1, at: Date.now()}; if (l && (l.stage || 'new') === 'new') l.stage = 'talk'; }); return J({ok: 1, said});
       },
       async botdone(q) { await admin(q); const {id} = await big(q); await edit(d => { const l = d.leads.find(x => x.id === id); if (l) l.done = 1; }); return J({ok: 1}); },
       // Trey fixes a lead by hand, moves it along, or deletes everything we hold on that person
