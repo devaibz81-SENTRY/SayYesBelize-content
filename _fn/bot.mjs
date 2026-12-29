@@ -203,7 +203,7 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
     return pair;
   }
   const keep = async ({token, secret, pins}, about) => { const iv = randomBytes(12), c = createCipheriv('aes-256-gcm', await lock(), iv), x = Buffer.concat([c.update(JSON.stringify({token, secret, ...(pins ? {pins} : {})}), 'utf8'), c.final()]); await change(d => { d.box = Buffer.concat([iv, c.getAuthTag(), x]).toString('base64'); d.about = about; }, KEYS, () => ({})); pair = null; };
-  const meta = async (path, key, o = {}) => { const r = await fetch(GRAPH + path, {...o, headers: {authorization: 'Bearer ' + key, 'content-type': 'application/json'}, signal: AbortSignal.timeout(9000)}).catch(() => null); if (!r) throw new Oops('Meta isn’t answering. Try again in a minute.', 502); return {ok: r.ok, d: await r.json().catch(() => ({}))}; };
+  const meta = async (path, key, {wait = 9000, ...o} = {}) => { const r = await fetch(GRAPH + path, {...o, headers: {authorization: 'Bearer ' + key, 'content-type': 'application/json'}, signal: AbortSignal.timeout(wait)}).catch(() => null); if (!r) throw new Oops('Meta isn’t answering. Try again in a minute.', 502); return {ok: r.ok, d: await r.json().catch(() => ({}))}; };
   const buzz = async (title, body, tag) => { const r = await read(), L = r ? r.d.subs.filter(s => s.boss) : []; if (!L.length) return; const {dead} = await push(r.d, L, {title, body, url: '/bot.html#people', tag}); if (dead.length) await change(d => { d.subs = d.subs.filter(s => !dead.includes(s.endpoint)); }); };
 
   // checks everything typed on the bot page before it's kept
@@ -313,9 +313,16 @@ export default ({Oops, J, read, change, push, admin, same, slow, BOT}) => {
         else if (b.do !== 'see' && !mine) throw new Oops('That number isn’t in the account.', 404);
         else if (b.do === 'code') { const r = await meta(mine.id + '/request_code', K.token, post({code_method: b.call ? 'VOICE' : 'SMS', language: 'en_US'})); if (!r.ok) no(r, 'The code wasn’t sent.'); }
         else if (b.do === 'sure') { const code = String(b.code || '').replace(/\D/g, ''); if (code.length !== 6) throw new Oops('The code has 6 digits.'); const r = await meta(mine.id + '/verify_code', K.token, post({code})); if (!r.ok) no(r, 'That code didn’t work.'); }
-        else if (b.do === 'on') { const pins = {...K.pins}, pin = pins[mine.id] ||= String(randomInt(0, 1e6)).padStart(6, '0'), r = await meta(mine.id + '/register', K.token, post({messaging_product: 'whatsapp', pin})); if (!r.ok) no(r, 'It didn’t switch on.'); K.pins = pins; if (mine.waba === mine.id) { await keep(K, K.about); throw new Oops('The number is on. It still needs its messaging account before the replies work.'); } const h = await meta(mine.waba + '/subscribed_apps', K.token, {method: 'POST'}); if (!h.ok) { await keep(K, K.about); no(h, 'It’s on, but messages aren’t reaching the bot yet.'); } }
+        else if (b.do === 'on') {
+          // The PIN is saved before Meta gets it, so a slow answer can't lose it. A number that's already on only gets the PIN again and the hook-up.
+          const pin = K.pins?.[mine.id] || String(randomInt(0, 1e6)).padStart(6, '0'); K.pins = {...K.pins, [mine.id]: pin}; await keep(K, K.about);
+          if (mine.on) await meta(mine.id, K.token, {...post({pin}), wait: 25000}).then(r => r.ok || console.error('pin', r.d.error?.code, r.d.error?.message), () => 0);
+          else { const r = await meta(mine.id + '/register', K.token, {...post({messaging_product: 'whatsapp', pin}), wait: 25000}); if (!r.ok) no(r, 'It didn’t switch on.'); }
+          if (mine.waba === mine.id) throw new Oops('The number is on. It still needs its messaging account before the replies work.');
+          const h = await meta(mine.waba + '/subscribed_apps', K.token, {method: 'POST'}); if (!h.ok) no(h, 'It’s on, but messages aren’t reaching the bot yet.');
+        }
         if (b.do !== 'see') A = await all();
-        const about = {...K.about, wabas: A.map(a => a.waba), nums: A.flatMap(a => a.nums.filter(n => n.on).map(n => n.show))}; await keep(K, about); return J({ok: 1, list: A, conn: about});
+        const full = new Set(A.filter(a => !a.solo).flatMap(a => a.nums.map(n => n.id))); A = A.filter(a => !a.solo || !full.has(a.waba)); const about = {...K.about, wabas: A.map(a => a.waba), nums: A.flatMap(a => a.nums.filter(n => n.on).map(n => n.show))}; await keep(K, about); return J({ok: 1, list: A, conn: about});
       },
       // Trey's own answer, sent from the bot's number. WhatsApp allows it for 24 hours after their last message.
       async botsay(q) {
