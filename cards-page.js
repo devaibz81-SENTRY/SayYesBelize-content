@@ -99,8 +99,10 @@ $('turn').onclick = () => turnTo(side ? 0 : 1, true); $('mini').onclick = () => 
 
 // ---- the first card. #business and friends pick a kind; #d=<base64 JSON> opens a card someone ordered, from the order board
 let mine = null; try { const h = /^#d=([\w-]+)$/.exec(location.hash); if (h) mine = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch (e) {}
-{ const h = location.hash.slice(1), love = !!(window.SEASON && SEASON.love()), first = Object.hasOwn(KINDS, h) ? h : mine && Object.hasOwn(KINDS, mine.kind) ? mine.kind : love ? 'valentine' : 'couple';
-  radios('kinds', Object.fromEntries(Object.entries(KINDS).filter(([k]) => k !== 'valentine' || love || first === k)), first); radios('backs', BACKS, 'qr'); kind(first); }
+{ const h = location.hash.slice(1), love = !!(window.SEASON && SEASON.love()), first = Object.hasOwn(KINDS, h) ? h : h === 'photo' ? 'wedding' : mine && Object.hasOwn(KINDS, mine.kind) ? mine.kind : love ? 'valentine' : 'couple';
+  radios('kinds', Object.fromEntries(Object.entries(KINDS).filter(([k]) => k !== 'valentine' || love || first === k)), first); radios('backs', BACKS, 'qr'); kind(first);
+  // #photo is where photographers land: one big photo, and a heart that opens their gallery
+  if (h === 'photo') { S.o = 'link'; design('fade'); designs(); radios('opens', OPENS, 'link'); draw(); } }
 if (mine) {
   const t = (x, n) => typeof x === 'string' ? x.slice(0, n) : '', n = (x, a, b, d) => typeof x === 'number' && isFinite(x) ? Math.min(b, Math.max(a, x)) : d;
   // cards ordered before the new designs had the heart on the front and nothing on the back
