@@ -126,3 +126,4 @@ html:not(.in-app) .top nav a.only-app{display:none}
 @keyframes thump{0%,48%,100%{transform:none}12%{transform:scale(1.25)}24%{transform:none}36%{transform:scale(1.15)}}
 .love .track{background:linear-gradient(150deg,#ffc4cf,#ff8fa9 55%,#f2607f)}
 @media(max-width:760px){.top nav a{white-space:nowrap;font-size:15.5px;flex:auto}}
+@media(max-width:380px){.top nav a{font-size:14px}}

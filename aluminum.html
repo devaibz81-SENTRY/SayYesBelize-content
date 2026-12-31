@@ -55,6 +55,8 @@
 #nx{position:absolute;right:16px;top:max(16px,env(safe-area-inset-top,0px))}
 #bar{position:absolute;left:20px;top:max(24px,env(safe-area-inset-top,0px));font-size:16px;font-weight:500;text-shadow:0 1px 6px #000}#bar i{display:block;height:8px;border:2px solid #fff;border-top:0;margin-bottom:6px;box-shadow:0 2px 4px #0006}
 #mini{display:none}
+.ctl .btn.mk{flex:1 0 100%;max-width:360px;margin-inline:auto}@view-transition{navigation:auto}
+@media(max-width:900px){.see h1+p{display:none}}
 @media(max-width:480px){.who2{grid-template-columns:minmax(0,1fr)}.what{gap:12px}.what .phone{--k:.28}}
 @media(max-width:900px){.make{grid-template-columns:minmax(0,1fr)}.see>div{position:static;height:auto;padding-block:20px 20px;gap:22px}.lie{width:min(100%,560px)}.set{max-width:none}
  #mini{display:block;position:fixed;z-index:40;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));width:148px;padding:0;border:0;background:none;filter:drop-shadow(0 8px 14px #0007);transition:opacity .2s,transform .2s}#mini canvas{width:100%;display:block;aspect-ratio:86/54}#mini.off{opacity:0;pointer-events:none;transform:translateY(20px);visibility:hidden}}
@@ -94,7 +96,7 @@
   <section class="see"><div>
     <header><h1>Aluminum cards</h1><p>Your photo, your words and a heart that scans, engraved in silver on black aluminum. Prefer wood? <a href="/wood">Open the wood shop</a>.</p></header>
     <div id="stage"><div class="lie"><div id="flip"><div class="side"><canvas id="front" role="img" aria-label="Front of your card"></canvas></div><div class="side b"><canvas id="back" role="img" aria-label="Back of your card"></canvas></div></div></div></div>
-    <div class="ctl"><button class="btn light" type="button" id="closer">Look closer</button><button class="btn line" type="button" id="turn">See the back</button><p id="tip">Drag the card to turn it in the light.</p></div>
+    <div class="ctl"><a class="btn light mk" href="#set">Make mine, BZ$10</a><button class="btn line" type="button" id="closer">Look closer</button><button class="btn line" type="button" id="turn">See the back</button><p id="tip">Drag the card to turn it in the light.</p></div>
   </div></section>
   <form class="set" id="set" novalidate>
     <section class="files" id="files" hidden><h2 id="fh"></h2><p>Black is what the laser marks. Each file is 86 × 54 mm at 508 dots per inch. In LightBurn, turn on Pass-Through so every dot stays as it is.</p><div class="row"><button class="btn" type="button" data-file="front">Front, for the laser</button><button class="btn" type="button" data-file="back">Back, for the laser</button><a class="btn line" id="fp" target="_blank" rel="noopener">Their photo</a><a class="btn line" id="fp2" target="_blank" rel="noopener" hidden>Their second photo</a></div></section>
