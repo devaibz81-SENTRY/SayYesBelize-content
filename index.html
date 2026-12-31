@@ -86,7 +86,7 @@
 <script>
 {
 // Links people already have to the old one-page site still land in the right place.
-const old = {'#packages': '/weddings#packages', '#demo': '/weddings#tour', '#how': '/weddings#tour', '#faq': '/weddings#order'}[location.hash];
+const old = {'#packages': '/packages.html', '#demo': '/weddings#tour', '#how': '/weddings#tour', '#faq': '/weddings#order'}[location.hash];
 if (old) location.replace(old);
 document.getElementById('find').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('code').value.trim().toUpperCase(); location.href = '/track' + (/^[A-Z2-9]{4,8}$/.test(c) ? '#track-' + c : ''); });
 // Prices follow the ones set on the order board.
