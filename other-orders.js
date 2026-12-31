@@ -72,10 +72,10 @@ window.SYO = {
   // what an order is worth: the price you set, or the price list. Weddings and pages count once you set their price.
   amt: o => o.total ?? (window.SYO.is(o) && (kindOf(o) === 'wed' || window.SYO.quote(o)) ? 0 : totalOf(o.items, prices) ?? 0),
   shown: () => shown,
-  // four totals: everything together, then weddings, wood and cards on their own. Tap one to see only those.
+  // four totals of money already paid: everything together, then weddings, wood and cards on their own. Tap one to see only those.
   tiles(all) {
     const T = (k, name) => { const L = all.filter(o => o.status !== 'cancelled' && (!k || kindOf(o) === k)), sum = L => L.reduce((s, o) => s + window.SYO.amt(o), 0), owed = sum(L.filter(o => !o.paidAt)), bare = L.filter(o => !window.SYO.amt(o)).length;
-      return `<button data-y="${k}" aria-pressed="${k === shown}">${name}<b>${cash(sum(L))}</b><small>${L.length} order${L.length === 1 ? '' : 's'}${owed ? ', ' + cash(owed) + ' owed' : ''}${bare ? ', ' + bare + ' to price' : ''}</small></button>`; };
+      return `<button data-y="${k}" aria-pressed="${k === shown}">${name}<b>${cash(sum(L.filter(o => o.paidAt)))}</b><small>paid. ${owed ? cash(owed) + ' to collect, ' : ''}${L.length} order${L.length === 1 ? '' : 's'}${bare ? ', ' + bare + ' to price' : ''}</small></button>`; };
     return `<div class="kinds" role="group" aria-label="Kind of order">${T('', 'All together')}${Object.keys(KIND).map(k => T(k, KIND[k])).join('')}</div>`;
   },
   begin(all, render) {

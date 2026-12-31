@@ -1,6 +1,6 @@
 // Runs last in the wood shop's build. Puts weddings and aluminum cards on the order board, answers order tracking, and says BZ$.
 // It first checks that every shop file is exactly the known one, and stops the build if anything doesn't fit.
-import fs from 'node:fs';import {createHash} from 'node:crypto';import path from 'node:path';import {fileURLToPath} from 'node:url';
+import fs from 'node:fs';import {createHash} from 'node:crypto';import path from 'node:path';import {fileURLToPath, pathToFileURL} from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), sum = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const KNOWN = {'public/index.html': 'f44a39e5795cf72d0a2f6ae7aee741b6e19d3c7c4157fe678336c9b27ea4e38e', 'public/engine.js': '749144978c4aa225cd83e346db700b41dcae6ccdb6a443773dc98c1101b1edff', 'public/fonts.js': 'e264248b7058593c503e349651134efc19b147e7fce2ac4c97a736c536d5b8b0', 'public/print.html': 'dc83a24483b296b0486178fd8f3b06e68fe7c11bf33118feab90c3372128e355', 'api/shop.js': '8eb7a0b39fc47989033b000f2d74d7c8ab252d0983f5d28ebcc1f5ffb539f0a1'};
 for (const f in KNOWN) if (sum(f) !== KNOWN[f]) throw new Error(f + ' is not the shop file this was made for. Nothing was deployed.');
@@ -64,8 +64,27 @@ swap('public/print.html', [
   ['<a href="#map" data-p="map">Map</a>', '<a href="https://say-yes-bz.vercel.app/bot">Bot</a><a href="#map" data-p="map">Map</a>'],
   ['function jobPage(o){const n=', "function jobPage(o){if(SYO.is(o)){shown='';return SYO.page(o,{box:$('job'),ask,tell,NAME,SAY,fromTag,stPill,payPill,prog,acts,shipCell,stamp,dueText,isLate})}const n="]
 ]);
+// the Stats page (dash.js), and the Workshop: products being tried out, only for whoever is signed in
+swap('public/print.html', [
+  ['<script src="/other-orders.js"></script>', '<script src="/other-orders.js"></script><script src="/dash.js"></script>'],
+  ['function drawStats(){', "function drawStats(){if(window.DASH)return DASH($('pgT'),{O,PL,prices,spanD,seenV,seenE,esc,today,day,nameOf,PRODUCTS,totalOf,what,lookName,LAND,NAME,isLate});"],
+  ['<a href="#map" data-p="map">Map</a>', '<a href="#map" data-p="map">Map</a><a href="/api/shop?op=lab" id="wsLink">Workshop</a>']
+]);
+swap('api/shop.js', [
+  // The Workshop's pages are locked in workshop.mjs, and only a signed-in board can open them. This feeder repo is public, so never put its readable files here.
+  [' async setup(q,u,ip){', ` async lab(q,u){const page=!u.get('f');try{await admin(q)}catch(e){if(page&&e.s===401)return new Response(null,{status:302,headers:{location:'/print','cache-control':'no-store'}});throw e}const f=s(u.get('f'),60)||'home.html',L=await lab();if(!Object.hasOwn(L,f))throw new Oops('Not found',404);return new Response(Buffer.from(L[f].d,'base64'),{headers:{'content-type':L[f].t,'cache-control':u.get('v')?'private, max-age=604800':'no-store','x-robots-tag':'noindex'}})},
+ async labnotes(q){await admin(q);const r=await read('lab.json');return J(r?r.d:{items:{},ideas:[]})},
+ async labsave(q){await admin(q);const b=await json(q),id=s(b.id,40);if(!/^[a-z0-9-]{2,40}$/.test(id))throw new Oops('Bad request');const p=b.patch&&typeof b.patch==='object'?b.patch:{},c={};if(['idea','test','ready','live'].includes(p.stage))c.stage=p.stage;for(const k of['cut','priced','photo'])if(typeof p[k]==='boolean')c[k]=p[k];if(typeof p.note==='string')c.note=p.note.slice(0,600);if(typeof p.name==='string')c.name=p.name.trim().slice(0,60);if(p.price===null||typeof p.price==='number'&&p.price>=0&&p.price<1e5)c.price=p.price;return J(await change(d=>{delete d.orders;delete d.prices;d.items??={};d.ideas??=[];if(b.remove===true){d.ideas=d.ideas.filter(x=>x!==id);if(id.startsWith('idea-'))delete d.items[id];return d}if(id.startsWith('idea-')&&!d.ideas.includes(id)){if(d.ideas.length>=60)throw new Oops('That’s a lot of ideas. Remove one first.');d.ideas.push(id)}d.items[id]={...d.items[id],...c,at:new Date().toISOString()};return d},'lab.json'))},
+ async setup(q,u,ip){`],
+  ["const GETS=['prices','all','pushkey','stats','place','track'];", `let labFiles=null;async function lab(){if(labFiles)return labFiles;const k=process.env.WORKSHOP_KEY;if(!k)throw new Oops('The workshop isn’t switched on yet.',503);const{default:b}=await import('../workshop.mjs'),{createDecipheriv}=await import('node:crypto'),{gunzipSync}=await import('node:zlib'),x=Buffer.from(b,'base64'),d=createDecipheriv('aes-256-gcm',Buffer.from(k,'hex'),x.subarray(0,12));d.setAuthTag(x.subarray(12,28));return labFiles=JSON.parse(gunzipSync(Buffer.concat([d.update(x.subarray(28)),d.final()])))}
+const GETS=['prices','all','pushkey','stats','place','track','lab','labnotes'];`]
+]);
+fs.copyFileSync(path.join(here, 'workshop.mjs'), 'workshop.mjs');
 // lets the private Say Yes Admin app open the order board full screen
 fs.mkdirSync('public/.well-known', {recursive: true});
 fs.writeFileSync('public/.well-known/assetlinks.json', JSON.stringify([{relation: ['delegate_permission/common.handle_all_urls'], target: {namespace: 'android_app', package_name: 'bz.sayyesbelize.admin', sha256_cert_fingerprints: ['C7:49:35:54:89:E7:B5:86:92:B5:2F:31:6D:5A:57:65:00:32:EC:26:D8:98:0B:F5:4F:58:20:EF:CF:CB:4D:4A']}}]));
-for (const f of ['brief.js', 'other-orders.js', 'season.js']) fs.copyFileSync(path.join(here, f), 'public/' + f);
-console.log('Weddings, cards, tracking and BZ$ added.');
+for (const f of ['brief.js', 'other-orders.js', 'season.js', 'dash.js']) fs.copyFileSync(path.join(here, f), 'public/' + f);
+// the shop page in scorched black wood, with its woodworking moments (look/)
+const {look} = await import('./look/look.mjs');
+fs.writeFileSync('public/index.html', look(fs.readFileSync('public/index.html', 'utf8'), pathToFileURL(here + '/look/')));
+console.log('Weddings, cards, tracking, BZ$ and the scorched wood look added.');

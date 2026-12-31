@@ -1,0 +1,71 @@
+/* The wood shop in scorched black wood. Loads after the shop's own styles and after the main site's, and wins over both. */
+@property --burn{syntax:"<angle>";inherits:false;initial-value:360deg}
+:root{color-scheme:dark;--char:url(CHAR);--ink:#f6ece0;--dim:#bcaea1;--soft:#221e1b;--line:#5d5047;--hot:#ff8a45;--amber:#ffbe7d;--deep:#0b0a0a;--bg:#0b0a0a;--maple:#e9c994;--show:"Yeseva One","Bodoni 72",Didot,Georgia,serif}
+html body{background:#0b0a0a var(--char) 50% 0/900px;color:var(--ink);font:17px/1.45 "Jost",system-ui,sans-serif}
+html body h1,html body h2,html body h3{font-family:var(--show);font-weight:400;letter-spacing:-.005em;line-height:1.1}
+html body :focus-visible{outline-color:#ffd2a8}
+#app{position:relative}
+#app>header{background:linear-gradient(#0b0a0a,#0b0a0acc 70%,#0b0a0a00);color:var(--ink);padding:10px 18px}
+#app>header h1 small{font:500 15px/1.3 "Jost",system-ui,sans-serif;color:var(--dim)}
+#app header.syn{background:linear-gradient(#0b0a0a,#0b0a0ae0);color:var(--ink);border-color:transparent}#app .syn nav a[aria-current]{background:#ffffff1c}
+#app .pill,#toast .pill,.in .pill{background:#f3e3cd;color:#20140b;font-weight:600}#app .pill.ghost{background:#0b0a0ab8;color:var(--ink)}#app .pill:disabled{opacity:.5}
+#app .hot,#toast .hot,.in .hot{background:var(--hot);color:#1d0e05}
+#cart.knock{animation:knock .34s}@keyframes knock{30%{transform:translateY(3px) scale(.96)}60%{transform:translateY(-2px) scale(1.05)}}
+/* the wall the piece hangs in front of, with a lamp on it */
+#app #stage{background:radial-gradient(58% 62% at 50% 44%,#ffb0693d,#ff8a4514 46%,#0000 74%),radial-gradient(120% 110% at 50% 45%,#0000 45%,#050404cc)}
+html.love #app #stage::before{opacity:.045}
+#note{font-size:16px;color:#f0e2d2}
+/* the panel */
+#app #panel{--ink:#f6ece0;--soft:#262120;--line:#5d5047;--hot:#ff8a45;color:var(--ink);background:#141211;position:relative;overflow:hidden}
+#panel #tabs,#panel #bar{border-color:#332c28}
+#panel #tabs{padding:0 8px;gap:2px}#panel #tabs button{position:relative;color:var(--dim);border:0;font-weight:500;font-size:17px;min-height:52px;padding:0 13px}
+#panel #tabs button::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%}
+#panel #tabs button[aria-selected=true]{color:#fff;border:0}#panel #tabs button[aria-selected=true]::after{transform:none;animation:score .42s cubic-bezier(.3,.7,.3,1)}
+@keyframes score{0%{transform:scaleX(0);background:#fff;box-shadow:0 0 14px 3px #ff7a2f}60%{background:#ffc27a;box-shadow:0 0 12px 2px #ff7a2f}100%{transform:none;box-shadow:0 0 0 0 #ff7a2f00}}
+#app #body{position:relative;padding:16px;scrollbar-color:#5d5047 transparent}
+#app .g{gap:10px}#app .g button{position:relative;border:0;border-radius:12px;background:#211d1b;color:var(--ink);padding:12px 8px 11px;font-weight:500;font-size:16px;transition:background .15s,transform .12s}
+#app .g button:hover{background:#2b2522}#app .g button:active{transform:translateY(2px) scale(.985)}
+#app .g button::before{content:"";position:absolute;inset:0;border-radius:12px;padding:2.5px;background:var(--hot);opacity:0;-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+#app .g button[aria-pressed=true]{background:#33241a}#app .g button[aria-pressed=true]::before{opacity:1}
+/* a picked tile gets its edge burned on, hot at the tip and cooling behind it */
+#app .g button.lit::before{background:conic-gradient(from 200deg,var(--hot) 0,#ffb067 calc(var(--burn) - 26deg),#fff calc(var(--burn) - 4deg),#0000 var(--burn));animation:burn .55s cubic-bezier(.4,.2,.3,1)}
+@keyframes burn{from{--burn:0deg}to{--burn:386deg}}
+#app .g small{font-size:15px;color:var(--dim)}#app .g svg{margin-bottom:8px}#app .g path[fill="#0b6a72"]{fill:#f1dcbf}#app .g path[stroke="#0b6a72"]{stroke:#f1dcbf}
+#panel .pz,.in .pz,.in .tz,#panel #price{font-family:var(--show);font-weight:400;color:var(--amber)}
+#app .sw{box-shadow:0 0 0 1px #8b7c70,inset 0 0 0 2px #fff4}
+#app label,.in label{font-weight:500}#app label small,.in label small{font-size:15px}
+#app input:not([type=range]):not([type=radio]),#app textarea,.in input:not([type=radio]),.in textarea{background:#0e0c0c;border:1.5px solid var(--line);color:var(--ink);min-height:50px;font-size:17px;border-radius:10px}
+#app input::placeholder,.in input::placeholder{color:#a39487;opacity:1}#app input:focus,.in input:focus,.in textarea:focus{border-color:var(--hot);outline:0;box-shadow:0 0 0 3px #ff8a4540}
+#app .chips button{background:#2a2422;color:var(--ink);font-weight:500}#app .chips button:active{background:#4a3020}
+#panel #bar button{font-weight:600;font-size:17px;min-height:52px}#panel #next{background:#2c2623;color:var(--ink)}
+#add{position:relative;transition:transform .1s}#add:active,.in .big:active{transform:translateY(2px)}
+/* the roll of veneer that peels off when you change tabs */
+.roll{position:absolute;z-index:3;top:0;bottom:0;left:0;width:44px;pointer-events:none;border-radius:3px;background:repeating-linear-gradient(0deg,#6b3d1700 0 9px,#6b3d1726 9px 10px,#6b3d1700 10px 17px,#6b3d171c 17px 18px),linear-gradient(90deg,#5a3517,#c9975a 18%,#f6deb1 44%,#e2b87c 62%,#8a5a2c 86%,#3f240f);box-shadow:18px 0 26px 2px #000c;will-change:transform}
+.roll::before,.roll::after{content:"";position:absolute;left:0;right:0;height:13px;border-radius:50%;background:repeating-radial-gradient(ellipse at 50% 50%,#f1d6a6 0 1.5px,#8a5a2c 2px 3px)}.roll::before{top:-6px}.roll::after{bottom:-6px}
+/* small print and messages */
+#app .err,.in .err{color:#ffab95;font-weight:500}#unsent{background:#5a1d12;color:#ffe3da}.in #sv{border-radius:10px;font-weight:500}.in #sv.ok{background:#17402a;color:#d8f7e3}.in #sv.no{background:#5a1d12;color:#ffe3da}
+/* added to cart: a maple plank, branded */
+#toast{background:var(--maple);background-image:repeating-linear-gradient(2deg,#96622d00 0 7px,#96622d2b 7px 8px,#96622d00 8px 15px,#96622d1f 15px 17px);color:#2a1408;border-radius:8px;padding:16px 18px;box-shadow:0 24px 60px #000d,inset 0 0 0 1px #fff3,inset 0 -4px 0 #6a3a1b;animation:plank .5s cubic-bezier(.2,1.5,.4,1)}
+#toast p{font:400 25px/1.15 var(--show);animation:brand 1.5s .12s ease-out backwards}#toast .pill:not(.hot){background:#2a1408;color:#fbeeda}
+@keyframes plank{from{transform:translateY(130%) rotate(-3deg)}}
+@keyframes brand{0%{color:#fff;opacity:0;transform:scale(1.35);text-shadow:0 0 18px #fff}14%{color:#fff;opacity:1;transform:none;text-shadow:0 0 14px #ffb25e}45%{color:#ff7a2f;text-shadow:0 0 12px #ff7a2f}100%{color:#2a1408;text-shadow:0 0 0 #ff7a2f00}}
+/* the cart is a drawer, with its dovetails showing */
+dialog#dlg{color:var(--ink);background:#141211;overflow-x:hidden}dialog#dlg::backdrop{background:#050404c7;animation:fade .25s}
+dialog#dlg[open]{animation:drawer .46s cubic-bezier(.2,1.12,.35,1)}@keyframes drawer{from{transform:translateX(100%)}}@keyframes fade{from{opacity:0}}
+dialog#dlg::before{content:"";position:sticky;float:left;top:0;width:22px;height:100dvh;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='56'%3E%3Crect width='22' height='56' fill='%233a2113'/%3E%3Cpath d='M0 15 22 8V48L0 41Z' fill='%23e3bd84'/%3E%3Cpath d='M0 20 22 15M0 26 22 24M0 31 22 33M0 36 22 41' stroke='%23a87540' stroke-opacity='.55' fill='none'/%3E%3Cpath d='M0 15 22 8M0 41 22 48' stroke='%23140a05' stroke-width='1.2'/%3E%3C/svg%3E") 0 0/22px 56px;box-shadow:inset -5px 0 8px -4px #0009}
+.in{margin-left:22px;padding:18px 18px 36px}.top h2{font-size:32px}.top button,.act button{background:#2c2623!important;color:var(--ink);font-weight:500!important}
+.it{border-color:#332c28}.it p{line-height:1.35}#din [style*="cfe4e4"]{border-color:#332c28!important}
+.in .pickr{background:#211d1b;border:2px solid transparent;border-radius:12px}.in .pickr:has(:checked){border-color:var(--hot);background:#33241a}
+.in .big{border-radius:12px;font-weight:600;min-height:58px;color:var(--ink)}.in .big.hot{color:#1d0e05}
+#din #tn{display:inline-block;margin:8px 0 6px!important;padding:12px 26px 13px;border-radius:7px;background:var(--maple);background-image:repeating-linear-gradient(2deg,#96622d00 0 7px,#96622d2b 7px 8px,#96622d00 8px 15px,#96622d1f 15px 17px);box-shadow:inset 0 -4px 0 #6a3a1b,0 12px 30px #0008;font-family:var(--show)!important;color:#2a1408;letter-spacing:.04em}
+#din #tn.hotmark{animation:brand 1.7s ease-out}
+/* the first thing you see: two scorched boards, cut apart */
+#doors{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;animation:gone 0s 3.2s forwards}@keyframes gone{to{visibility:hidden}}
+#doors i{position:absolute;left:0;right:0;height:50.1%;background:#0b0a0a var(--char) 50% 0/900px;transition:transform .72s cubic-bezier(.72,0,.2,1)}#doors i:first-child{top:0;background-position:50% 100%;box-shadow:0 10px 30px #000}#doors i:nth-child(2){bottom:0;box-shadow:0 -10px 30px #000}
+#doors b{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:linear-gradient(90deg,#ff8a45 0 70%,#ffd9a8 92%,#fff);box-shadow:0 0 18px 5px #ff6a1f,0 0 60px 12px #ff6a1f66;transform:scaleX(0);transform-origin:0 50%}
+#doors.go b{transition:transform .74s cubic-bezier(.45,.1,.5,1),opacity .3s .74s;transform:none;opacity:0}
+#doors.open i:first-child{transform:translateY(-102%)}#doors.open i:nth-child(2){transform:translateY(102%)}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:31;pointer-events:none}
+@media(min-width:900px){#app .g[data-g=p]{grid-template-columns:1fr;gap:12px}#app .g[data-g=p] button{display:grid;grid-template:1fr auto auto auto 1fr/minmax(0,46%) 1fr;column-gap:26px;align-items:center;text-align:left;padding:18px 24px;font:400 25px/1.15 var(--show)}#app .g[data-g=p] svg{grid-area:1/1/6/2;height:clamp(104px,16.500vh,190px);margin:0}#app .g[data-g=p] button::after{content:"";grid-area:1/2}#app .g[data-g=p] small{font:500 16px/1.3 "Jost",sans-serif;margin-top:5px}#app .g[data-g=p] .pz{font-size:20px;margin-top:6px}#panel #tabs button{padding:0 11px}#app{padding:0 18px 18px 0;grid-template:auto minmax(0,1fr)/minmax(0,1.2fr) minmax(430px,1fr)}#app>header:not(.syn){padding:12px 0 12px 22px}#app>header.syn{margin-right:-18px}#app>header h1{font-size:34px}#app #panel{border-radius:16px;box-shadow:0 30px 80px #000c,inset 0 0 0 1px #ffffff12}#app #body{padding:20px}#app .g button{padding:14px 10px}}
+@media(max-width:899px){#app #panel{border-radius:18px 18px 0 0;box-shadow:0 -14px 40px #000a,inset 0 1px 0 #ffffff1a;height:min(46dvh,400px)}#app>header h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){#doors,.roll,#fx{display:none!important}}
