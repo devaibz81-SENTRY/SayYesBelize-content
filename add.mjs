@@ -73,11 +73,13 @@ swap('public/print.html', [
 swap('api/shop.js', [
   // The Workshop's pages are locked in workshop.mjs, and only a signed-in board can open them. This feeder repo is public, so never put its readable files here.
   [' async setup(q,u,ip){', ` async lab(q,u){const page=!u.get('f');try{await admin(q)}catch(e){if(page&&e.s===401)return new Response(null,{status:302,headers:{location:'/print','cache-control':'no-store'}});throw e}const f=s(u.get('f'),60)||'home.html',L=await lab();if(!Object.hasOwn(L,f))throw new Oops('Not found',404);return new Response(Buffer.from(L[f].d,'base64'),{headers:{'content-type':L[f].t,'cache-control':u.get('v')?'private, max-age=604800':'no-store','x-robots-tag':'noindex'}})},
+ // says only whether the locked file opens here, so a deploy can be checked without signing in
+ async labok(){let ok=false;try{ok=Object.keys(await lab()).length>20}catch(e){console.error(e.message)}return J({ok})},
  async labnotes(q){await admin(q);const r=await read('lab.json');return J(r?r.d:{items:{},ideas:[]})},
  async labsave(q){await admin(q);const b=await json(q),id=s(b.id,40);if(!/^[a-z0-9-]{2,40}$/.test(id))throw new Oops('Bad request');const p=b.patch&&typeof b.patch==='object'?b.patch:{},c={};if(['idea','test','ready','live'].includes(p.stage))c.stage=p.stage;for(const k of['cut','priced','photo'])if(typeof p[k]==='boolean')c[k]=p[k];if(typeof p.note==='string')c.note=p.note.slice(0,600);if(typeof p.name==='string')c.name=p.name.trim().slice(0,60);if(p.price===null||typeof p.price==='number'&&p.price>=0&&p.price<1e5)c.price=p.price;return J(await change(d=>{delete d.orders;delete d.prices;d.items??={};d.ideas??=[];if(b.remove===true){d.ideas=d.ideas.filter(x=>x!==id);if(id.startsWith('idea-'))delete d.items[id];return d}if(id.startsWith('idea-')&&!d.ideas.includes(id)){if(d.ideas.length>=60)throw new Oops('That’s a lot of ideas. Remove one first.');d.ideas.push(id)}d.items[id]={...d.items[id],...c,at:new Date().toISOString()};return d},'lab.json'))},
  async setup(q,u,ip){`],
   ["const GETS=['prices','all','pushkey','stats','place','track'];", `let labFiles=null;async function lab(){if(labFiles)return labFiles;const k=process.env.WORKSHOP_KEY;if(!k)throw new Oops('The workshop isn’t switched on yet.',503);const{default:b}=await import('../workshop.mjs'),{createDecipheriv}=await import('node:crypto'),{gunzipSync}=await import('node:zlib'),x=Buffer.from(b,'base64'),d=createDecipheriv('aes-256-gcm',Buffer.from(k,'hex'),x.subarray(0,12));d.setAuthTag(x.subarray(12,28));return labFiles=JSON.parse(gunzipSync(Buffer.concat([d.update(x.subarray(28)),d.final()])))}
-const GETS=['prices','all','pushkey','stats','place','track','lab','labnotes'];`]
+const GETS=['prices','all','pushkey','stats','place','track','lab','labnotes','labok'];`]
 ]);
 fs.copyFileSync(path.join(here, 'workshop.mjs'), 'workshop.mjs');
 // lets the private Say Yes Admin app open the order board full screen
