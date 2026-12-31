@@ -58,7 +58,7 @@
 .next li:nth-child(2){transition-delay:.12s}.next li:nth-child(3){transition-delay:.24s}.next li:nth-child(4){transition-delay:.36s}
 @view-transition{navigation:auto}
 .pickp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:480px;margin:22px auto 0;text-align:center}
-.pickp a{display:grid;place-content:center;min-height:72px;border-radius:999px 999px 16px 16px;text-decoration:none;background:#e3cbb0;color:#331d10;animation:drop .6s cubic-bezier(.2,1.4,.4,1) backwards}
+.pickp a{display:grid;place-content:center;min-height:72px;border-radius:14px;text-decoration:none;background:#e3cbb0;color:#331d10;animation:drop .6s cubic-bezier(.2,1.4,.4,1) backwards}
 .pickp .pk2{background:#a63f5f;color:#fff;animation-delay:.1s}.pickp .pk3{background:#0c0b0d;color:#f1dca7;box-shadow:inset 0 0 0 1px #f1dca759;animation-delay:.2s}.pickp a:active{scale:.95}
 .pickp b{font:400 19px/1.1 var(--show)}.pickp span{font-size:14px;font-weight:500}
 .letters{margin-top:28px}.letters article{scroll-margin-top:130px}
@@ -67,6 +67,7 @@
 </style>
 <link rel="stylesheet" href="satin.css">
 <script src="/from.js" defer></script>
+<style>@media(max-width:760px){main>section:first-of-type,main>.wrap:first-of-type{padding-top:26px}}</style>
 </head>
 <body>
 <header class="top wrap"><div class="in">

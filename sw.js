@@ -1,7 +1,7 @@
 // Shows deal and new product alerts, and a plain page when there's no signal.
-const BOX = 'sayyes-v3';
+const BOX = 'sayyes-v4';
 const KEEP = ['/', '/weddings', '/packages.html', '/aluminum', '/app', '/track', '/wood', '/sy.css', '/home.css', '/app.css', '/satin.css', '/velvet.css', '/season.js', '/site.js', '/news.js', '/from.js', '/guide.js', '/heart.js', '/card.js', '/cards-page.js', '/take.js', '/app.js', '/engine.js', '/fonts.js',
-  ...['mark.png', 'velvet.webp', 'card-front.webp', 'card-heart.webp', 'wood-kim.webp', 'wood-tag.webp', 'wood-santa.webp', 'wood-hearth.webp', 'val-box2.webp', 'val-game.webp', 'film-boho.webp', 'sunset-tall.webp', 'ceremony.webp', 'reception.webp', 'rings.jpg', 'seal.png', 'app-192.png'].map(f => '/img/' + f),
+  ...['mark.png', 'velvet.webp', 'card-front.webp', 'card-heart.webp', 'wood-kim.webp', 'wood-tag.webp', 'wood-santa.webp', 'wood-hearth.webp', 'val-box2.webp', 'val-game.webp', 'film-boho.webp', 'look-boho.webp', 'look-coast.webp', 'look-noir.webp', 'real-shells.webp', 'real-photo.webp', 'sunset-tall.webp', 'ceremony.webp', 'reception.webp', 'rings.jpg', 'seal.png', 'app-192.png'].map(f => '/img/' + f),
   'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(BOX).then(c => Promise.all(KEEP.map(u => c.add(u).catch(() => {}))))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('sayyes-') && k !== BOX).map(k => caches.delete(k)))).then(() => self.clients.claim())));
