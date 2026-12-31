@@ -229,7 +229,7 @@ footer{background:none;border:0;color:var(--dim)}footer a{min-height:48px}footer
   .btn.getit{min-height:44px;padding:0 14px;font-size:15px;background:none;border-color:#fff8f380;color:#fff;white-space:nowrap}
   .three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;flex:0 0 clamp(224px,34svh,280px)}
   .one{display:flex;flex-direction:column;gap:6px;min-height:0;padding:13px 6px 10px;border-radius:18px;text-align:center}
-  .one h2{font-size:clamp(17px,4.9vw,21px);line-height:1.05}.one p{display:none}.one p.sm{display:none}.one b{margin-top:5px;font-size:14px;white-space:nowrap}
+  .one h2{font-size:clamp(15px,4.35vw,21px);line-height:1.05}.one p{display:none}.one p.sm{display:none}.one b{margin-top:5px;font-size:14px;white-space:nowrap}
   .obj3{flex:1;height:auto;min-height:0;width:100%;container-type:size;perspective:600px}
   .spin{gap:7px;width:100cqw}
   .ph3d{height:min(96cqh,200cqw);width:auto;aspect-ratio:100/212}.ph3d i,.ph3d img{border-radius:12px}.ph3d img{border-width:3px}
