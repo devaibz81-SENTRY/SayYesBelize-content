@@ -172,3 +172,36 @@ footer{background:none;border:0;color:var(--dim)}footer a{min-height:48px}footer
  .getapp .phone{--k:.58}.getapp .row{width:100%}.getapp .row .btn,.wedge .row .btn,.ask .btn{width:100%}.getapp .row .btn,.wedge .row .btn,.ask .btn{min-height:54px}.getapp .row{gap:12px;margin-top:26px}
 }
 @media(prefers-reduced-motion:reduce){.wed .ping{animation:none}}
+
+/* the three things we make, weddings first, each with a model of it turning beside it */
+.three{display:grid;gap:14px;margin-bottom:34px}
+.one{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;min-height:250px;padding:clamp(18px,2.6vw,36px);border-radius:28px;text-decoration:none;box-shadow:0 26px 40px -26px #000,inset 0 0 0 1px #ffffff1f}
+.one h2{font-size:clamp(27px,3.4vw,46px)}.one p{margin-top:8px;line-height:1.4;max-width:22em}.one b{display:inline-block;margin-top:12px;font-size:19px}
+.one.w{color:var(--ink);background:linear-gradient(120deg,#fff8f3 40%,#f8e2db)}.one.w p{color:var(--muted)}
+.one.c{background:radial-gradient(90% 90% at 74% 40%,#48444d,#0c0b0d 72%)}
+.one.k{background:radial-gradient(75% 70% at 74% 50%,#6a6370,#2d2a31 80%)}
+.obj3{height:220px;display:grid;place-items:center;perspective:900px}
+.spin,.slab,.stack,.ph3d{position:relative;transform-style:preserve-3d}
+.spin{animation:spin 9s linear infinite}.spin.sway{animation:sway3 6s ease-in-out infinite}
+@keyframes spin{from{transform:rotateX(-9deg) rotateY(0)}to{transform:rotateX(-9deg) rotateY(360deg)}}
+@keyframes sway3{0%,100%{transform:rotateX(6deg) rotateY(-34deg)}50%{transform:rotateX(-6deg) rotateY(34deg)}}
+.slab{width:min(100%,260px);aspect-ratio:1000/628}
+.slab img,.slab i{position:absolute;inset:0;width:100%;height:100%;border-radius:4%/6.4%}
+.slab i{background:linear-gradient(90deg,#77727c,#d8d5dc,#77727c);transform:translateZ(calc(var(--i)*1px - 3px))}
+.slab img{backface-visibility:hidden;-webkit-backface-visibility:hidden}.slab .f{transform:translateZ(3.5px)}.slab .b{transform:rotateY(180deg) translateZ(3.5px)}
+.stack{width:min(100%,260px);aspect-ratio:560/213}
+.stack img{position:absolute;inset:0;width:100%;height:auto;transform:translateZ(calc(var(--i)*1.7px - 7px));filter:brightness(.62)}.stack img:last-child{filter:none}
+.ph3d{width:100px;height:212px}
+.ph3d i,.ph3d img{position:absolute;inset:0;width:100%;height:100%;border-radius:18px}
+.ph3d i{background:#17131a;transform:translateZ(calc(var(--i)*1.3px - 9px))}
+.ph3d img{object-fit:cover;object-position:top;border:5px solid #0d080f;transform:translateZ(2px)}
+.shelf{font-size:clamp(27px,3vw,40px);margin-bottom:14px}
+.btn.getit{min-height:50px}
+.cells{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.love .t.val{order:-2}
+@media(min-width:561px){.no-xmas.love .t.any{grid-column:span 1}}
+@media(min-width:1000px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}.one{grid-template-columns:minmax(0,1fr);align-content:space-between;text-align:center}.one p{margin-inline:auto}}
+@media(max-width:1000px){.cells{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.one{min-height:214px;padding:18px 14px 18px 20px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.one h2{font-size:27px}.one p{font-size:15.5px}.one b{font-size:17px}.obj3{height:180px}.ph3d{width:84px;height:178px}.btn.getit{min-height:44px;padding:0 18px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none;transform:rotateY(-18deg)}}
+.spin{width:100%;display:grid;justify-items:center}.one.c p{color:#ddcfd4}

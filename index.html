@@ -35,16 +35,20 @@
 <body>
 <header class="top wrap"><div class="in">
   <a class="brand" href="/" aria-current="page"><img src="img/mark.png" alt="" width="249" height="231">Say Yes Belize</a>
-  <nav aria-label="Main"><a href="/cards">Aluminum</a><a href="/wood">Wood</a><a href="/weddings">Weddings</a><a href="/track">Track</a></nav>
+  <nav aria-label="Main"><a href="/weddings">Weddings</a><a href="/cards">Aluminum cards</a><a href="/wood">Wood keepsakes</a><a href="/track" class="only-app">Track</a></nav>
   <a class="btn line" data-wa href="https://wa.me/5016308373">WhatsApp</a>
 </div></header>
 <main>
 <section class="wrap board" aria-labelledby="h1"><div class="in">
   <a class="latest" id="latest" href="/" hidden><b></b><span></span></a>
-  <div class="btop"><div><h1 id="h1" data-love="Who do you love?">What can we make you?</h1><p class="made">Made in Belize. Order on WhatsApp.</p></div><form class="find" id="find"><label class="sr" for="code">Order code</label><input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Have an order code?"><button>Track it</button></form></div>
+  <div class="btop"><div><h1 id="h1" data-love="Who do you love?">What can we make you?</h1><p class="made">Made in Belize. Order on WhatsApp.</p></div><a class="btn getit not-in-app" id="getit" href="/app">Get the app</a></div>
+  <div class="three">
+    <a class="one w" href="/weddings"><div><h2>Wedding invitations</h2><p>A website invitation your guests open on WhatsApp and reply to.</p><b>From BZ$300</b></div><div class="obj3" aria-hidden="true"><div class="spin sway"><div class="ph3d"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><img src="img/film-boho.webp" alt=""></div></div></div></a>
+    <a class="one c" href="/cards"><div><h2>Aluminum cards</h2><p>Customizable anodized aluminum cards with your photo, names and a heart that scans.</p><b data-p="alu" data-t="# each">BZ$10 each</b></div><div class="obj3" aria-hidden="true"><div class="spin"><div class="slab"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><img class="f" src="img/card-front.webp" alt=""><img class="b" src="img/card-heart.webp" alt=""></div></div></div></a>
+    <a class="one k" href="/wood"><div><h2>Wood keepsakes</h2><p>Laser engraved wood: keyrings, pet tags, ornaments and gifts with your names.</p><b data-p="key" data-t="From #">From BZ$5</b></div><div class="obj3" aria-hidden="true"><div class="spin sway"><div class="stack"><img src="img/wood-kim.webp" alt="" style="--i:0"><img src="img/wood-kim.webp" alt="" style="--i:1"><img src="img/wood-kim.webp" alt="" style="--i:2"><img src="img/wood-kim.webp" alt="" style="--i:3"><img src="img/wood-kim.webp" alt="" style="--i:4"><img src="img/wood-kim.webp" alt="" style="--i:5"><img src="img/wood-kim.webp" alt="" style="--i:6"><img src="img/wood-kim.webp" alt="" style="--i:7"><img src="img/wood-kim.webp" alt="" style="--i:8"></div></div></div></a>
+  </div>
+  <h2 class="shelf">Wood keepsakes</h2>
   <div class="tiles6">
-    <article class="t wed"><h2><a href="/weddings">Wedding invitations</a></h2><p class="cost">From BZ$300</p><p class="d">Opens like a letter. Your phone goes off when they reply.</p><div class="acts2"><a class="btn pink" href="/start">Start yours</a><a class="q" href="/weddings">See how it works</a></div><div class="phone"><div class="bod"><div class="glass"><img src="img/film-boho.webp" alt="Invitation for Ana and Marco open on a phone" width="704" height="1530"></div></div></div><div class="ping" aria-hidden="true"><i>A&amp;M</i><p><b>New RSVP: Gomez family</b>4 attending</p></div></article>
-    <article class="t alu"><h2><a href="/cards">Aluminum cards</a></h2><p class="cost" data-p="alu" data-t="# each">BZ$10 each</p><p class="d">Your photo, engraved in metal. 15 designs.</p><div class="acts2 kinds" aria-label="Pick a kind"><a href="/cards#wedding">Wedding</a><a href="/cards#couple">Anniversary</a><a href="/cards#business">Business</a><a href="/cards#memory">In memory</a><a href="/cards#pet">Pet</a></div><div class="show"><img src="img/card-front.webp" alt="Black aluminum card with a photo of two rings and the names Ana and Marco, engraved in silver" width="1000" height="628"></div></article>
     <article class="t pet"><h2><a href="/wood/pets">Pet tags</a></h2><p class="cost" data-p="tag1,tag2" data-t="Wood, #">Wood, BZ$8 to 10</p><div class="im"><img src="img/wood-tag.webp" alt="Bone-shaped pet tag engraved with Coco" width="640" height="461"></div></article>
     <article class="t key"><h2><a href="/wood/keyrings">Keyrings</a></h2><p class="cost" data-p="key" data-t="Wood, #">Wood, BZ$5</p><div class="im"><img src="img/wood-kim.webp" alt="Keyring cut as the name Kim" width="560" height="213"></div></article>
     <article class="t orn"><h2><a href="/wood/ornaments">Ornaments</a></h2><p class="cost" data-p="orn1,orn2" data-t="Wood, #">Wood, BZ$7 to 8</p><p class="lim" data-lim="orn" hidden></p><div class="im"><img src="img/wood-santa.webp" alt="Santa ornament engraved with Kim" width="344" height="520"></div></article>
@@ -59,12 +63,11 @@
   <div class="cells" id="cells">
     <article class="c scan"><div class="obj"><img src="img/card-heart.webp" alt="Aluminum card with a heart code" width="1000" height="628" loading="lazy"><i class="beam"></i><p class="res" id="res" aria-hidden="true"></p></div><h3>The heart opens something</h3><p>Your wedding invitation, a page of photos, a WhatsApp chat or your own link. You choose. It’s a real code, engraved in the metal.</p><a href="/cards">Design a card</a></article>
     <article class="c cut"><div class="obj"><p class="type" id="type" aria-hidden="true"></p><img src="img/wood-kim.webp" alt="Wood keyring cut as the name Kim" width="560" height="213" loading="lazy"></div><h3>See it before it’s cut</h3><p>Type a name and turn it around in 3D. The same drawing goes to the laser.</p><a href="/wood">Open the wood shop</a></article>
-    <article class="c follow"><div class="obj"><ol id="mini"><li>We got it</li><li>Being made</li><li>Ready</li><li>On the way</li></ol></div><h3>Follow it with a code</h3><p>Shop orders come with a code. Type it in and see what stage yours is at.</p><a href="/track">Track an order</a></article>
   </div>
 </div></section>
 
 <section class="getapp not-in-app" id="app" aria-labelledby="gh"><div class="wrap"><div class="in">
-  <div><h2 id="gh">Get the app. Hear about deals first.</h2><p class="lead">New pieces and deals land on your phone the moment we post them. Order, scan and track from the same place.</p>
+  <div><h2 id="gh">Get the app. Hear about deals first.</h2><p class="lead">New pieces and deals land on your phone the moment we post them. Order and scan from the same place, and keep designing with no signal.</p>
     <div class="row"><a class="btn" href="/downloads/say-yes-belize.apk" download>Download for Android</a><a class="btn line" href="/app#iphone">Put it on an iPhone</a><button class="btn line" type="button" data-alerts>Turn on alerts</button></div><p class="say" data-alerts-say role="status"></p></div>
   <div class="phone" aria-hidden="true"><div class="bod"><div class="glass nt"><div class="lockscr"><time>Friday<b>9:00</b></time><div class="nots">
     <div class="not"><img src="img/app-192.png" alt=""><p><small>now</small><b>This week’s deal is up</b>Tap to see it before Sunday.</p></div>
@@ -88,19 +91,17 @@
 // Links people already have to the old one-page site still land in the right place.
 const old = {'#packages': '/packages.html', '#demo': '/weddings#tour', '#how': '/weddings#tour', '#faq': '/weddings#order'}[location.hash];
 if (old) location.replace(old);
-document.getElementById('find').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('code').value.trim().toUpperCase(); location.href = '/track' + (/^[A-Z2-9]{4,8}$/.test(c) ? '#track-' + c : ''); });
+if (/iPhone|iPad/.test(navigator.userAgent)) document.getElementById('getit').href = '/app#iphone';
 // Prices follow the ones set on the order board.
 fetch('/api/shop?op=prices').then(r => r.ok ? r.json() : 0).then(p => { if (p) for (const e of document.querySelectorAll('[data-p]')) { const L = e.dataset.p.split(',').map(k => p[k]).filter(n => typeof n === 'number' && n > 0); if (L.length) { const a = Math.min(...L), b = Math.max(...L); e.textContent = e.dataset.t.replace('#', 'BZ$' + a + (b > a ? ' to ' + b : '')); } } }).catch(() => {});
 // Each product shows its tech by itself while it's on screen.
 const $ = i => document.getElementById(i), wait = ms => new Promise(r => setTimeout(r, ms)), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const OPENS = ['Opens your invitation', 'Opens your photos', 'Opens a WhatsApp chat', 'Opens your own link'], steps = [...$('mini').children], key = document.querySelector('.cut .obj img');
-const at = n => steps.forEach((l, i) => l.className = (i <= n ? 'ok' : '') + (i === n ? ' now' : ''));
-$('res').textContent = OPENS[0]; $('type').textContent = 'Kim'; at(1);
+const OPENS = ['Opens your invitation', 'Opens your photos', 'Opens a WhatsApp chat', 'Opens your own link'], key = document.querySelector('.cut .obj img');
+$('res').textContent = OPENS[0]; $('type').textContent = 'Kim';
 if (!calm) {
-  let k = 0, n = 0;
+  let k = 0;
   SYPlay(document.querySelector('.scan'), async live => { const o = document.querySelector('.scan .obj'); $('res').classList.add('off'); o.classList.remove('go'); await wait(500); if (!live()) return; $('res').textContent = OPENS[k++ % OPENS.length]; o.classList.add('go'); await wait(1150); $('res').classList.remove('off'); await wait(1700); }, {loop: true});
   SYPlay(document.querySelector('.cut'), async live => { key.classList.add('off'); $('type').textContent = ''; await wait(500); for (const c of 'Kim') { if (!live()) return; $('type').textContent += c; await wait(170); } await wait(250); key.classList.remove('off'); await wait(3200); }, {loop: true});
-  SYPlay(document.querySelector('.follow'), async live => { at(n++ % steps.length); await wait(1000); }, {loop: true});
 }
 }
 </script>

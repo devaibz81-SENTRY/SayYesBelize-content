@@ -54,3 +54,9 @@
     counters.forEach(c => io.observe(c));
   } else counters.forEach(run);
 }
+
+// A small note when the phone has no signal.
+{
+  let n; const say = () => { if (navigator.onLine) { n?.remove(); n = null; return; } if (n) return; n = document.createElement('p'); n.setAttribute('role', 'status'); n.textContent = 'You’re offline. Keep looking and designing. Send when you’re back.'; n.style.cssText = 'position:fixed;z-index:99;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));margin:0 auto;max-width:420px;background:#fff6ef;color:#1a181d;border-radius:16px;padding:12px 16px;font:500 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 10px 30px #0008'; document.body.append(n); };
+  addEventListener('online', say); addEventListener('offline', say); say();
+}

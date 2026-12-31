@@ -118,9 +118,11 @@ fieldset{border:0;padding:0;margin:0}
 .hello img{border-radius:16px;margin-bottom:12px}.hello h2{font-size:29px}.hello p{color:var(--muted);margin-top:8px}
 @keyframes rise{from{transform:translateY(120%)}}
 .in-app .not-in-app{display:none!important}
+html:not(.in-app) .top nav a.only-app{display:none}
 
 /* Valentine's: rose instead of teal, and a small heart by the name. Dates are in season.js. */
 .love{--teal:#a01539;--lagoon:#c21d4e}
 .love .brand{position:relative}.love .brand::after{content:"";position:absolute;left:calc(100% + 7px);top:50%;margin-top:-8px;width:17px;height:16px;background:#e2335f;-webkit-mask:var(--heart) center/contain no-repeat;mask:var(--heart) center/contain no-repeat;animation:thump 2.4s ease-in-out infinite}
 @keyframes thump{0%,48%,100%{transform:none}12%{transform:scale(1.25)}24%{transform:none}36%{transform:scale(1.15)}}
 .love .track{background:linear-gradient(150deg,#ffc4cf,#ff8fa9 55%,#f2607f)}
+@media(max-width:760px){.top nav a{white-space:nowrap;font-size:15.5px;flex:auto}}

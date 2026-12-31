@@ -87,7 +87,7 @@
 <body>
 <header class="top wrap"><div class="in">
   <a class="brand" href="/"><img src="img/mark.png" alt="" width="249" height="231">Say Yes Belize</a>
-  <nav aria-label="Main"><a href="/cards" aria-current="page">Aluminum</a><a href="/wood">Wood</a><a href="/weddings">Weddings</a><a href="/track">Track</a></nav>
+  <nav aria-label="Main"><a href="/weddings">Weddings</a><a href="/cards" aria-current="page">Aluminum cards</a><a href="/wood">Wood keepsakes</a><a href="/track" class="only-app">Track</a></nav>
   <a class="btn line" data-wa="Hi Say Yes Belize! I have a question about the aluminum cards." href="https://wa.me/5016308373">WhatsApp</a>
 </div></header>
 <main class="make">
@@ -149,6 +149,14 @@
     for (const e of document.querySelectorAll('.set > :not([hidden]):not(.files)')) { e.classList.add('rv'); io.observe(e); }
     for (const e of document.querySelectorAll('.pick,.says')) io.observe(e);
   }
+}
+</script>
+<script>
+{ // keep the words of the card being designed, so it is still there next time, signal or not
+  const K = 'sy-card', ids = ['a', 'b'], $ = i => document.getElementById(i);
+  try { if (!location.hash) { const d = JSON.parse(localStorage.getItem(K) || 'null'); if (d) { const r = document.querySelector('[name=kinds][value="' + d.kinds + '"]'); if (r && !r.checked) r.click(); for (const i of ids) if (d[i]) { $(i).value = d[i]; $(i).dispatchEvent(new Event('input', {bubbles: true})); } } } } catch (e) {}
+  const save = () => { try { localStorage.setItem(K, JSON.stringify({kinds: document.querySelector('[name=kinds]:checked')?.value, a: $('a').value, b: $('b').value})); } catch (e) {} };
+  if (!location.hash.startsWith('#d=')) { $('set').addEventListener('input', save); $('set').addEventListener('change', save); }
 }
 </script>
 </body>
